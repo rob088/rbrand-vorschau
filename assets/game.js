@@ -1,8 +1,10 @@
 /* R.Brandt – free-flight 3D preview. No network calls, no storage. */
 import * as THREE from './three.module.min.js';
+import { buildHero } from './heroes.js';
 
 const DATA = window.RB_DATA;
 const UI = window.RBUI;
+const HEROES = window.RB_HEROES || [];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LOW = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 600;
 const V3 = THREE.Vector3;
@@ -426,9 +428,9 @@ function buildSurface(pl) {
     }
     const u = buildUFO(1); u.position.set(8, 6, 6); scene.add(u); wanderers.push({ obj: u, ufo: true });
   }
-  const player = buildAstronaut(); player.position.set(0, groundH(0, 4), 4); scene.add(player);
+  const player = buildHero(G.hero || 'leo'); player.position.set(0, groundH(0, 4), 4); scene.add(player);
   const mist = makeMist(scene, LOW ? 60 : 140, 70, 9, .08);
-  return { scene, planet: pl, player, parked, yaw: Math.PI, interact, wanderers, mist, active: null, intro: reduce ? 1 : 0 };
+  return { scene, planet: pl, player, jy: 0, vy: 0, abT: 0, abCd: 0, parked, yaw: Math.PI, interact, wanderers, mist, active: null, intro: reduce ? 1 : 0 };
 }
 function disposeScene(sc) {
   sc.traverse(o => {
@@ -445,10 +447,19 @@ addEventListener('keydown', e => {
   const tag = (e.target.tagName || '').toLowerCase();
   if (tag === 'input' || tag === 'textarea') return;
   const k = e.key.toLowerCase();
+  if (G.selecting) {
+    if (k === 'arrowleft' || k === 'a') { selNav(-1); e.preventDefault(); }
+    else if (k === 'arrowright' || k === 'd') { selNav(1); e.preventDefault(); }
+    else if ((k === 'enter' || k === ' ') && tag !== 'button') { selConfirm(); e.preventDefault(); }
+    else if (k === 'escape') selCancel();
+    return;
+  }
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   keys[k] = true;
   if (k === 'e' || (k === 'enter' && tag !== 'button' && tag !== 'a')) action();
-  if (k === ' ' && UI.conductActive()) UI.conduct();
+  if (k === ' ') { if (UI.conductActive()) UI.conduct(); else jump(); }
+  if (k === 'q' || k === 'f') ability();
+  if (k === 'h') openSelect();
   if (k === 't' && G.mode === 'surface') takeOff();
   if (k === 'v') toggleView();
   if (k === 'escape') UI.closePanel();
@@ -596,6 +607,109 @@ function drawMinimap() {
   mctx.restore();
 }
 
+/* ================= HERO: effects, select, jump ================= */
+let bursts = [];
+function makeBurst(scene, pos, hex, kind) {
+  const n = LOW ? 28 : 56, col = new THREE.Color(hex);
+  const geo = new THREE.BufferGeometry(); const arr = new Float32Array(n * 3); geo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: kind === 'petals' ? 1.0 : .8, map: dotTex, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+  pts.frustumCulled = false; scene.add(pts);
+  const o = pos.clone(); const P = [];
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, rise = kind === 'flow' || kind === 'petals';
+    P.push({ a, sp: rise ? .8 + Math.random() * 1.6 : 3 + Math.random() * 5, up: rise ? 2 + Math.random() * 3 : 1 + Math.random() * 4, w: kind === 'flow' ? 2.5 : 0 });
+  }
+  let ring = null;
+  if (kind === 'roar' || kind === 'shock' || kind === 'beep' || kind === 'spark') {
+    ring = new THREE.Mesh(new THREE.RingGeometry(.8, 1.0, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .9, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+    ring.rotation.x = -Math.PI / 2; ring.position.copy(o).add(new V3(0, .15, 0)); scene.add(ring);
+  }
+  let flash = null;
+  if (kind === 'flash') { flash = sprite(glowTex(hex), 6, .9); flash.position.copy(o).add(new V3(0, 1.4, 0)); scene.add(flash); }
+  const b = { scene, pts, ring, flash, t: 0, dur: 1.5, update(dt) {
+    this.t += dt; const t = this.t, k = t / this.dur;
+    for (let i = 0; i < n; i++) {
+      const p = P[i], a = p.a + p.w * t, r = p.sp * Math.min(t, .9);
+      arr[i * 3] = o.x + Math.cos(a) * r; arr[i * 3 + 1] = o.y + 1 + p.up * t - 4 * t * t * (kind === 'flow' || kind === 'petals' ? .1 : 1); arr[i * 3 + 2] = o.z + Math.sin(a) * r;
+    }
+    geo.attributes.position.needsUpdate = true; pts.material.opacity = Math.max(0, 1 - k);
+    if (ring) { const s = 1 + t * 7; ring.scale.set(s, s, 1); ring.material.opacity = Math.max(0, .9 * (1 - k)); }
+    if (flash) { flash.scale.setScalar(6 + t * 10); flash.material.opacity = Math.max(0, .9 * (1 - k * 1.5)); }
+    return t < this.dur;
+  }, dispose() { scene.remove(pts); geo.dispose(); pts.material.dispose(); if (ring) { scene.remove(ring); ring.geometry.dispose(); ring.material.dispose(); } if (flash) { scene.remove(flash); flash.material.dispose(); } } };
+  bursts.push(b); return b;
+}
+function updateBursts(dt) { bursts = bursts.filter(b => { if (b.update(dt)) return true; b.dispose(); return false; }); }
+function jump() {
+  if (G.mode !== 'surface' || !surf || surf.intro < 1 || G.selecting) return;
+  if (surf.jy <= .001) { surf.vy = 8.5; }
+}
+function ability() {
+  if (G.mode !== 'surface' || !surf || surf.intro < 1 || G.selecting || surf.abCd > 0) return;
+  surf.abCd = 1.4; surf.abT = .001;
+  makeBurst(surf.scene, surf.player.position, surf.player.userData.color, surf.player.userData.kind);
+}
+function swapPlayer() {
+  if (!surf) return; const old = surf.player, nu = buildHero(G.hero || 'leo');
+  nu.position.copy(old.position); nu.rotation.copy(old.rotation); surf.scene.add(nu); surf.scene.remove(old); disposeScene(old); surf.player = nu;
+}
+let pv = null;
+function buildPreview() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#070a18'); scene.fog = new THREE.Fog('#070a18', 14, 40);
+  starfield(scene);
+  scene.add(new THREE.HemisphereLight('#bcd4ff', '#3a2a18', .9));
+  const key = new THREE.DirectionalLight('#fff1d6', 2.4); key.position.set(4, 7, 6); scene.add(key);
+  const rim = new THREE.PointLight('#ffffff', 40, 20); rim.position.set(-4, 3, -4); scene.add(rim);
+  const ped = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.7, .3, 40), mat('#1a2140', { metalness: .6, roughness: .35 })); base.position.y = -.15; ped.add(base);
+  const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.55, .05, 8, 64), mat('#D8C38A', { emissive: '#D8C38A', emissiveIntensity: .8 })); r1.rotation.x = Math.PI / 2; r1.position.y = .02; ped.add(r1);
+  const gl = sprite(glowTex('#D8C38A'), 9, .35); gl.position.y = .2; ped.add(gl);
+  scene.add(ped);
+  const mist = makeMist(scene, LOW ? 40 : 90, 24, 5, .09);
+  pv = { scene, rim, gl, hero: null, mist, t: 0, next: 1.6, spin: 0 };
+  return pv;
+}
+function showPreviewHero(i) {
+  if (!pv) buildPreview();
+  if (pv.hero) { pv.scene.remove(pv.hero); disposeScene(pv.hero); }
+  const h = HEROES[i]; pv.hero = buildHero(h.id); pv.hero.position.set(0, 0, 0); pv.scene.add(pv.hero);
+  pv.rim.color.set(h.color); pv.gl.material.color.set(h.color); pv.next = 1.2; pv.ab = 0;
+}
+function updatePreview(dt, t) {
+  pv.spin += dt * .7; pv.hero.rotation.y = pv.spin;
+  pv.next -= dt; if (pv.next <= 0) { pv.next = 4.5; pv.ab = .001; makeBurst(pv.scene, new V3(0, 0, 0), pv.hero.userData.color, pv.hero.userData.kind); }
+  if (pv.ab > 0) { pv.ab += dt / .9; if (pv.ab >= 1) pv.ab = 0; }
+  pv.hero.userData.tick(dt, t, { speed: 0, ab: pv.ab });
+  updateBursts(dt); pv.mist.update(dt, new V3(0, 2, 0));
+  const portrait = innerHeight > innerWidth * 1.05;
+  if (portrait) { camera.position.set(0, 2.2, 8.6); camera.up.set(0, 1, 0); camera.lookAt(0, .75, 0); }
+  else { camera.position.set(-2.4, 2.0, 5.2); camera.up.set(0, 1, 0); camera.lookAt(-2.4, 1.2, 0); }
+}
+function openSelect() {
+  if (G.selecting || !G.started || G.landing || (G.mode !== 'space' && G.mode !== 'surface') || (G.mode === 'surface' && surf && surf.intro < 1)) return;
+  G.selecting = true; document.body.classList.add('selecting'); UI.closePanel(); UI.stopMusic();
+  G.selIdx = Math.max(0, HEROES.findIndex(h => h.id === (G.hero || 'leo')));
+  for (const k in keys) keys[k] = false;
+  bursts.forEach(b => b.dispose()); bursts = [];
+  showPreviewHero(G.selIdx); UI.showSelect(true, G.selIdx);
+}
+function selSet(i) { G.selIdx = (i + HEROES.length) % HEROES.length; showPreviewHero(G.selIdx); UI.showSelect(true, G.selIdx); }
+function selNav(d) { selSet(G.selIdx + d); }
+function closeSelect() {
+  G.selecting = false; document.body.classList.remove('selecting'); UI.showSelect(false);
+  bursts.forEach(b => b.dispose()); bursts = [];
+  if (pv && pv.hero) { pv.scene.remove(pv.hero); disposeScene(pv.hero); pv.hero = null; }
+}
+function selConfirm() {
+  const h = HEROES[G.selIdx]; G.hero = h.id;
+  try { localStorage.setItem('rb-hero', h.id); } catch (e) {}
+  closeSelect(); if (surf) swapPlayer(); UI.toast('Held gewählt: ' + h.name);
+  if (surf) setTimeout(ability, 350);
+}
+function selCancel() { closeSelect(); }
+try { const sv = localStorage.getItem('rb-hero'); if (sv && HEROES.some(h => h.id === sv)) G.hero = sv; } catch (e) {}
+G.openSelect = openSelect; G.selSet = selSet; G.selNav = selNav; G.selConfirm = selConfirm; G.selCancel = selCancel; G.jump = jump; G.ability = ability;
+
 /* ================= LOOP ================= */
 const clock = new THREE.Clock();
 const camTarget = new V3(), look = new V3();
@@ -697,19 +811,23 @@ function updateSurface(dt, t) {
   const P = surf.player; const { x: turn, y: fwdIn } = axis();
   surf.yaw -= turn * 2.6 * dt;
   const f = new V3(Math.sin(surf.yaw), 0, Math.cos(surf.yaw));
-  const speed = fwdIn * (fwdIn > 0 ? 7 : 4);
+  const speed = fwdIn * (fwdIn > 0 ? (keys['shift'] ? 11 : 7) : 4);
   P.position.addScaledVector(f, speed * dt);
   const d = Math.hypot(P.position.x, P.position.z); if (d > 75) P.position.multiplyScalar(75 / d);
   for (const it of surf.interact) { const v = new V3(P.position.x - it.pos.x, 0, P.position.z - it.pos.z); const L = v.length(); if (L < 1.6) P.position.addScaledVector(v.normalize(), 1.6 - L); }
-  P.position.y = groundH(P.position.x, P.position.z);
+  // jump
+  surf.vy -= 22 * dt; surf.jy += surf.vy * dt; if (surf.jy <= 0) { surf.jy = 0; surf.vy = 0; }
+  P.position.y = groundH(P.position.x, P.position.z) + surf.jy;
   P.rotation.y = surf.yaw;
-  const moving = Math.abs(speed) > .1, ph = t * 9;
-  P.userData.legs.forEach((l, i) => l.rotation.x = moving ? Math.sin(ph + i * Math.PI) * .7 : l.rotation.x * .8);
-  P.userData.arms.forEach((a, i) => a.rotation.x = moving ? Math.sin(ph + i * Math.PI + Math.PI) * .6 : a.rotation.x * .8);
-  P.children[0].position.y = 1.05 + (moving ? Math.abs(Math.sin(ph)) * .06 : 0);
+  // ability progress
+  surf.abCd = Math.max(0, surf.abCd - dt);
+  if (surf.abT > 0) { surf.abT += dt / .9; if (surf.abT >= 1) surf.abT = 0; }
+  P.userData.tick(dt, t, { speed: Math.abs(speed), air: surf.jy > .08, ab: surf.abT });
+  updateBursts(dt);
+  if (!G.hero && !G.asked) { G.asked = true; openSelect(); return; }
   // camera third person
   const rgt = new V3(-f.z, 0, f.x).multiplyScalar(-1); // screen-right
-  camTarget.copy(P.position).addScaledVector(f, -7).addScaledVector(rgt, 1.6).add(new V3(0, 4.8, 0));
+  camTarget.copy(P.position).addScaledVector(f, -5.8).addScaledVector(rgt, 1.3).add(new V3(0, 4.0, 0));
   camera.position.lerp(camTarget, 1 - Math.exp(-(reduce ? 20 : 5) * dt));
   look.copy(P.position).addScaledVector(f, 5).add(new V3(0, 1.6, 0)); camera.up.set(0, 1, 0); camera.lookAt(look);
   // interactables
@@ -760,6 +878,7 @@ function loop() {
     camera.position.set(S.pos.x + Math.sin(t * .15) * 6, 4.5, S.pos.z + 14); camera.lookAt(S.pos.x, 1, S.pos.z - 20);
     spaceMist.update(dt, camera.position); renderer.render(space, camera); updateLabels(); return;
   }
+  if (G.selecting && pv && pv.hero) { updatePreview(dt, t); renderer.render(pv.scene, camera); return; }
   if (mode === 'landing') { updateLanding(dt, t); renderer.render(space, camera); }
   else if (mode === 'surface' && surf) { updateSurface(dt, t); renderer.render(surf.scene, camera); }
   else { updateSpace(dt, t); renderer.render(space, camera); }
