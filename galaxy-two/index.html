@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Galaxy Two – Das Internet als Galaxie</title>
+<meta name="description" content="Galaxy Two – Das Internet als Galaxie: Nach und nach das gesamte Internet als Galaxie: YouTube rot, Wikipedia weiß-schwarz, Alphabet bunt, Apple weiß-neonblau, Hüter des Lichts gold-weiß – plus Brandt Solutions, Coachings, welTVision und DIP-Partei.">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+<canvas id="sky" aria-label="Raumschiff-Flugwelt: Galaxien und Planeten anfliegen"></canvas>
+<div id="labels"></div>
+<div id="cockpit" aria-hidden="true">
+  <div class="frame top"></div><div class="frame left"></div><div class="frame right"></div>
+  <div class="dash">
+    <div class="gauge"><span>Tempo</span><b id="gSpeed">0</b><i><em id="gSpeedBar"></em></i></div>
+    <div class="gauge center"><span id="gTarget">Ziel: –</span><b id="gDist">–</b><i><em id="gDistBar"></em></i></div>
+    <div class="gauge"><span>Höhe / Modus</span><b id="gAlt">Flug</b><i><em id="gAltBar"></em></i></div>
+  </div>
+  <div id="crosshair"></div>
+</div>
+<div id="fade"></div>
+
+<header class="hud" id="top">
+  <div id="brand">
+    <h1>Galaxy Two</h1>
+    <p id="hint">Ein Universum, viele Sonnensysteme · Sonnensystem antippen = reinfliegen · WASD/Pfeile fliegen · E landen · T abheben · V Ansicht</p>
+    <p id="build"></p>
+  </div>
+  <div id="topBtns"><button id="helpBtn" type="button">Hilfe</button><button id="changeBtn" type="button">Charakter / Crew ändern</button><button id="listBtn" type="button">Lieber lesen statt fliegen?</button></div>
+</header>
+
+<div class="hud" id="compass" aria-hidden="true"></div>
+<aside class="hud" id="legend" aria-label="Farb-Legende"></aside>
+<canvas class="hud" id="minimap" width="118" height="118" aria-label="Minimap"></canvas>
+<div class="hud" id="toast" role="status"></div>
+<div class="hud" id="prompt"></div>
+<div class="hud" id="nearBox"></div>
+
+<div class="hud" id="joy" aria-label="Thumb-Joystick"><div id="stick"></div></div>
+<div class="hud" id="actions">
+  <button id="landBtn" type="button">LAND</button>
+  <button id="takeoffHud" type="button">T · Abheben</button>
+</div>
+
+<nav class="hud" id="galNav" aria-label="Galaxie wählen – Autopilot"></nav>
+
+
+<div id="pilotChip" class="hud" hidden></div>
+<section id="setup" hidden aria-label="Start: Charakter und Crew wählen">
+ <div class="setupCard">
+  <p class="setupKicker">Galaxy Two · Das Internet als Galaxie</p>
+  <div id="setupBody"></div>
+ </div>
+</section>
+<section class="panel" id="planetPanel" hidden aria-label="Station">
+  <button class="close" type="button" aria-label="Schließen">×</button>
+  <div class="body"></div>
+</section>
+<section class="panel" id="listPanel" hidden aria-label="Alle Galaxien und Planeten als Liste">
+  <button class="close" type="button" aria-label="Schließen">×</button>
+  <h2>Alle Galaxien &amp; Planeten</h2>
+  <p class="sub">Planet antippen – der Autopilot fliegt dich hin. Landen mit E oder LAND.</p>
+  <div class="body"></div>
+</section>
+
+<noscript><p style="position:fixed;inset:20px;z-index:60;color:#fff">Diese Galaxien-Welt braucht JavaScript. Brandt Solutions: Klein 300 € · Mittel 600 € · Heavy 2.400 € Ersteinschätzung, Hosting 50 €/Monat. Nachricht kopieren und direkt an uns schicken – wir melden uns persönlich zurück.</p></noscript>
+<script src="assets/data.js?v=1"></script>
+<script src="assets/engine.js?v=1"></script>
+</body>
+</html>
