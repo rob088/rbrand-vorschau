@@ -177,3 +177,53 @@ body.coarse #joy{display:block}
  .plabel{font-size:13px}.plabel.gal{font-size:15px}
  #galNav button{font-size:13px}
 }
+
+/* Galaxy Two v4: Aufräumung nach Desktop-Test (Labels/Nav/Titel/REDEN/Info-Karte) */
+/* Labels: Sicherheitsnetz, falls eine Schätzung danebenliegt – nie über den Rand */
+.plabel{max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis}
+/* Galaxie-Navigation: Scrollbarkeit sichtbar – Scrollbar + Fade rechts + Pfeil-Hinweis.
+   padding-right hält den letzten Eintrag (Netflix) aus Fade/Pfeil heraus. */
+#galNav{scrollbar-width:thin;scrollbar-color:rgba(216,195,138,.55) rgba(255,255,255,.06);
+ padding-right:78px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);
+ mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+#galNav::-webkit-scrollbar{display:block;height:6px}
+#galNav::-webkit-scrollbar-track{background:rgba(255,255,255,.06)}
+#galNav::-webkit-scrollbar-thumb{background:rgba(216,195,138,.55);border-radius:3px}
+#galNavHint{right:12px;bottom:calc(16px + env(safe-area-inset-bottom));width:36px;height:36px;z-index:33;
+ border-radius:50%;border:1px solid rgba(216,195,138,.65);cursor:pointer;
+ background:radial-gradient(circle at 35% 30%,rgba(255,240,190,.95),rgba(216,195,138,.82));
+ color:#191204;font-size:22px;line-height:1;font-weight:600;
+ box-shadow:0 0 22px rgba(216,195,138,.55);animation:navNudge 1.6s ease-in-out infinite}
+#galNavHint.off{display:none}
+@keyframes navNudge{50%{transform:translateX(4px)}}
+/* LAND/REDEN: vollständig im Bild (Safe-Margin inkl. Safe-Area), immer obenauf */
+#actions{right:max(38px,calc(env(safe-area-inset-right) + 30px));align-items:center;z-index:32}
+#landBtn{flex:none;box-sizing:border-box}
+#takeoffHud{white-space:nowrap}
+#prompt{z-index:31}
+/* Planeten-Info-Karte: unter der Minimap statt über dem LAND-Button */
+#nearBox{right:28px;top:258px;bottom:auto;max-width:300px;pointer-events:none;z-index:21;
+ background:rgba(6,9,20,.42);border-radius:14px;padding:10px 12px;backdrop-filter:blur(3px)}
+/* Toast auf Oberfläche/Landung unter den Planetentitel, nicht darüber */
+body.surface #toast,body.landing #toast{top:192px}
+@media(min-width:761px) and (max-width:1023px){
+ #nearBox{right:34px;top:250px}
+ body.surface #toast,body.landing #toast{top:210px}
+}
+@media(max-width:760px){
+ #nearBox{right:32px;top:214px;max-width:min(62vw,260px)}
+ #actions{right:max(36px,calc(env(safe-area-inset-right) + 30px));bottom:132px}
+ body.surface #toast,body.landing #toast{top:260px}
+ #galNavHint{bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+@media(max-height:540px){ /* Querformat/kurze Fenster: nichts stapelt sich übereinander */
+ #legend{display:none}
+ #brand p{display:none}
+ #minimap{width:84px;height:84px;top:80px}
+ #nearBox{top:172px;max-width:260px}
+ body.surface #toast,body.landing #toast{top:196px}
+}
+@media(min-width:761px) and (max-width:1023px) and (min-height:541px){
+ #legend{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;font-size:10px;top:140px}
+ #legend div{margin:3px 0;white-space:nowrap}
+}
