@@ -10,9 +10,9 @@
 #cockpit .frame.top{top:0;left:0;right:0;height:26px;border-bottom:2px solid rgba(216,195,138,.55);border-radius:0 0 50% 50%/0 0 22px 22px}
 #cockpit .frame.left{left:0;top:0;bottom:0;width:26px;border-right:2px solid rgba(216,195,138,.45);border-radius:0 50% 50% 0/0 30% 30% 0}
 #cockpit .frame.right{right:0;top:0;bottom:0;width:26px;border-left:2px solid rgba(216,195,138,.45);border-radius:50% 0 0 50%/30% 0 0 30%}
-#cockpit .dash{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;display:flex;gap:10px;background:linear-gradient(180deg,rgba(26,29,46,.92),rgba(8,10,20,.95));border:1px solid rgba(216,195,138,.6);border-bottom:none;border-radius:22px 22px 0 0;padding:10px 16px 8px;box-shadow:0 -6px 30px rgba(0,0,0,.6)}
-.gauge{min-width:104px;text-align:center;font-family:system-ui}
-.gauge span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#d8c38a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+#cockpit .dash{position:absolute;left:50%;transform:translateX(-50%);bottom:78px;width:min(96vw,540px);display:flex;gap:10px;background:linear-gradient(180deg,rgba(26,29,46,.92),rgba(8,10,20,.95));border:1px solid rgba(216,195,138,.6);border-bottom:none;border-radius:22px 22px 0 0;padding:10px 16px 8px;box-shadow:0 -6px 30px rgba(0,0,0,.6)}
+.gauge{flex:1;min-width:0;text-align:center;font-family:system-ui}
+.gauge span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#d8c38a;white-space:nowrap}
 .gauge b{font-size:19px;color:#8fd3ff}
 .gauge i{display:block;height:5px;background:rgba(255,255,255,.14);border-radius:3px;margin-top:3px;overflow:hidden}
 .gauge em{display:block;height:100%;width:0;background:linear-gradient(90deg,#2a7fd6,#8fd3ff,#d8c38a);border-radius:3px;transition:width .15s}
@@ -34,7 +34,7 @@ button{font-family:system-ui;cursor:pointer}
 #legend{left:34px;top:150px;background:rgba(6,9,20,.55);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:9px 12px;font:12px system-ui;backdrop-filter:blur(5px)}
 #legend div{margin:3px 0}#legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;box-shadow:0 0 8px currentColor}
 #minimap{right:34px;top:120px;border:1px solid rgba(216,195,138,.5);border-radius:50%;background:rgba(4,6,14,.72)}
-#toast{left:50%;top:86px;transform:translateX(-50%);background:rgba(6,9,20,.85);border:1px solid rgba(216,195,138,.6);border-radius:999px;padding:7px 17px;font:14px system-ui;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
+#toast{left:50%;top:122px;transform:translateX(-50%);background:rgba(6,9,20,.88);border:1px solid rgba(216,195,138,.6);border-radius:18px;padding:8px 16px;font:14px/1.35 system-ui;opacity:0;transition:opacity .3s;pointer-events:none;white-space:normal;text-align:center;width:max-content;max-width:min(92vw,560px);z-index:35}
 #prompt{left:50%;bottom:158px;transform:translateX(-50%);background:rgba(6,9,20,.85);border:1px solid #8fd3ff;border-radius:999px;padding:8px 18px;font:600 14px system-ui;display:none;white-space:nowrap}
 #nearBox{right:34px;bottom:158px;text-align:right;font:13px system-ui;color:#cfe9ff;text-shadow:0 1px 8px #000;display:none}
 #joy{left:34px;bottom:120px;width:124px;height:124px;border-radius:50%;border:1px solid rgba(216,195,138,.55);background:radial-gradient(circle,rgba(216,195,138,.13),rgba(6,9,20,.5));touch-action:none;display:none}
@@ -46,11 +46,12 @@ body.coarse #joy{display:block}
 #landBtn.ready{box-shadow:0 0 34px rgba(255,230,160,.85);animation:pulse 1.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 52px rgba(255,230,160,.95)}}
 #takeoffHud{background:rgba(6,9,20,.75);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 13px;font-weight:600}
-#galNav{left:0;right:0;bottom:0;display:flex;gap:7px;overflow-x:auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(4,5,11,.92),transparent);scrollbar-width:none}
+#galNav{left:0;right:0;bottom:0;display:flex;gap:7px;overflow-x:auto;padding:10px 38px calc(10px + env(safe-area-inset-bottom)) 14px;background:linear-gradient(0deg,rgba(4,5,11,.94),rgba(4,5,11,.55) 70%,transparent);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);scroll-snap-type:x proximity}
 #galNav::-webkit-scrollbar{display:none}
-#galNav button{flex:none;background:rgba(6,9,20,.78);color:#fff;border:1px solid;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px}
+#galNav button{flex:none;scroll-snap-align:start;background:rgba(6,9,20,.78);color:#fff;border:1px solid;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px}
 #galNav button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;box-shadow:0 0 8px currentColor}
 /* Panels */
+.panel[hidden]{display:none!important}
 .panel{position:fixed;z-index:50;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,94vw);max-height:86dvh;overflow:auto;background:linear-gradient(180deg,rgba(16,20,38,.97),rgba(8,10,20,.97));border:1px solid rgba(216,195,138,.65);border-radius:20px;padding:22px 24px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
 .panel .close{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:19px}
 .panel h2{margin:0 40px 4px 0;font-size:26px}.panel h3{color:#d8c38a;margin:16px 0 5px;font-size:18px}
@@ -67,8 +68,10 @@ body.coarse #joy{display:block}
  #top{left:32px;right:32px;top:32px}#brand p{max-width:56vw;font-size:12px}
  #legend{display:none}#minimap{width:84px;height:84px;top:118px;right:32px}
  #compass{display:none}
- #cockpit .dash{bottom:58px;padding:8px 10px 6px;gap:6px;max-width:96vw}
- .gauge{min-width:82px}.gauge b{font-size:15px}.gauge span{font-size:9px;max-width:104px}
+ #cockpit .dash{bottom:72px;padding:8px 10px 6px;gap:6px}
+ #toast{top:138px;font-size:13px}
+ #galNav button{padding:7px 11px;font-size:12px}
+ .gauge b{font-size:15px}.gauge span{font-size:9px}
  #joy{left:30px;bottom:132px;width:112px;height:112px}
  #actions{right:30px;bottom:132px}#landBtn{width:80px;height:80px}
  #prompt{bottom:252px;font-size:13px}

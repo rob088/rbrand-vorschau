@@ -1,7 +1,7 @@
 // Universal Solutions – Galaxien anfliegen. Eigene Canvas-Engine, keine Abhängigkeiten.
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
-const BUILD='Build 2026-12-16 · Galaxie v3';
+const BUILD='Build 2026-12-16 · Galaxie v4';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -37,7 +37,7 @@ const stars=[];{let s=4242;const rnd=()=>{s=(s*16807)%2147483647;return s/214748
 for(let i=0;i<(lite?420:800);i++)stars.push([(rnd()-0.5)*6000,(rnd()-0.5)*3600,(rnd()-0.5)*6000,0.6+rnd()*1.7]);}
 
 // ---------- Zustand ----------
-const ship={pos:[0,520,2350],yaw:0,pitch:-0.07,roll:0,speed:0};
+const ship={pos:[0,640,3350],yaw:0,pitch:-0.05,roll:0,speed:0};
 let mode='space'; // space | landing | surface
 let view=0; // 0 Cockpit, 1 Schiff, 2 Übersicht
 const VIEWNAMES=['Cockpit','Schiff','Übersicht'];
@@ -59,14 +59,14 @@ function flyToPlanet(p){if(mode==='surface')takeoff();target={kind:'planet',ref:
 
 // Listen-Ansicht
 function buildList(){
-$('#listPanel.body').innerHTML=GAL.map(g=>`<div class="listGal"><h3 style="color:${g.color}">${g.name}</h3><p class="sub">${g.desc}</p>`+
+$('#listPanel .body').innerHTML=GAL.map(g=>`<div class="listGal"><h3 style="color:${g.color}">${g.name}</h3><p class="sub">${g.desc}</p>`+
 g.planets.map(p=>`<button type="button" data-planet="${planets.indexOf(p)}"><b>${p.name}</b> <span>– ${p.desc}</span><br><span>Stationen: ${p.stations.map(s=>s.title).join(' · ')}</span></button>`).join('')+'</div>').join('');
 }
 buildList();
 $('#listBtn').onclick=()=>{$('#listPanel').hidden=false;};
-$('#listPanel.close').onclick=()=>{$('#listPanel').hidden=true;};
-$('#listPanel.body').addEventListener('click',e=>{const b=e.target.closest('button[data-planet]');if(!b)return;$('#listPanel').hidden=true;flyToPlanet(planets[+b.dataset.planet]);});
-$('#planetPanel.close').onclick=()=>{$('#planetPanel').hidden=true;};
+$('#listPanel .close').onclick=()=>{$('#listPanel').hidden=true;};
+$('#listPanel .body').addEventListener('click',e=>{const b=e.target.closest('button[data-planet]');if(!b)return;$('#listPanel').hidden=true;flyToPlanet(planets[+b.dataset.planet]);});
+$('#planetPanel .close').onclick=()=>{$('#planetPanel').hidden=true;};
 
 // ---------- Stationen-Panel + Finder + Anfrage ----------
 const PROBLEMS=[['Belege und Buchhaltung unsortiert','Buchhaltung'],['Angebote dauern zu lange','Tool Planet'],['Kunden- und Projektakten verstreut','CRM & Kundenakte'],['Termine oder Wartungen werden vergessen','Wartung & Termine'],['Anfragen kommen unstrukturiert rein','Webseite'],['Keine Webseite oder kaum Sichtbarkeit','Webseite'],['Team- und Urlaubsplanung ist Chaos','Dashboard']];
@@ -74,7 +74,7 @@ function openStation(p,st){
 const finder=p.name==='Tool Planet'?`<div class="station finder"><h3>Wo klemmt es bei dir?</h3>`+
 PROBLEMS.map((pr,i)=>`<label><input type="checkbox" class="prob" value="${i}">${pr[0]}</label>`).join('')+
 `<p id="finderResult">Kreuze an, was zutrifft – du bekommst eine Ersteinschätzung.</p></div>`:'';
-$('#planetPanel.body').innerHTML=`<p class="sub" style="color:${p.galaxy.color}">${p.galaxy.name} · ${p.name}</p><h2>${st.title}</h2><p>${st.text}</p>`+
+$('#planetPanel .body').innerHTML=`<p class="sub" style="color:${p.galaxy.color}">${p.galaxy.name} · ${p.name}</p><h2>${st.title}</h2><p>${st.text}</p>`+
 (st.link?`<p><button type="button" class="tapBtn" id="tapLink">${st.title} öffnen</button></p>`:'')+finder+
 `<div class="station"><h3>Anfrage kopieren</h3><textarea id="enquiry">Hallo Brandt Solutions, ich war auf dem Planeten ${p.name} (${p.galaxy.name}) und möchte mehr erfahren. Mein Thema: </textarea>
 <p><button type="button" class="copyBtn" id="copyBtn">Nachricht kopieren</button></p>
@@ -92,7 +92,7 @@ $('#finderResult').textContent=sel.length?`Empfehlung: ${[...new Set(sel.map(s=>
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;keys[e.key]=true;
 if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
 if(k==='e')actionE(); if(k==='t'&&mode==='surface')takeoff();
-if(k==='v'&&mode==='space'){view=(view+1)%3;document.body.className=document.body.className.replace(/view-\w+/g,'').trim();document.body.classList.add('view-'+['cockpit','ship','overview'][view]);toast('Ansicht: '+VIEWNAMES[view]);}
+if(k==='v'&&mode==='space'){view=(view+1)%3;document.body.classList.remove('view-cockpit','view-ship','view-overview');document.body.classList.add('view-'+['cockpit','ship','overview'][view]);toast('Ansicht: '+VIEWNAMES[view]);}
 if(k==='h'&&mode==='surface'){player.hero=(player.hero+1)%HEROES.length;toast('Held: '+HEROES[player.hero][0]);}
 if(k==='q'&&mode==='surface'){player.pulse=1;toast(HEROES[player.hero][0]+' wirkt eine Fähigkeit');}
 if(k===' '&&mode==='surface'&&player.jumpY===0)player.vy=7.5;
@@ -134,7 +134,7 @@ function project(p,b,cam){const dx=p[0]-cam[0],dy=p[1]-cam[1],dz=p[2]-cam[2];
 const x=dx*b.right[0]+dy*b.right[1]+dz*b.right[2];
 const y=dx*b.up[0]+dy*b.up[1]+dz*b.up[2];
 const z=dx*b.fwd[0]+dy*b.fwd[1]+dz*b.fwd[2];
-if(z<8)return null;const f=H*0.95;let sx=W/2+f*x/z,sy=H*0.46-f*y/z;
+if(z<8)return null;const f=Math.min(H*0.95,Math.max(W*0.92,320));let sx=W/2+f*x/z,sy=H*0.46-f*y/z;
 // Banking: Bild leicht rollen
 if(ship.roll){const cx=W/2,cyy=H*0.46,cos=Math.cos(ship.roll),sin=Math.sin(ship.roll);
 const rx=sx-cx,ry=sy-cyy;sx=cx+rx*cos-ry*sin;sy=cyy+rx*sin+ry*cos;}
@@ -163,7 +163,7 @@ ship.yaw+=turn*1.5*dt+dragDX;ship.pitch=clamp(ship.pitch+pitchIn*0.9*dt-dragDY,-
 dragDX=dragDY=0;
 ship.roll+=((-turn*0.32)-ship.roll)*Math.min(1,dt*5);
 let thrust=0;
-if(keys['w'])thrust=1; if(keys['s'])thrust=-0.55;
+if(keys['w']||keys['arrowup'])thrust=1; if(keys['s']||keys['arrowdown'])thrust=-0.55;
 if(joyY<-0.25)thrust=Math.max(thrust,-joyY);
 if(target){
 const d=dist3(ship.pos,target.pos);
@@ -176,7 +176,7 @@ const stopAt=target.kind==='planet'?target.ref.r*4.2:target.ref.maxOrbit+330;
 thrust=d>stopAt?clamp((d-stopAt)/700,0.18,1):0;
 if(d<=stopAt+6){const t=target;target=null;ship.speed*=0.25;
 toast(t.kind==='planet'?t.name+' erreicht – E oder LAND zum Landen':t.name+' erreicht – Planet antippen oder weiterfliegen');}
-if(keys['w']||keys['s']||Math.abs(joyX)>0.6)target=null; // manuell übernehmen
+if(keys['a']||keys['d']||keys['arrowleft']||keys['arrowright']||Math.abs(joyX)>0.6)target=null; // manuell übernehmen
 }
 const maxSpeed=target&&dist3(ship.pos,target.pos)>1700?1500:640;
 ship.speed+= (thrust*maxSpeed-ship.speed)*Math.min(1,dt*(thrust?0.9:0.55));
@@ -275,14 +275,14 @@ if(nearPlanet===p){ctx.strokeStyle='#ffe9b0';ctx.lineWidth=2;ctx.setLineDash([7,
 ctx.beginPath();ctx.arc(q.x,q.y,r*1.28,performance.now()/500,performance.now()/500+7);ctx.stroke();ctx.setLineDash([]);}
 }});
 const d=dist3(ship.pos,p.pos);
-if((d<1750||view===2)&&q.x>30&&q.x<W-30&&q.y>70&&q.y<H-120)
-labelItems.push({x:q.x,y:q.y-r-8,text:p.name,color:p.color,z:q.z,onclick:()=>flyToPlanet(p)});
+if((d<1750||view===2)&&q.x>-40&&q.x<W+40&&q.y>56&&q.y<H-130)
+labelItems.push({x:clamp(q.x,64,W-64),y:q.y-r-8,text:p.name,color:p.color,z:q.z,onclick:()=>flyToPlanet(p)});
 }
 // Galaxie-Labels wenn weit weg / Übersicht
 for(const gal of GAL){const q=project(gal.center,b,cam);if(!q)continue;
 const d=dist3(ship.pos,gal.center);
-if((d>820||view===2)&&q.x>50&&q.x<W-50&&q.y>80&&q.y<H-140)
-labelItems.push({x:q.x,y:q.y-44,text:gal.name+' · '+gal.short,color:gal.color,z:q.z,gal:true,onclick:()=>flyToGalaxy(gal)});}
+if((d>820||view===2)&&q.x>-90&&q.x<W+90&&q.y>64&&q.y<H-150)
+labelItems.push({x:clamp(q.x,86,W-86),y:q.y-44,text:gal.name+' · '+gal.short,color:gal.color,z:q.z,gal:true,onclick:()=>flyToGalaxy(gal)});}
 drawList.sort((a,b2)=>b2.z-a.z).forEach(d=>d.fn());
 ctx.globalAlpha=1;
 labelItems.sort((a,b2)=>a.z-b2.z);
@@ -442,7 +442,7 @@ ctx.restore();
 const mm=$('#minimap').getContext('2d');
 function drawMinimap(){
 mm.clearRect(0,0,118,118);
-const scale=118/8200,cx=59,cy=59+118*0.16;
+const scale=118/9800,cx=59,cy=69;
 for(const g of GAL){mm.fillStyle=g.color;mm.globalAlpha=0.85;
 mm.beginPath();mm.arc(cx+g.center[0]*scale,cy+g.center[2]*scale,7,0,7);mm.fill();}
 mm.globalAlpha=1;mm.fillStyle='#fff';
@@ -512,5 +512,7 @@ else{updateSurface(dt);drawSurface();}
 drawMinimap();updateHUD(nearDist);
 }
 document.body.classList.add('view-cockpit');
+window.__GALAXY={ship,planets,galaxies:GAL,flyToGalaxy,flyToPlanet,
+get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;}};
 toast('Willkommen an Bord – vor dir das Universum: blau Brandt Solutions, gold Coachings, lila-gold Universal Solutions. Sonnensystem antippen und reinfliegen.');
 requestAnimationFrame(frame);
