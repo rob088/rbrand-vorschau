@@ -1,3 +1,3 @@
-# Galaxy Two – Das Internet als Galaxie
+# Galaxy Two – Das Internet als Galaxie (v2)
 
-Entwurf (noindex). Eigene Sonnensysteme plus Internet-Galaxien: YouTube, Wikipedia, Alphabet/Google, Apple, Hüter des Lichts, GitHub, Spotify, Instagram/Meta, Amazon, Netflix. Echte Dienste nur per Tap-Link, keine Logos, kein Login, Mini-Editoren lokal.
+Entwurf (noindex). Nur Charakter-Auswahl. Auf jedem Planeten frei in 2.5D-Third-Person rumlaufen (WASD/Joystick, Kamera folgt), sechs Stationen pro Planet. 20 Galaxien, 143 Planeten, 858 Stationen: eigene Sonnensysteme plus Internet-Galaxien YouTube (inkl. Top-10-Kanalplaneten), Wikipedia, Alphabet/Google, Apple (Pages mit App-Deep-Link-Versuch, iCloud-Fallback und lokalen Drafts), Hüter des Lichts, GitHub, Spotify, Instagram/Meta, Amazon, Netflix. Echte Dienste nur per Tap-Link, keine Logos, kein Login, Mini-Editoren und Speaker-Dialoge lokal.

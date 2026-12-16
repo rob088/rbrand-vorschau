@@ -1,7 +1,7 @@
 // Universal Solutions – Galaxien anfliegen. Eigene Canvas-Engine, keine Abhängigkeiten.
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
-const BUILD='Build 2026-12-16 · Galaxy Two v1';
+const BUILD='Build 2026-12-16 · Galaxy Two v2';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -43,17 +43,13 @@ let view=0; // 0 Cockpit, 1 Schiff, 2 Übersicht
 const VIEWNAMES=['Cockpit','Schiff','Übersicht'];
 let target=null; // {kind:'planet'|'galaxy',ref,pos,name}
 let nearPlanet=null,currentPlanet=null,landT=0;
-const player={x:0,depth:0,vy:0,jumpY:0,dir:1,walk:0,hero:0,pulse:0};
-const CHARS=window.CHARACTERS||[],CREWS=window.CREWS||[];
-let sel={charId:'robin',customColor:'#38bdf8',customAccent:'#f5c451',crewId:'brandt',crewName:'',crewMembers:[]};
+const player={x:-880,z:0,depth:0,vy:0,jumpY:0,dir:1,walk:0,hero:0,pulse:0,camX:-880,camZ:0};
+const CHARS=window.CHARACTERS||[];
+let sel={charId:'robin',customColor:'#38bdf8',customAccent:'#f5c451'};
 let hadSaved=false;
 try{const raw=localStorage.getItem('galaxyTwoSel')||localStorage.getItem('galaxyOneSel');if(raw){sel=Object.assign(sel,JSON.parse(raw));hadSaved=true;}}catch(err){}
 function curChar(){const c=CHARS.find(x=>x.id===sel.charId)||CHARS[0];return c.id==='custom'?Object.assign({},c,{color:sel.customColor,accent:sel.customAccent,name:'Eigener Charakter'}):c;}
-function curCrew(){return CREWS.find(x=>x.id===sel.crewId)||CREWS[2];}
-function crewChars(){const ids=sel.crewId==='own'?(sel.crewMembers||[]):(curCrew().members||[]);
-return ids.map(id=>CHARS.find(c=>c.id===id)).filter(c=>c&&c.id!==sel.charId).slice(0,4);}
-function crewLabel(){return sel.crewId==='own'?(sel.crewName||'Eigene Crew'):curCrew().name;}
-function saveSel(){try{localStorage.setItem('galaxyTwoSel',JSON.stringify(sel));}catch(err){}}
+function saveSel(){try{localStorage.setItem('galaxyTwoSel',JSON.stringify({charId:sel.charId,customColor:sel.customColor,customAccent:sel.customAccent}));}catch(err){}}
 let setupOpen=false;
 const keys={};let joyX=0,joyY=0,dragDX=0,dragDY=0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -80,12 +76,32 @@ $('#planetPanel .close').onclick=()=>{$('#planetPanel').hidden=true;};
 
 // ---------- Stationen-Panel + Finder + Anfrage ----------
 const PROBLEMS=[['Belege und Buchhaltung unsortiert','Buchhaltung'],['Angebote dauern zu lange','Tool Planet'],['Kunden- und Projektakten verstreut','CRM & Kundenakte'],['Termine oder Wartungen werden vergessen','Wartung & Termine'],['Anfragen kommen unstrukturiert rein','Webseite'],['Keine Webseite oder kaum Sichtbarkeit','Webseite'],['Team- und Urlaubsplanung ist Chaos','Dashboard']];
+const SPEAKER_THEMES={'Jim Rohn':'einfache Disziplinen, jeden Tag wiederholt','Bob Proctor':'Mindset und klare Ziele','Tony Robbins':'Energie, Zustand und Entscheidungen','Chase Hughes':'Verhalten und Kommunikation verstehen','Sokrates':'Fragen stellen, bis die Wahrheit sichtbar wird','Hermetik':'Ursache und Wirkung im Alltag','Leon Hendrix':'Musik, Ausdruck und kreative Kraft','Dr. Tara Swart':'Gehirn, Fokus und Veränderung','Edward Huber':'persönlich abgestimmte nächste Schritte'};
+function escHtml(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function loadDrafts(key){try{const d=JSON.parse(localStorage.getItem(key+':drafts')||'[]');if(Array.isArray(d))return d;}catch(e){}
+try{const old=localStorage.getItem(key);if(old)return[{title:(old.split('\n')[0]||'').replace(/^# /,''),text:old.split('\n').slice(1).join('\n'),updated:Date.now()}];}catch(e){}return[];}
 function miniTool(p,st){
 if(!st.tool)return '';
 const key='galaxyTwo:'+p.galaxy.id+':'+p.name+':'+st.tool;
 let saved='';try{saved=localStorage.getItem(key)||'';}catch(e){}
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-if(st.tool==='doc')return `<div class="station mini"><h3>Dokument erstellen</h3><input id="miniTitle" placeholder="Titel" value="${esc((saved.split('\n')[0]||'').replace(/^# /,''))}"><textarea id="miniText" rows="7" placeholder="Text schreiben …">${esc(saved.split('\n').slice(1).join('\n'))}</textarea><p><button type="button" class="copyBtn" id="miniSave">Lokal speichern</button> <button type="button" class="copyBtn" id="miniDown">Als .txt herunterladen</button> <button type="button" class="copyBtn" id="miniCopy">Kopieren</button></p><p class="sub">Bleibt lokal in deinem Browser.</p></div>`;
+const esc=escHtml;
+if(st.tool==='speaker'){const name=st.speaker||p.name;const theme=SPEAKER_THEMES[name]||'persönliche Entwicklung';
+let prog={count:0,last:''};try{prog=Object.assign(prog,JSON.parse(localStorage.getItem('galaxyTwo:speaker:'+name)||'{}'));}catch(e){}
+const today=new Date().toISOString().slice(0,10);
+return `<div class="station mini speaker"><h3>${name} spricht mit dir</h3><p class="sub">Thema: ${theme}. Eigene kurze Worte, keine Zitate, keine Versprechen.</p>
+<p><button type="button" class="copyBtn dlgQ" data-q="0">Womit fange ich heute an?</button></p>
+<p><button type="button" class="copyBtn dlgQ" data-q="1">Wie bleibe ich dran, wenn es schwer wird?</button></p>
+<p><button type="button" class="copyBtn dlgQ" data-q="2">Was ist meine Tagesaufgabe?</button></p>
+<p id="dlgAnswer" class="dlgAnswer">${name} wartet auf deine Frage.</p>
+<p><button type="button" class="tapBtn" id="dlgTask" ${prog.last===today?'disabled':''}>${prog.last===today?'Tagesaufgabe heute erledigt':'Tagesaufgabe erledigt'}</button></p>
+<p class="sub" id="dlgProgress">Fortschritt: ${prog.count} Tagesaufgabe(n) erledigt – lokal gespeichert.</p></div>`;}
+if(st.tool==='doc'){const drafts=loadDrafts(key);const cur=drafts[0]||{title:'',text:''};
+return `<div class="station mini"><h3>Neues Dokument & Drafts</h3>
+<p><button type="button" class="tapBtn" id="draftNew">Neues Dokument</button></p>
+<div id="draftList">${drafts.length?drafts.map((d,i)=>`<p class="draftRow"><button type="button" class="copyBtn draftOpen" data-i="${i}">${esc(d.title||'Ohne Titel')}</button> <button type="button" class="copyBtn draftDel" data-i="${i}">Löschen</button></p>`).join(''):'<p class="sub">Noch keine Drafts – erstelle dein erstes Dokument.</p>'}</div>
+<input id="miniTitle" placeholder="Titel" value="${esc(cur.title||'')}"><textarea id="miniText" rows="7" placeholder="Text schreiben …">${esc(cur.text||'')}</textarea>
+<p><button type="button" class="copyBtn" id="miniSave">Draft lokal speichern</button> <button type="button" class="copyBtn" id="miniDown">Als .txt herunterladen</button> <button type="button" class="copyBtn" id="miniCopy">Kopieren</button></p>
+<p class="sub">Mehrere Drafts bleiben lokal in deinem Browser.</p></div>`;}
 if(st.tool==='sheet'){const rows=(saved||'Name,Wert\nBeispiel,42\n,\n,').split('\n');let cells='';for(let r=0;r<5;r++){cells+='<tr>';const cols=(rows[r]||'').split(',');for(let c=0;c<3;c++)cells+=`<td><input class="miniCell" data-r="${r}" data-c="${c}" value="${esc(cols[c]||'')}"></td>`;cells+='</tr>';}
 return `<div class="station mini"><h3>Tabelle erstellen</h3><table class="miniTable">${cells}</table><p><button type="button" class="copyBtn" id="miniSave">Lokal speichern</button> <button type="button" class="copyBtn" id="miniDown">Als CSV herunterladen</button> <button type="button" class="copyBtn" id="miniCopy">Kopieren</button></p></div>`;}
 if(st.tool==='slides')return `<div class="station mini"><h3>Folien erstellen</h3><textarea id="miniText" rows="7" placeholder="Folie 1: Titel\nText …\n\nFolie 2: Titel\nText …">${esc(saved)}</textarea><p><button type="button" class="copyBtn" id="miniSave">Lokal speichern</button> <button type="button" class="copyBtn" id="miniDown">Herunterladen</button> <button type="button" class="copyBtn" id="miniCopy">Kopieren</button></p></div>`;
@@ -94,11 +110,34 @@ if(st.tool.indexOf('search')===0)return `<div class="station mini"><h3>Suchen</h
 return '';}
 function wireMini(p,st){
 if(!st.tool)return;const key='galaxyTwo:'+p.galaxy.id+':'+p.name+':'+st.tool;
+if(st.tool==='speaker'){const name=st.speaker||p.name;const theme=SPEAKER_THEMES[name]||'persönliche Entwicklung';
+const answers=[name+': Fang klein an – wähle heute eine Sache aus dem Bereich '+theme+' und tue sie einmal ganz bewusst, statt alles auf einmal ändern zu wollen.',
+name+': Schwer wird es für alle. Mach den Schritt kleiner, nicht das Ziel: zehn Minuten heute schlagen null Minuten mit großem Plan.',
+name+': Deine Tagesaufgabe: Nimm dir heute 15 Minuten für '+theme+', schreibe danach einen Satz auf, was du gelernt hast, und hake die Aufgabe hier ab.'];
+document.querySelectorAll('.dlgQ').forEach(b=>b.onclick=()=>{$('#dlgAnswer').textContent=answers[+b.dataset.q];});
+const task=$('#dlgTask');if(task)task.onclick=()=>{let prog={count:0,last:''};try{prog=Object.assign(prog,JSON.parse(localStorage.getItem('galaxyTwo:speaker:'+name)||'{}'));}catch(e){}
+const today=new Date().toISOString().slice(0,10);if(prog.last===today)return;prog.count++;prog.last=today;
+try{localStorage.setItem('galaxyTwo:speaker:'+name,JSON.stringify(prog));}catch(e){}
+task.disabled=true;task.textContent='Tagesaufgabe heute erledigt';$('#dlgProgress').textContent='Fortschritt: '+prog.count+' Tagesaufgabe(n) erledigt – lokal gespeichert.';toast('Tagesaufgabe erledigt');};
+return;}
+let draftIdx=0;
 const collect=()=>{if(st.tool==='doc')return '# '+($('#miniTitle')?$('#miniTitle').value:'')+'\n'+($('#miniText')?$('#miniText').value:'');
 if(st.tool==='sheet'){const rows=[[],[],[],[],[]];document.querySelectorAll('.miniCell').forEach(i=>rows[+i.dataset.r][+i.dataset.c]=i.value);return rows.map(r=>r.join(',')).join('\n');}
 return $('#miniText')?$('#miniText').value:'';};
-const save=$('#miniSave');if(save)save.onclick=()=>{try{localStorage.setItem(key,collect());toast('Lokal gespeichert');}catch(e){toast('Speichern nicht möglich');}};
-const down=$('#miniDown');if(down)down.onclick=()=>{const ext=st.tool==='sheet'?'csv':'txt';const blob=new Blob([collect()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(p.name||'dokument').replace(/[^a-z0-9äöüß -]/gi,'')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Datei heruntergeladen');};
+const renderDrafts=()=>{const box=$('#draftList');if(!box)return;const drafts=loadDrafts(key);
+box.innerHTML=drafts.length?drafts.map((d,i)=>`<p class="draftRow"><button type="button" class="copyBtn draftOpen" data-i="${i}">${escHtml(d.title||'Ohne Titel')}</button> <button type="button" class="copyBtn draftDel" data-i="${i}">Löschen</button></p>`).join(''):'<p class="sub">Noch keine Drafts – erstelle dein erstes Dokument.</p>';
+wireDraftButtons();};
+const wireDraftButtons=()=>{document.querySelectorAll('.draftOpen').forEach(b=>b.onclick=()=>{const drafts=loadDrafts(key);const d=drafts[+b.dataset.i];if(!d)return;draftIdx=+b.dataset.i;
+$('#miniTitle').value=d.title||'';$('#miniText').value=d.text||'';toast('Draft geöffnet: '+(d.title||'Ohne Titel'));});
+document.querySelectorAll('.draftDel').forEach(b=>b.onclick=()=>{const drafts=loadDrafts(key);drafts.splice(+b.dataset.i,1);
+try{localStorage.setItem(key+':drafts',JSON.stringify(drafts));}catch(e){}draftIdx=-1;renderDrafts();toast('Draft gelöscht');});};
+if(st.tool==='doc'){wireDraftButtons();const nb=$('#draftNew');if(nb)nb.onclick=()=>{draftIdx=-1;$('#miniTitle').value='';$('#miniText').value='';toast('Neues Dokument – Titel und Text schreiben, dann Draft speichern');};}
+const save=$('#miniSave');if(save)save.onclick=()=>{try{
+if(st.tool==='doc'){const drafts=loadDrafts(key);const d={title:$('#miniTitle').value.trim()||'Ohne Titel',text:$('#miniText').value,updated:Date.now()};
+if(draftIdx>=0&&drafts[draftIdx])drafts[draftIdx]=d;else{drafts.unshift(d);draftIdx=0;}
+localStorage.setItem(key+':drafts',JSON.stringify(drafts));renderDrafts();toast('Draft lokal gespeichert ('+drafts.length+')');}
+else{localStorage.setItem(key,collect());toast('Lokal gespeichert');}}catch(e){toast('Speichern nicht möglich');}};
+const down=$('#miniDown');if(down)down.onclick=()=>{const ext=st.tool==='sheet'?'csv':'txt';const blob=new Blob([collect()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=((($('#miniTitle')||{}).value)||p.name||'dokument').replace(/[^a-z0-9äöüß -]/gi,'')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Datei heruntergeladen');};
 const copy=$('#miniCopy');if(copy)copy.onclick=async()=>{try{await navigator.clipboard.writeText(collect());toast('Kopiert');}catch(e){toast('Kopieren nicht möglich');}};
 const search=$('#miniSearch');if(search)search.onclick=()=>{const q=encodeURIComponent(($('#miniQuery')||{}).value||'');const urls={'search-google':'https://www.google.com/search?q=','search-wiki':'https://de.wikipedia.org/wiki/Spezial:Suche?search=','search-spotify':'https://open.spotify.com/search/','search-amazon':'https://www.amazon.de/s?k='};window.open((urls[st.tool]||'https://www.google.com/search?q=')+q,'_blank','noopener');};
 }
@@ -107,12 +146,13 @@ const finder=p.name==='Tool Planet'?`<div class="station finder"><h3>Wo klemmt e
 PROBLEMS.map((pr,i)=>`<label><input type="checkbox" class="prob" value="${i}">${pr[0]}</label>`).join('')+
 `<p id="finderResult">Kreuze an, was zutrifft – du bekommst eine Ersteinschätzung.</p></div>`:'';
 $('#planetPanel .body').innerHTML=`<p class="sub" style="color:${p.galaxy.color}">${p.galaxy.name} · ${p.name}</p><h2>${st.title}</h2><p>${st.text}</p>`+
-(st.link?`<p><button type="button" class="tapBtn" id="tapLink">${st.title} öffnen</button></p>`:'')+miniTool(p,st)+finder+
+(st.deepLink?`<p><button type="button" class="tapBtn" id="deepLink">Pages App öffnen (iPhone)</button></p>`:'')+
+(st.link?`<p><button type="button" class="tapBtn" id="tapLink">${st.deepLink?'iCloud Pages öffnen (Fallback)':st.title+' öffnen'}</button></p>`:'')+miniTool(p,st)+finder+
 `<div class="station"><h3>Anfrage kopieren</h3><textarea id="enquiry">Hallo Brandt Solutions, ich war auf dem Planeten ${p.name} (${p.galaxy.name}) und möchte mehr erfahren. Mein Thema: </textarea>
 <p><button type="button" class="copyBtn" id="copyBtn">Nachricht kopieren</button></p>
 <p class="sub">Nachricht kopieren und direkt an uns schicken – wir melden uns persönlich zurück.</p></div>`;
 $('#planetPanel').hidden=false;
-const tap=$('#tapLink');if(tap)tap.onclick=()=>window.open(st.link,'_blank','noopener');wireMini(p,st);
+const tap=$('#tapLink');if(tap)tap.onclick=()=>window.open(st.link,'_blank','noopener');const deep=$('#deepLink');if(deep)deep.onclick=()=>{toast('Versuche, die Pages App zu öffnen – sonst iCloud Pages als Fallback');location.href=st.deepLink;};wireMini(p,st);
 $('#copyBtn').onclick=async()=>{const t=$('#enquiry').value;try{await navigator.clipboard.writeText(t);toast('Anfrage kopiert');}catch(e){$('#enquiry').select();document.execCommand&&document.execCommand('copy');toast('Anfrage markiert – bitte kopieren');}};
 const probs=[...document.querySelectorAll('.prob')];
 probs.forEach(c=>c.onchange=()=>{const sel=probs.filter(x=>x.checked).map(x=>PROBLEMS[+x.value]);
@@ -154,10 +194,12 @@ function startLanding(p){mode='landing';landT=0;currentPlanet=p;target=null;$('#
 function takeoff(){mode='space';document.body.classList.remove('surface');$('#planetPanel').hidden=true;
 if(currentPlanet){ship.pos=[currentPlanet.pos[0],currentPlanet.pos[1]+currentPlanet.r*3.2,currentPlanet.pos[2]+currentPlanet.r*6];}
 ship.speed=60;toast('Abgehoben – weiter geht der Flug');}
-function stationX(i,n){return n===1?0:(i/(n-1)-0.5)*Math.min(1500,220*n);}
+function stationPos(i,n){const cols=Math.ceil(n/2);const col=i%cols,row=Math.floor(i/cols);
+return{x:(col-(cols-1)/2)*430,z:row===0?-190:210};}
 function nearStation(){if(!currentPlanet)return null;let best=null,bd=1e9;
-currentPlanet.stations.forEach((s,i)=>{const d=Math.abs(player.x-stationX(i,currentPlanet.stations.length))+Math.abs(player.depth)*2;if(d<bd){bd=d;best=s;}});
-return bd<130?best:null;}
+currentPlanet.stations.forEach((st,i)=>{const sp=stationPos(i,currentPlanet.stations.length);
+const d=Math.hypot(player.x-sp.x,(player.z-sp.z)*1.15);if(d<bd){bd=d;best=st;}});
+return bd<175?best:null;}
 
 // ---------- Projektion ----------
 function basis(){const cy=Math.cos(ship.yaw),sy=Math.sin(ship.yaw),cp=Math.cos(ship.pitch),sp=Math.sin(ship.pitch);
@@ -365,79 +407,94 @@ ctx.lineTo(-s*0.8,s*0.55);ctx.quadraticCurveTo(-s*0.55,-s*0.1,0,-s*0.95);ctx.fil
 ctx.strokeStyle='rgba(216,195,138,.8)';ctx.lineWidth=2;ctx.stroke();ctx.restore();
 }
 
-// ---------- Oberfläche ----------
+// ---------- Oberfläche: frei laufen in 2.5D-Third-Person (wie Free Flight) ----------
+function surfProject(wx,wz){
+const t=clamp((wz+380)/760,0,1); // 0 vorne (groß), 1 hinten (klein, Horizont)
+const scale=1.28-0.68*t;
+return{x:W/2+(wx-player.camX)*(0.62+0.38*(1-t)),y:H*(0.94-0.36*t),scale,t};
+}
 function updateSurface(dt){
 const run=(keys['shift']||keys['Shift'])?2.1:1;
 let mx=(keys['a']||keys['arrowleft']?-1:0)+(keys['d']||keys['arrowright']?1:0)+joyX;
 let mz=(keys['w']||keys['arrowup']?1:0)+(keys['s']||keys['arrowdown']?-1:0)-joyY;
-const n=currentPlanet.stations.length,lim=Math.min(820,120*n+220);
-player.x=clamp(player.x+mx*330*run*dt,-lim,lim);
-player.depth=clamp(player.depth+mz*dt*0.9,-1,1);
-if(mx)player.dir=mx>0?1:-1;
-if(Math.abs(mx)+Math.abs(mz)>0.1)player.walk+=dt*(run>1?13:9);
+const len=Math.hypot(mx,mz);if(len>1){mx/=len;mz/=len;}
+player.x=clamp(player.x+mx*360*run*dt,-1120,1120);
+player.z=clamp(player.z+mz*300*run*dt,-340,340);
+player.depth=player.z/340;
+if(Math.abs(mx)>0.08)player.dir=mx>0?1:-1;
+if(len>0.1)player.walk+=dt*(run>1?13:9);
+player.camX+=(player.x-player.camX)*Math.min(1,dt*4.5);
+player.camZ+=(player.z-player.camZ)*Math.min(1,dt*4.5);
 if(player.jumpY>0||player.vy>0){player.jumpY+=player.vy*dt*38;player.vy-=26*dt;if(player.jumpY<=0){player.jumpY=0;player.vy=0;}}
 if(player.pulse>0)player.pulse=Math.max(0,player.pulse-dt*1.4);
 }
 function drawSurface(){
-const p=currentPlanet,camX=player.x;
-const sky=ctx.createLinearGradient(0,0,0,H*0.62);
+const p=currentPlanet,horizon=H*0.56;
+const sky=ctx.createLinearGradient(0,0,0,horizon);
 sky.addColorStop(0,shade(p.color,-125));sky.addColorStop(0.7,shade(p.color,-45));sky.addColorStop(1,shade(p.color,25));
-ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*0.62);
-// Sterne + Nachbarplaneten am Himmel
+ctx.fillStyle=sky;ctx.fillRect(0,0,W,horizon+2);
 ctx.fillStyle='rgba(255,255,255,.85)';
-for(let i=0;i<70;i++){const x=((i*173-camX*0.08)%W+W)%W,y=(i*97)%(H*0.42);ctx.fillRect(x,y,1.8,1.8);}
-p.galaxy.planets.forEach((o,i)=>{if(o===p)return;const x=W*0.78-i*130-((camX*0.05)%40),y=86+i*34,r=17-i*2.4;if(r<5)return;
+for(let i=0;i<70;i++){const x=((i*173-player.camX*0.08)%W+W)%W,y=(i*97)%(H*0.4);ctx.fillRect(x,y,1.8,1.8);}
+p.galaxy.planets.forEach((o,i)=>{if(o===p)return;const x=W*0.78-i*130-((player.camX*0.05)%40),y=86+i*34,r=17-i*2.4;if(r<5)return;
 const sg=ctx.createRadialGradient(x-r*0.4,y-r*0.4,2,x,y,r);sg.addColorStop(0,shade(o.color,80));sg.addColorStop(1,shade(o.color,-80));
 ctx.fillStyle=sg;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();});
-// Berge
-ctx.fillStyle=shade(p.color,-70);ctx.beginPath();ctx.moveTo(0,H*0.62);
-for(let x=0;x<=W;x+=40){const wx=x+camX*0.35;ctx.lineTo(x,H*0.62-46-Math.abs(Math.sin(wx*0.008))*95-Math.sin(wx*0.03)*14);}
-ctx.lineTo(W,H*0.62);ctx.closePath();ctx.fill();
-// Boden
-const gr=ctx.createLinearGradient(0,H*0.62,0,H);
+// Berge am Horizont, Parallax zur Kamera
+ctx.fillStyle=shade(p.color,-70);ctx.beginPath();ctx.moveTo(0,horizon);
+for(let x=0;x<=W;x+=40){const wx=x+player.camX*0.3;ctx.lineTo(x,horizon-30-Math.abs(Math.sin(wx*0.008))*95-Math.sin(wx*0.03)*14);}
+ctx.lineTo(W,horizon);ctx.closePath();ctx.fill();
+// Boden mit Perspektive
+const gr=ctx.createLinearGradient(0,horizon,0,H);
 gr.addColorStop(0,shade(p.color,-18));gr.addColorStop(1,shade(p.color,-95));
-ctx.fillStyle=gr;ctx.fillRect(0,H*0.62,W,H*0.38);
-ctx.strokeStyle='rgba(255,255,255,.13)';ctx.lineWidth=1;
-for(let i=0;i<9;i++){const y=H*0.64+Math.pow(i/8,1.7)*H*0.34;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-for(let i=-8;i<=8;i++){const x=W/2+i*W*0.13-((camX*1.4)%(W*0.13));ctx.beginPath();ctx.moveTo(W/2+i*36,H*0.62);ctx.lineTo(x,H);ctx.stroke();}
-// Gelandetes Schiff links
-const shipX=W/2+(-Math.min(820,120*p.stations.length+220)-70-camX);
-if(shipX>-180&&shipX<W+180){ctx.save();ctx.translate(shipX,H*0.80);ctx.scale(0.85,0.85);ctx.translate(-shipX,-H*0.80);
-const sv=ship.speed;ship.speed=0;drawShip(shipX,H*0.80,64,0);ship.speed=sv;ctx.restore();
-labelAt(shipX,H*0.80-96,'Dein Schiff · T abheben','#d8c38a');}
-// Stationen
-const n=p.stations.length,near=nearStation();
-p.stations.forEach((st,i)=>{
-const sx=stationX(i,n),x=W/2+(sx-camX),depthY=H*0.80;
-if(x<-190||x>W+190)return;
-const isNear=st===near;
-// Kiosk
-ctx.fillStyle='rgba(8,10,20,.88)';roundRect(x-56,depthY-118,112,118,14);ctx.fill();
-ctx.strokeStyle=isNear?'#ffe9b0':hexA(p.color,0.9);ctx.lineWidth=isNear?3:2;roundRect(x-56,depthY-118,112,118,14);ctx.stroke();
-ctx.fillStyle=p.color;ctx.beginPath();ctx.moveTo(x-66,depthY-118);ctx.lineTo(x,depthY-152);ctx.lineTo(x+66,depthY-118);ctx.closePath();ctx.fill();
-// Bildschirm
-ctx.fillStyle='rgba(143,211,255,.22)';roundRect(x-42,depthY-104,84,52,8);ctx.fill();
-ctx.strokeStyle='rgba(143,211,255,.8)';ctx.lineWidth=1.4;roundRect(x-42,depthY-104,84,52,8);ctx.stroke();
-ctx.fillStyle='rgba(234,247,255,.92)';ctx.font='300 10.5px system-ui';ctx.textAlign='center';
-wrapText(st.title,x,depthY-84,78,14);
-// Figur an der Station
-drawFigure(x+38,depthY,0.82,{color:shade(p.color,35),accent:p.galaxy.color,hair:'#4a3220',prop:'star'},0,1,false);
-// Marker
-const bob=Math.sin(performance.now()/380+i)*5;
-ctx.fillStyle=isNear?'#ffe9b0':'rgba(255,255,255,.9)';ctx.font='700 17px system-ui';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7;
-ctx.fillText('▼',x,depthY-162+bob);ctx.shadowBlur=0;
-if(isNear)labelAt(x,depthY-196,st.title+' · E reden',p.galaxy.color);
-});
-// Spielerfigur
-const py=H*0.80+player.depth*46;
+ctx.fillStyle=gr;ctx.fillRect(0,horizon,W,H-horizon);
+// Tiefenlinien (laufen mit player.z) und Längslinien (mit camX)
+ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1;
+for(let i=0;i<10;i++){const wz=-380+i*84;const q=surfProject(player.camX,wz);if(q.y<horizon-4||q.y>H+10)continue;
+ctx.beginPath();ctx.moveTo(0,q.y);ctx.lineTo(W,q.y);ctx.stroke();}
+for(let i=-10;i<=10;i++){const wx=Math.round(player.camX/220)*220+i*220;
+const a=surfProject(wx,380),b=surfProject(wx,-380);
+ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+// Wege vom Landeplatz zu den Stationen
+const shipPos={x:-950,z:0};
+ctx.strokeStyle=hexA(p.galaxy.color,0.4);ctx.lineWidth=5;ctx.lineCap='round';
+p.stations.forEach((st,i)=>{const sp=stationPos(i,p.stations.length);
+const a=surfProject(shipPos.x,shipPos.z),mid=surfProject((shipPos.x+sp.x)/2,sp.z),b=surfProject(sp.x,sp.z);
+ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(mid.x,mid.y,b.x,b.y);ctx.stroke();});
+ctx.lineWidth=1;
+// Objekte von hinten nach vorne zeichnen
+const near=nearStation();const items=[];
+items.push({z:shipPos.z,fn:()=>{const q=surfProject(shipPos.x,shipPos.z);
+if(q.x<-220||q.x>W+220)return;const sv=ship.speed;ship.speed=0;
+drawShip(q.x,q.y-58*q.scale,66*q.scale,0);ship.speed=sv;
+labelAt(q.x,q.y-150*q.scale,'Dein Schiff · T abheben','#d8c38a');}});
+p.stations.forEach((st,i)=>{const sp=stationPos(i,p.stations.length);
+items.push({z:sp.z,fn:()=>{const q=surfProject(sp.x,sp.z);const sc=q.scale;
+if(q.x<-230||q.x>W+230)return;const isNear=st===near;const kw=118*sc,kh=124*sc;
+// Schatten + Kiosk als 3D-artiges Gebäude mit Seite und Dach
+ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(q.x,q.y,kw*0.72,12*sc,0,0,7);ctx.fill();
+ctx.fillStyle=shade(p.color,-72);ctx.beginPath();
+ctx.moveTo(q.x+kw/2,q.y-kh);ctx.lineTo(q.x+kw/2+26*sc,q.y-kh-20*sc);ctx.lineTo(q.x+kw/2+26*sc,q.y-20*sc);ctx.lineTo(q.x+kw/2,q.y);ctx.closePath();ctx.fill();
+ctx.fillStyle='rgba(8,10,20,.9)';roundRect(q.x-kw/2,q.y-kh,kw,kh,14*sc);ctx.fill();
+ctx.strokeStyle=isNear?'#ffe9b0':hexA(p.color,0.9);ctx.lineWidth=isNear?3:2;roundRect(q.x-kw/2,q.y-kh,kw,kh,14*sc);ctx.stroke();
+ctx.fillStyle=p.color;ctx.beginPath();ctx.moveTo(q.x-kw/2-10*sc,q.y-kh);ctx.lineTo(q.x,q.y-kh-36*sc);
+ctx.lineTo(q.x+kw/2+26*sc,q.y-kh-20*sc);ctx.lineTo(q.x+kw/2+10*sc,q.y-kh);ctx.closePath();ctx.fill();
+ctx.fillStyle='rgba(143,211,255,.22)';roundRect(q.x-44*sc,q.y-kh+14*sc,88*sc,54*sc,8*sc);ctx.fill();
+ctx.strokeStyle='rgba(143,211,255,.8)';ctx.lineWidth=1.4;roundRect(q.x-44*sc,q.y-kh+14*sc,88*sc,54*sc,8*sc);ctx.stroke();
+ctx.fillStyle='rgba(234,247,255,.94)';ctx.font='300 '+Math.max(9,11*sc)+'px system-ui';ctx.textAlign='center';
+wrapText(st.title,q.x,q.y-kh+36*sc,80*sc,14*sc);
+drawFigure(q.x+42*sc,q.y,0.8*sc,{color:shade(p.color,35),accent:p.galaxy.color,hair:'#4a3220',prop:'star'},0,1,false);
+const bob=Math.sin(performance.now()/380+i)*5*sc;
+ctx.fillStyle=isNear?'#ffe9b0':'rgba(255,255,255,.9)';ctx.font='700 '+Math.round(17*sc)+'px system-ui';
+ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7;ctx.fillText('▼',q.x,q.y-kh-48*sc+bob);ctx.shadowBlur=0;
+labelAt(q.x,q.y-kh-66*sc,st.title+(isNear?' · E reden':''),p.galaxy.color);}});});
+items.push({z:player.z,fn:()=>{const q=surfProject(player.x,player.z);const sc=q.scale;
 if(player.pulse>0){ctx.strokeStyle=`rgba(255,233,176,${player.pulse})`;ctx.lineWidth=3;
-ctx.beginPath();ctx.ellipse(W/2,py-42,(1-player.pulse)*150+24,(1-player.pulse)*66+14,0,0,7);ctx.stroke();}
-crewChars().forEach((c,i)=>{const fx=W/2-player.dir*(78+i*62),fy=py+10+i*7;
-drawFigure(fx,fy,0.92,c,player.walk-i*0.7,player.dir,false);labelAt(fx,fy-118,c.name,c.color==='#f8fafc'?'#ffffff':c.accent);});
-drawFigure(W/2,py-player.jumpY,1.06,curChar(),player.walk,player.dir,true);
-labelAt(W/2,py-player.jumpY-132,curChar().name+' · '+crewLabel(),p.galaxy.color);
-ctx.fillStyle='rgba(255,255,255,.82)';ctx.font='300 11px system-ui';ctx.textAlign='center';ctx.shadowColor='rgba(255,255,255,.45)';ctx.shadowBlur=6;
-ctx.fillText(p.name+' · '+p.galaxy.name+' — laufen WASD/Joystick · Shift rennen · Space springen · Q Fähigkeit · H Held · T abheben',W/2,64);
+ctx.beginPath();ctx.ellipse(q.x,q.y-42*sc,(1-player.pulse)*150*sc+24,(1-player.pulse)*66*sc+14,0,0,7);ctx.stroke();}
+drawFigure(q.x,q.y-player.jumpY*sc,1.08*sc,curChar(),player.walk,player.dir,true);
+labelAt(q.x,q.y-player.jumpY*sc-138*sc,curChar().name,p.galaxy.color);}});
+items.sort((a,b)=>b.z-a.z).forEach(it=>it.fn());
+ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='300 11px system-ui';ctx.textAlign='center';
+ctx.shadowColor='rgba(255,255,255,.45)';ctx.shadowBlur=6;
+ctx.fillText(p.name+' · '+p.galaxy.name+' — frei laufen WASD/Joystick · Shift rennen · Space springen · Q Fähigkeit · H Held · T abheben',W/2,64);
 ctx.shadowBlur=0;setLabels([]);
 }
 function labelAt(x,y,text,color){ctx.font='300 11px system-ui';ctx.fillStyle=color;ctx.textAlign='center';
@@ -534,12 +591,12 @@ if(mode==='space'&&nearPlanet){nb.style.display='block';
 nb.innerHTML='<b>'+nearPlanet.name+'</b><br>'+nearPlanet.galaxy.name+' · '+Math.round(nearDist)+' m<br>'+nearPlanet.desc;}
 else nb.style.display='none';
 $('#hint').textContent=mode==='surface'
-?'Auf der Oberfläche: laufen WASD/Joystick · Shift rennen · Space springen · E reden · Q Fähigkeit · H Held · T abheben'
+?'Auf der Oberfläche: frei laufen WASD/Joystick · Shift rennen · Space springen · E reden · Q Fähigkeit · H Held · T abheben'
 :'Ein Universum, viele Sonnensysteme · Sonnensystem antippen = reinfliegen · WASD/Pfeile fliegen · E landen · T abheben · V Ansicht';
 }
 
 
-// ---------- Select your character / crew / Intro ----------
+// ---------- Select your character / Intro ----------
 function charSVG(c){
 const col=c.id==='custom'?sel.customColor:c.color,acc=c.id==='custom'?sel.customAccent:c.accent;
 const prop={
@@ -564,11 +621,8 @@ return `<svg viewBox="0 0 100 140" class="charFig" aria-hidden="true">
 <circle cx="63" cy="35" r="2.4" fill="#20263f"/></svg>`;}
 function applySelection(){
 const chip=$('#pilotChip');if(chip){chip.hidden=false;
-chip.innerHTML=charSVG(curChar())+`<span style="color:${curChar().accent}">${curChar().name}</span><small>${crewLabel()}</small>`;
+chip.innerHTML=charSVG(curChar())+`<span style="color:${curChar().accent}">${curChar().name}</span><small>${curChar().ability}</small>`;
 chip.style.textShadow=`0 0 9px ${curChar().accent}`;}
-document.querySelectorAll('#galNav button').forEach((b,i)=>{
-const home=curCrew().galaxy&&GAL[i].id===curCrew().galaxy;
-b.classList.toggle('home',!!home);b.title=home?'Heimat deiner Crew':'';});
 }
 let setupStep=1;
 function openSetup(step){setupStep=step||1;setupOpen=true;$('#setup').hidden=false;renderSetup();}
@@ -580,43 +634,28 @@ body.innerHTML=`<h2>Select your character</h2><p class="sub">Deine Figur bleibt 
 <div class="cardGrid">${CHARS.map(c=>`<button type="button" class="selCard${sel.charId===c.id?' on':''}" data-char="${c.id}" style="color:${c.id==='custom'?sel.customAccent:c.accent}">${charSVG(c)}<b>${c.name}</b><small>${c.ability}</small></button>`).join('')}</div>
 <div class="customRow" ${sel.charId==='custom'?'':'hidden'}><label>Hauptfarbe <input type="color" id="customColor" value="${sel.customColor}"></label>
 <label>Akzent <input type="color" id="customAccent" value="${sel.customAccent}"></label></div>
-<div class="setupBtns"><button type="button" id="setupSkip">Überspringen</button><button type="button" class="primary" id="setupNext">Weiter: Crew wählen</button></div>`;
+<div class="setupBtns"><button type="button" id="setupSkip">Überspringen</button><button type="button" class="primary" id="setupNext">Weiter: kurze Erklärung</button></div>`;
 body.querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>{sel.charId=b.dataset.char;renderSetup();});
 const cc=$('#customColor'),ca=$('#customAccent');
 if(cc)cc.oninput=()=>{sel.customColor=cc.value;renderSetup();};
 if(ca)ca.oninput=()=>{sel.customAccent=ca.value;renderSetup();};
 $('#setupNext').onclick=()=>{setupStep=2;renderSetup();};
 $('#setupSkip').onclick=()=>closeSetup();
-}else if(setupStep===2){
-const own=sel.crewId==='own';
-body.innerHTML=`<h2>Select your crew</h2><p class="sub">Deine Crew fliegt mit, läuft auf Planeten neben dir und ihre Galaxie wird deine Heimat.</p>
-<div class="cardGrid crews">${CREWS.map(c=>`<button type="button" class="selCard${sel.crewId===c.id?' on':''}" data-crew="${c.id}" style="color:${c.color}"><span class="crewDots">${(c.members.length?c.members:['robin','maya','simon']).map(id=>{const m=CHARS.find(x=>x.id===id);return m?charSVG(m):'';}).join('')}</span><b>${c.name}</b><small>${c.desc}</small></button>`).join('')}</div>
-<div class="ownCrew" ${own?'':'hidden'}><label>Crew-Name <input type="text" id="crewName" maxlength="32" placeholder="Meine Crew" value="${(sel.crewName||'').replace(/"/g,'&quot;')}"></label>
-<div class="memberRow">${CHARS.filter(c=>c.id!=='custom').map(c=>`<label style="color:${c.accent}"><input type="checkbox" class="crewMember" value="${c.id}" ${(sel.crewMembers||[]).includes(c.id)?'checked':''}>${c.name}</label>`).join('')}</div></div>
-<div class="setupBtns"><button type="button" id="setupBack">Zurück</button><button type="button" id="setupSkip">Überspringen</button><button type="button" class="primary" id="setupNext">Weiter</button></div>`;
-body.querySelectorAll('[data-crew]').forEach(b=>b.onclick=()=>{sel.crewId=b.dataset.crew;renderSetup();});
-$('#setupBack').onclick=()=>{setupStep=1;renderSetup();};
-$('#setupSkip').onclick=()=>closeSetup();
-$('#setupNext').onclick=()=>{
-if(sel.crewId==='own'){sel.crewName=($('#crewName').value||'').trim()||'Eigene Crew';
-sel.crewMembers=[...body.querySelectorAll('.crewMember')].filter(x=>x.checked).map(x=>x.value).slice(0,4);
-if(!sel.crewMembers.length){toast('Wähle mindestens ein Crew-Mitglied');return;}}
-setupStep=3;renderSetup();};
 }else{
 body.innerHTML=`<h2>So geht Galaxy Two</h2>
 <ol class="introSteps">
 <li><b>Fliegen:</b> Du sitzt im Raumschiff. Sonnensystem unten antippen – der Autopilot fliegt dich rein. Oder selbst fliegen mit WASD/Pfeilen und Joystick.</li>
 <li><b>Landen:</b> Planet antippen oder nah heranfliegen, dann E oder LAND. Du kannst auf jedem Planeten landen.</li>
-<li><b>Rumlaufen:</b> Auf der Oberfläche laufen, rennen (Shift), springen (Space), Fähigkeit (Q), Charakter wechseln (H), abheben (T). Deine Crew läuft mit.</li>
+<li><b>Rumlaufen:</b> Auf der Oberfläche laufen, rennen (Shift), springen (Space), Fähigkeit (Q), Charakter wechseln (H), abheben (T). Du läufst frei in alle Richtungen über den Planeten, die Kamera folgt dir.</li>
 <li><b>Entdecken:</b> Jeder Planet hat sechs Stationen – hingehen, antippen oder E drücken: Tools, Coachings, Formate und Angebote entdecken und Anfrage kopieren.</li>
 <li><b>Internet-Galaxien:</b> Neu dabei sind YouTube (rot), Wikipedia (weiß-schwarz), Alphabet/Google (bunt), Apple (weiß-neonblau mit Apfel-Sonne), Hüter des Lichts, GitHub, Spotify, Instagram, Amazon und Netflix. Auf Pages- und Docs-Planeten kannst du lokal Dokumente erstellen, echte Dienste öffnen sich nur per Tap.</li></ol>
-<p class="sub">${curChar().name} · ${crewLabel()}${curCrew().galaxy?' · Heimat: '+curCrew().name.replace(' Crew',''):''}</p>
+<p class="sub">${curChar().name} startet ins Raumschiff.</p>
 <div class="setupBtns"><button type="button" id="setupBack">Zurück</button><button type="button" class="primary" id="setupStart">Start ins Raumschiff</button></div>`;
-$('#setupBack').onclick=()=>{setupStep=2;renderSetup();};
+$('#setupBack').onclick=()=>{setupStep=1;renderSetup();};
 $('#setupStart').onclick=()=>{closeSetup();toast('Willkommen an Bord, '+curChar().name+' – Sonnensystem antippen und reinfliegen.');};
 }
 }
-$('#helpBtn').onclick=()=>openSetup(3);
+$('#helpBtn').onclick=()=>openSetup(2);
 $('#changeBtn').onclick=()=>openSetup(1);
 applySelection();
 if(!hadSaved)openSetup(1);
@@ -642,7 +681,7 @@ ctx.fillText('Landung auf '+p.name+' …',W/2,H*0.16);ctx.shadowBlur=0;
 $('#fade').style.opacity=clamp((landT-0.72)/0.28,0,1);
 setLabels([]);
 if(landT>=1){mode='surface';document.body.classList.add('surface');
-player.x=-Math.min(820,120*p.stations.length+220)+60;player.depth=0;player.jumpY=0;
+player.x=-880;player.z=0;player.depth=0;player.jumpY=0;player.camX=-880;player.camZ=0;
 setTimeout(()=>{$('#fade').style.opacity=0;},60);
 toast('Gelandet auf '+p.name+' – laufe zu einer Station und drücke E');}
 }
@@ -651,6 +690,6 @@ drawMinimap();updateHUD(nearDist);
 }
 document.body.classList.add('view-cockpit');
 window.__GALAXY={ship,planets,galaxies:GAL,flyToGalaxy,flyToPlanet,
-get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,crewChars,startLanding,actionE,player};
-if(hadSaved)toast('Willkommen zurück, '+curChar().name+' – '+crewLabel()+' ist an Bord. Sonnensystem antippen und reinfliegen.');
+get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,stationPos,nearStation,get currentPlanet(){return currentPlanet;}};
+if(hadSaved)toast('Willkommen zurück, '+curChar().name+' – Sonnensystem antippen und reinfliegen.');
 requestAnimationFrame(frame);

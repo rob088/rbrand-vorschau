@@ -77,7 +77,7 @@ body.coarse #joy{display:block}
  #prompt{bottom:252px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
-/* Galaxy Two: Select character / crew / intro */
+/* Galaxy Two: Select character / intro */
 #topBtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
 #helpBtn,#changeBtn{background:none;border:none;color:rgba(255,255,255,.88);font:300 11px system-ui;letter-spacing:.1em;text-shadow:0 0 8px rgba(255,255,255,.45);cursor:pointer;padding:6px 2px}
 #pilotChip{left:34px;bottom:262px;display:flex;align-items:center;gap:7px;font:300 11px system-ui;letter-spacing:.08em;color:#fff;pointer-events:none}
@@ -92,18 +92,14 @@ body.coarse #joy{display:block}
 .setupCard h2{margin:4px 0 6px;font:300 clamp(22px,5vw,34px) system-ui;letter-spacing:.08em;text-shadow:0 0 14px rgba(216,195,138,.45)}
 .setupCard .sub{font:300 13px/1.55 system-ui;color:rgba(238,241,248,.85)}
 .cardGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:16px 0}
-.cardGrid.crews{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .selCard{background:rgba(255,255,255,.035);border:1px solid transparent;border-radius:16px;padding:12px 8px 10px;cursor:pointer;font:300 12px system-ui;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
 .selCard b{font-weight:400;letter-spacing:.06em;color:#fff;text-shadow:0 0 9px currentColor}
 .selCard small{color:rgba(238,241,248,.78);line-height:1.4}
 .selCard:hover{background:rgba(255,255,255,.07)}
 .selCard.on{border-color:currentColor;background:rgba(255,255,255,.08);box-shadow:0 0 22px -6px currentColor}
 .charFig{width:58px;height:82px;filter:drop-shadow(0 0 9px rgba(255,255,255,.18))}
-.crewDots{display:flex;justify-content:center}
-.crewDots .charFig{width:40px;height:56px;margin:0 -7px}
-.customRow,.ownCrew{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:8px 0 4px;font:300 13px system-ui}
+.customRow{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:8px 0 4px;font:300 13px system-ui}
 .customRow input[type=color]{width:46px;height:32px;border:none;background:none;vertical-align:middle}
-.ownCrew input[type=text]{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;padding:8px 14px;font:300 13px system-ui}
 .memberRow{display:flex;gap:12px;flex-wrap:wrap}
 .memberRow label{cursor:pointer;text-shadow:0 0 8px currentColor}
 .memberRow input{accent-color:#a78bfa;margin-right:5px}
@@ -117,3 +113,6 @@ body.coarse #joy{display:block}
 .mini input,.mini textarea{width:100%;box-sizing:border-box;margin:6px 0;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(6,9,20,.55);color:#fff;font:inherit}
 .miniTable{width:100%;border-collapse:collapse}.miniTable td{padding:2px}.miniTable input{margin:0;padding:7px}
 #galNav{overflow-x:auto;scrollbar-width:none}#galNav::-webkit-scrollbar{display:none}
+
+/* Galaxy Two v2: Drafts + Speaker-Dialog */
+.draftRow{display:flex;gap:8px;align-items:center;margin:6px 0}.dlgAnswer{min-height:44px;color:#fff8e6}.speaker .copyBtn{margin:2px 0}
