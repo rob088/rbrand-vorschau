@@ -1,7 +1,7 @@
 // Universal Solutions – Galaxien anfliegen. Eigene Canvas-Engine, keine Abhängigkeiten.
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
-const BUILD='Build 2026-12-16 · Galaxie v5';
+const BUILD='Build 2026-12-16 · Galaxie v6';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -51,15 +51,15 @@ const dist3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 function toast(t){const el=$('#toast');el.textContent=t;el.style.opacity=1;clearTimeout(toast._t);toast._t=setTimeout(()=>el.style.opacity=0,2600);}
 
 // ---------- HUD aufbauen ----------
-$('#legend').innerHTML=GAL.map(g=>`<div style="color:${g.color}"><i style="background:${g.color}"></i><span style="color:${g.color}">${g.short}</span></div>`).join('');
-$('#galNav').innerHTML=GAL.map((g,i)=>`<button type="button" data-gal="${i}" style="border-color:${g.color};color:${g.color}"><i style="background:${g.color};color:${g.color}"></i>${g.name}</button>`).join('');
+$('#legend').innerHTML=GAL.map(g=>`<div style="color:${g.color}"><i style="background:${g.color}"></i><span>${g.short}</span></div>`).join('');
+$('#galNav').innerHTML=GAL.map((g,i)=>`<button type="button" data-gal="${i}" style="color:${g.color}"><i style="background:${g.color};color:${g.color}"></i>${g.short}</button>`).join('');
 $('#galNav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)flyToGalaxy(GAL[+b.dataset.gal]);});
 function flyToGalaxy(g){if(mode==='surface')takeoff();target={kind:'galaxy',ref:g,pos:g.center,name:g.name};toast('Autopilot ins Sonnensystem: '+g.name+' – Planet antippen zum Landen');}
 function flyToPlanet(p){if(mode==='surface')takeoff();target={kind:'planet',ref:p,pos:p.pos,name:p.name};toast('Autopilot: '+p.name+' ('+p.galaxy.name+')');}
 
 // Listen-Ansicht
 function buildList(){
-$('#listPanel .body').innerHTML=GAL.map(g=>`<div class="listGal"><h3 style="color:${g.color}">${g.name}</h3><p class="sub">${g.desc}</p>`+
+$('#listPanel .body').innerHTML=GAL.map(g=>`<div class="listGal"><h3 style="color:${g.color}">${g.short}</h3><p class="sub">${g.desc}</p>`+
 g.planets.map(p=>`<button type="button" data-planet="${planets.indexOf(p)}"><b>${p.name}</b> <span>– ${p.desc}</span><br><span>Stationen: ${p.stations.map(s=>s.title).join(' · ')}</span></button>`).join('')+'</div>').join('');
 }
 buildList();
@@ -150,7 +150,7 @@ while(labelPool.length<items.length){const b=document.createElement('button');b.
 labelPool.forEach((el,i)=>{const it=items[i];
 if(!it){el.style.display='none';return;}
 el.style.display='block';el.style.left=it.x+'px';el.style.top=it.y+'px';
-el.className='plabel'+(it.gal?' gal':'');el.textContent=it.text;el.style.color=it.color;el.style.borderColor=hexA(it.color,0.42);el.style.textShadow=`0 0 7px ${hexA(it.color,0.65)},0 1px 4px rgba(0,0,0,.85)`;
+el.className='plabel'+(it.gal?' gal':'');el.textContent=it.text;el.style.color=it.color;el.style.textShadow=`0 0 6px ${hexA(it.color,0.55)},0 0 16px ${hexA(it.color,0.28)},0 1px 3px rgba(0,0,0,.75)`;
 el.onclick=it.onclick;});}
 
 // ---------- Flug-Update ----------
@@ -275,14 +275,14 @@ if(nearPlanet===p){ctx.strokeStyle='#ffe9b0';ctx.lineWidth=2;ctx.setLineDash([7,
 ctx.beginPath();ctx.arc(q.x,q.y,r*1.28,performance.now()/500,performance.now()/500+7);ctx.stroke();ctx.setLineDash([]);}
 }});
 const d=dist3(ship.pos,p.pos);
-if((d<1750||view===2)&&q.x>-40&&q.x<W+40&&q.y>56&&q.y<H-130)
-labelItems.push({x:clamp(q.x,64,W-64),y:q.y-r-8,text:p.name,color:p.color,z:q.z,onclick:()=>flyToPlanet(p)});
+if(d<980&&q.x>-40&&q.x<W+40&&q.y>56&&q.y<H-130)
+labelItems.push({x:clamp(q.x,52,W-52),y:q.y-r-6,text:p.name,color:p.galaxy.color,z:q.z,onclick:()=>flyToPlanet(p)});
 }
 // Galaxie-Labels wenn weit weg / Übersicht
 for(const gal of GAL){const q=project(gal.center,b,cam);if(!q)continue;
 const d=dist3(ship.pos,gal.center);
 if((d>820||view===2)&&q.x>-90&&q.x<W+90&&q.y>64&&q.y<H-150)
-labelItems.push({x:clamp(q.x,86,W-86),y:q.y-44,text:gal.name+' · '+gal.short,color:gal.color,z:q.z,gal:true,onclick:()=>flyToGalaxy(gal)});}
+labelItems.push({x:clamp(q.x,72,W-72),y:q.y-40,text:gal.short,color:gal.color,z:q.z,gal:true,onclick:()=>flyToGalaxy(gal)});}
 drawList.sort((a,b2)=>b2.z-a.z).forEach(d=>d.fn());
 ctx.globalAlpha=1;
 labelItems.sort((a,b2)=>a.z-b2.z);
@@ -296,7 +296,7 @@ if(q){ctx.strokeStyle='#ffe9b0';ctx.lineWidth=1.6;const r=17+Math.sin(performanc
 ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.stroke();
 ctx.beginPath();ctx.moveTo(q.x-r-8,q.y);ctx.lineTo(q.x-r+4,q.y);ctx.moveTo(q.x+r-4,q.y);ctx.lineTo(q.x+r+8,q.y);ctx.stroke();}
 else{ // Rand-Pfeil
-ctx.fillStyle='rgba(255,233,176,.9)';ctx.font='600 18px system-ui';ctx.textAlign='center';ctx.shadowColor='rgba(255,233,176,.7)';ctx.shadowBlur=8;
+ctx.fillStyle='rgba(255,233,176,.9)';ctx.font='300 16px system-ui';ctx.textAlign='center';ctx.shadowColor='rgba(255,233,176,.7)';ctx.shadowBlur=8;
 ctx.fillText('➤ Ziel',W/2,120);ctx.shadowBlur=0;}}
 }
 function drawShip(x,y,s,roll){
@@ -385,7 +385,7 @@ ctx.fillStyle=p.color;ctx.beginPath();ctx.moveTo(x-66,depthY-118);ctx.lineTo(x,d
 // Bildschirm
 ctx.fillStyle='rgba(143,211,255,.22)';roundRect(x-42,depthY-104,84,52,8);ctx.fill();
 ctx.strokeStyle='rgba(143,211,255,.8)';ctx.lineWidth=1.4;roundRect(x-42,depthY-104,84,52,8);ctx.stroke();
-ctx.fillStyle='rgba(234,247,255,.92)';ctx.font='600 11px system-ui';ctx.textAlign='center';
+ctx.fillStyle='rgba(234,247,255,.92)';ctx.font='300 10.5px system-ui';ctx.textAlign='center';
 wrapText(st.title,x,depthY-84,78,14);
 // Figur an der Station
 drawFigure(x+38,depthY,0.82,shade(p.color,35),0,1,false);
@@ -393,22 +393,21 @@ drawFigure(x+38,depthY,0.82,shade(p.color,35),0,1,false);
 const bob=Math.sin(performance.now()/380+i)*5;
 ctx.fillStyle=isNear?'#ffe9b0':'rgba(255,255,255,.9)';ctx.font='700 17px system-ui';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7;
 ctx.fillText('▼',x,depthY-162+bob);ctx.shadowBlur=0;
-if(isNear)labelAt(x,depthY-196,st.title+' · E reden','#ffe9b0');
+if(isNear)labelAt(x,depthY-196,st.title+' · E reden',p.galaxy.color);
 });
 // Spielerfigur
 const py=H*0.80+player.depth*46;
 if(player.pulse>0){ctx.strokeStyle=`rgba(255,233,176,${player.pulse})`;ctx.lineWidth=3;
 ctx.beginPath();ctx.ellipse(W/2,py-42,(1-player.pulse)*150+24,(1-player.pulse)*66+14,0,0,7);ctx.stroke();}
 drawFigure(W/2,py-player.jumpY,1.06,HEROES[player.hero][1],player.walk,player.dir,true);
-labelAt(W/2,py-player.jumpY-132,HEROES[player.hero][0],'#f8fafc');
-ctx.fillStyle='rgba(255,255,255,.82)';ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.shadowColor='rgba(255,255,255,.45)';ctx.shadowBlur=6;
+labelAt(W/2,py-player.jumpY-132,HEROES[player.hero][0],p.galaxy.color);
+ctx.fillStyle='rgba(255,255,255,.82)';ctx.font='300 11px system-ui';ctx.textAlign='center';ctx.shadowColor='rgba(255,255,255,.45)';ctx.shadowBlur=6;
 ctx.fillText(p.name+' · '+p.galaxy.name+' — laufen WASD/Joystick · Shift rennen · Space springen · Q Fähigkeit · H Held · T abheben',W/2,64);
 ctx.shadowBlur=0;setLabels([]);
 }
-function labelAt(x,y,text,color){ctx.font='600 11.5px system-ui';const w=ctx.measureText(text).width+18;
-ctx.fillStyle='rgba(6,9,20,.38)';roundRect(x-w/2,y-13,w,23,12);ctx.fill();
-ctx.strokeStyle=hexA(color,0.45);ctx.lineWidth=1;roundRect(x-w/2,y-13,w,23,12);ctx.stroke();
-ctx.fillStyle=color;ctx.textAlign='center';ctx.shadowColor=hexA(color,0.7);ctx.shadowBlur=7;ctx.fillText(text,x,y+3);ctx.shadowBlur=0;}
+function labelAt(x,y,text,color){ctx.font='300 11px system-ui';ctx.fillStyle=color;ctx.textAlign='center';
+ctx.shadowColor=hexA(color,0.65);ctx.shadowBlur=8;ctx.fillText(text,x,y+3);
+ctx.shadowBlur=14;ctx.globalAlpha=0.55;ctx.fillText(text,x,y+3);ctx.globalAlpha=1;ctx.shadowBlur=0;}
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function wrapText(t,x,y,maxW,lh){const words=t.split(' ');let line='',yy=y;
 for(const w of words){const test=line?line+' '+w:w;
