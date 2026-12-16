@@ -1,16 +1,26 @@
 // Universal Solutions – Galaxien anfliegen. Eigene Canvas-Engine, keine Abhängigkeiten.
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
-const BUILD='Build 2026-12-16 · Galaxy Two v2';
+const BUILD='Build 2026-12-16 · Galaxy Two v3';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
-const lite=coarse||new URLSearchParams(location.search).has('lite')||Math.min(innerWidth,innerHeight)<600;
+const finePointer=matchMedia('(pointer:fine)').matches;
+// Desktop (feiner Zeiger/Maus) nie in Lite zwingen – auch nicht bei kleinem Fenster.
+const lite=new URLSearchParams(location.search).has('lite')||(coarse&&!finePointer);
+let desktop=false;
+function markDesktop(){desktop=finePointer&&innerWidth>=1024;document.body.classList.toggle('desktop',desktop);}
 if(coarse)document.body.classList.add('coarse');
+markDesktop();
 $('#build').textContent=BUILD+(lite?' · Lite':'');
 let W=0,H=0,DPR=1;
-function resize(){DPR=Math.min(devicePixelRatio||1,lite?1.25:1.75);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
-addEventListener('resize',resize);resize();
+function resize(){markDesktop();DPR=Math.min(devicePixelRatio||1,lite?1.25:2);
+ // Canvas-Pixel sinnvoll deckeln (sehr große/4K-Fenster bleiben flüssig)
+ W=innerWidth;H=innerHeight;
+ while(W*H*DPR*DPR>5200000&&DPR>1)DPR-=0.1;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);}
+let resizeT=0;
+addEventListener('resize',()=>{clearTimeout(resizeT);resizeT=setTimeout(resize,60);resize();});resize();
+addEventListener('orientationchange',()=>setTimeout(resize,120));
 
 function placePlanet(p){const g=p.galaxy;p.pos[0]=g.center[0]+Math.cos(p.angle)*p.orbitR;p.pos[1]=g.center[1]+p.yOff+Math.sin(p.angle*2)*10;p.pos[2]=g.center[2]+Math.sin(p.angle)*p.orbitR*0.82;}
 // ---------- Welt aus Daten ----------
@@ -161,7 +171,11 @@ $('#finderResult').textContent=sel.length?`Empfehlung: ${[...new Set(sel.map(s=>
 }
 
 // ---------- Eingaben ----------
-addEventListener('keydown',e=>{if(setupOpen)return;const k=e.key.toLowerCase();keys[k]=true;keys[e.key]=true;
+addEventListener('keydown',e=>{const tag=(e.target&&e.target.tagName)||'';
+if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(e.target&&e.target.isContentEditable))return;
+if(e.key==='Escape'){if(!$('#planetPanel').hidden){$('#planetPanel').hidden=true;return;}
+if(!$('#listPanel').hidden){$('#listPanel').hidden=true;return;}}
+if(setupOpen)return;const k=e.key.toLowerCase();keys[k]=true;keys[e.key]=true;
 if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
 if(k==='e')actionE(); if(k==='t'&&mode==='surface')takeoff();
 if(k==='v'&&mode==='space'){view=(view+1)%3;document.body.classList.remove('view-cockpit','view-ship','view-overview');document.body.classList.add('view-'+['cockpit','ship','overview'][view]);toast('Ansicht: '+VIEWNAMES[view]);}
@@ -174,6 +188,14 @@ let dragging=false,lastPX=0,lastPY=0;
 canvas.addEventListener('pointerdown',e=>{dragging=true;lastPX=e.clientX;lastPY=e.clientY;canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(!dragging)return;dragDX+=(e.clientX-lastPX)*0.004;dragDY+=(e.clientY-lastPY)*0.003;lastPX=e.clientX;lastPY=e.clientY;});
 canvas.addEventListener('pointerup',()=>dragging=false);
+canvas.addEventListener('pointercancel',()=>dragging=false);
+// Mausrad: im Flug Tempo geben/bremsen, auf der Oberfläche Kamera näher/ferner
+let wheelBoost=0,surfZoom=1;
+canvas.addEventListener('wheel',e=>{e.preventDefault();
+ const d=clamp(-e.deltaY,-120,120);
+ if(mode==='space'){wheelBoost=clamp(wheelBoost+d*4.2,-520,900);}
+ else if(mode==='surface'){surfZoom=clamp(surfZoom+d*0.0016,0.72,1.45);}
+},{passive:false});
 // Joystick
 const joy=$('#joy'),stick=$('#stick');let joyId=null;
 joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyMove(e);});
@@ -208,7 +230,7 @@ function project(p,b,cam){const dx=p[0]-cam[0],dy=p[1]-cam[1],dz=p[2]-cam[2];
 const x=dx*b.right[0]+dy*b.right[1]+dz*b.right[2];
 const y=dx*b.up[0]+dy*b.up[1]+dz*b.up[2];
 const z=dx*b.fwd[0]+dy*b.fwd[1]+dz*b.fwd[2];
-if(z<8)return null;const f=Math.min(H*0.95,Math.max(W*0.92,320));let sx=W/2+f*x/z,sy=H*0.46-f*y/z;
+if(z<8)return null;const f=desktop?clamp(W*0.60,H*0.95,W*0.88):Math.min(H*0.95,Math.max(W*0.92,320));let sx=W/2+f*x/z,sy=H*0.46-f*y/z;
 // Banking: Bild leicht rollen
 if(ship.roll){const cx=W/2,cyy=H*0.46,cos=Math.cos(ship.roll),sin=Math.sin(ship.roll);
 const rx=sx-cx,ry=sy-cyy;sx=cx+rx*cos-ry*sin;sy=cyy+rx*sin+ry*cos;}
@@ -252,8 +274,9 @@ if(d<=stopAt+6){const t=target;target=null;ship.speed*=0.25;
 toast(t.kind==='planet'?t.name+' erreicht – E oder LAND zum Landen':t.name+' erreicht – Planet antippen oder weiterfliegen');}
 if(keys['a']||keys['d']||keys['arrowleft']||keys['arrowright']||Math.abs(joyX)>0.6)target=null; // manuell übernehmen
 }
-const maxSpeed=target&&dist3(ship.pos,target.pos)>1700?1500:640;
-ship.speed+= (thrust*maxSpeed-ship.speed)*Math.min(1,dt*(thrust?0.9:0.55));
+wheelBoost*=Math.pow(0.35,dt);if(Math.abs(wheelBoost)<2)wheelBoost=0;
+const maxSpeed=(target&&dist3(ship.pos,target.pos)>1700?1500:640)+Math.max(0,wheelBoost);
+ship.speed+= ((thrust*maxSpeed+wheelBoost)-ship.speed)*Math.min(1,dt*(thrust||wheelBoost?0.9:0.55));
 if(Math.abs(ship.speed)<0.4&&!thrust)ship.speed=0;
 const b=basis();
 ship.pos[0]+=b.fwd[0]*ship.speed*dt;ship.pos[1]+=b.fwd[1]*ship.speed*dt;ship.pos[2]+=b.fwd[2]*ship.speed*dt;
@@ -361,7 +384,15 @@ labelItems.push({x:clamp(q.x,72,W-72),y:q.y-40,text:gal.short,color:gal.color,z:
 drawList.sort((a,b2)=>b2.z-a.z).forEach(d=>d.fn());
 ctx.globalAlpha=1;
 labelItems.sort((a,b2)=>a.z-b2.z);
-labelItems.sort((a,b2)=>(b2.gal?1:0)-(a.gal?1:0));setLabels(mode==='space'?labelItems.slice(0,20):[]);
+labelItems.sort((a,b2)=>(b2.gal?1:0)-(a.gal?1:0));
+const shown=labelItems.slice(0,desktop?28:20);
+// Labels entzerren: nahe beieinander liegende feine Schrift vertikal spreizen
+shown.sort((a,b2)=>a.y-b2.y);
+for(let i=1;i<shown.length;i++){for(let j=0;j<i;j++){
+ if(Math.abs(shown[i].x-shown[j].x)<150&&Math.abs(shown[i].y-shown[j].y)<22)
+  shown[i].y=shown[j].y+22;}}
+for(const it of shown)it.y=clamp(it.y,54,H-118);
+setLabels(mode==='space'?shown:[]);
 // Schiff-Ansicht: eigenes Schiff von hinten
 if(view===1&&mode==='space')drawShip(W/2,H*0.72,Math.min(W,H)*0.16,ship.roll);
 if(view===0&&mode==='space')drawNose();
@@ -411,9 +442,10 @@ ctx.strokeStyle='rgba(216,195,138,.8)';ctx.lineWidth=2;ctx.stroke();ctx.restore(
 function surfProject(wx,wz){
 const t=clamp((wz+380)/760,0,1); // 0 vorne (groß), 1 hinten (klein, Horizont)
 const scale=1.28-0.68*t;
-return{x:W/2+(wx-player.camX)*(0.62+0.38*(1-t)),y:H*(0.94-0.36*t),scale,t};
+return{x:W/2+(wx-player.camX)*(0.62+0.38*(1-t))*surfZoom,y:H*(0.94-0.36*t),scale:scale*surfZoom,t};
 }
 function updateSurface(dt){
+ if(dragDX||dragDY){player.camX=clamp(player.camX-dragDX*900,-1120,1120);dragDX=dragDY=0;}
 const run=(keys['shift']||keys['Shift'])?2.1:1;
 let mx=(keys['a']||keys['arrowleft']?-1:0)+(keys['d']||keys['arrowright']?1:0)+joyX;
 let mz=(keys['w']||keys['arrowup']?1:0)+(keys['s']||keys['arrowdown']?-1:0)-joyY;
@@ -591,8 +623,10 @@ if(mode==='space'&&nearPlanet){nb.style.display='block';
 nb.innerHTML='<b>'+nearPlanet.name+'</b><br>'+nearPlanet.galaxy.name+' · '+Math.round(nearDist)+' m<br>'+nearPlanet.desc;}
 else nb.style.display='none';
 $('#hint').textContent=mode==='surface'
-?'Auf der Oberfläche: frei laufen WASD/Joystick · Shift rennen · Space springen · E reden · Q Fähigkeit · H Held · T abheben'
-:'Ein Universum, viele Sonnensysteme · Sonnensystem antippen = reinfliegen · WASD/Pfeile fliegen · E landen · T abheben · V Ansicht';
+?(desktop?'Auf der Oberfläche: WASD/Pfeile laufen · Maus ziehen = Kamera · Mausrad = Zoom · Shift rennen · Space springen · E reden · Q Fähigkeit · H Held · T abheben'
+:'Auf der Oberfläche: frei laufen WASD/Joystick · Shift rennen · Space springen · E reden · Q Fähigkeit · H Held · T abheben')
+:(desktop?'Ein Universum, viele Sonnensysteme · Galaxie anklicken = Autopilot · Maus ziehen lenken · Mausrad Tempo · WASD/Pfeile fliegen · E landen · T abheben · V Ansicht · R/F Höhe'
+:'Ein Universum, viele Sonnensysteme · Sonnensystem antippen = reinfliegen · WASD/Pfeile fliegen · E landen · T abheben · V Ansicht');
 }
 
 
@@ -655,17 +689,21 @@ $('#setupBack').onclick=()=>{setupStep=1;renderSetup();};
 $('#setupStart').onclick=()=>{closeSetup();toast('Willkommen an Bord, '+curChar().name+' – Sonnensystem antippen und reinfliegen.');};
 }
 }
+const fsBtn=$('#fsBtn');if(fsBtn)fsBtn.onclick=()=>{
+ if(document.fullscreenElement)document.exitFullscreen&&document.exitFullscreen();
+ else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>toast('Vollbild hier nicht möglich – F11 geht auch'));
+ else toast('Vollbild hier nicht möglich – F11 geht auch');};
 $('#helpBtn').onclick=()=>openSetup(2);
 $('#changeBtn').onclick=()=>openSetup(1);
 applySelection();
 if(!hadSaved)openSetup(1);
 
-// ---------- Hauptloop ~30 FPS ----------
+// ---------- Hauptloop: Desktop bis 60 FPS, Handy/Lite ~30 FPS ----------
 let last=performance.now(),acc=0;
 function frame(now){
 requestAnimationFrame(frame);
 acc+=now-last;last=now;
-if(acc<33)return;const dt=Math.min(acc/1000,0.09);acc=0;
+const frameMs=lite?33:16;if(acc<frameMs)return;const dt=Math.min(acc/1000,0.09);acc=0;
 let nearDist=1e9;
 if(mode==='space'){nearDist=updateSpace(dt);drawSpace();}
 else if(mode==='landing'){
@@ -690,6 +728,6 @@ drawMinimap();updateHUD(nearDist);
 }
 document.body.classList.add('view-cockpit');
 window.__GALAXY={ship,planets,galaxies:GAL,flyToGalaxy,flyToPlanet,
-get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,stationPos,nearStation,get currentPlanet(){return currentPlanet;}};
+get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,stationPos,nearStation,get currentPlanet(){return currentPlanet;},get desktop(){return desktop;},get lite(){return lite;},get surfZoom(){return surfZoom;}};
 if(hadSaved)toast('Willkommen zurück, '+curChar().name+' – Sonnensystem antippen und reinfliegen.');
 requestAnimationFrame(frame);

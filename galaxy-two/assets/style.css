@@ -116,3 +116,64 @@ body.coarse #joy{display:block}
 
 /* Galaxy Two v2: Drafts + Speaker-Dialog */
 .draftRow{display:flex;gap:8px;align-items:center;margin:6px 0}.dlgAnswer{min-height:44px;color:#fff8e6}.speaker .copyBtn{margin:2px 0}
+
+/* Galaxy Two v3: Desktop-/Webbrowser-Version (breite Fenster, Maus) */
+#fsBtn{background:none;border:none;color:rgba(255,255,255,.88);font:300 11px system-ui;letter-spacing:.1em;text-shadow:0 0 8px rgba(255,255,255,.45);cursor:pointer;padding:6px 2px}
+@media(hover:hover) and (pointer:fine){
+ #sky{cursor:grab}#sky:active{cursor:grabbing}
+ button{transition:opacity .15s,background .15s,box-shadow .15s}
+ #topBtns button:hover,#galNav button:hover{opacity:1;text-shadow:0 0 10px currentColor,0 0 24px currentColor,0 1px 4px rgba(0,0,0,.9)}
+ .plabel:hover{transform:translate(-50%,-130%) scale(1.12)}
+ .selCard:hover{transform:translateY(-3px)}
+ .listGal button:hover{background:rgba(255,255,255,.06)}
+ #landBtn:hover{box-shadow:0 0 34px rgba(255,230,160,.7)}
+ .panel .close:hover{color:#ffe9b0}
+ button:focus-visible,.plabel:focus-visible{outline:1px solid rgba(255,233,176,.8);outline-offset:2px}
+}
+@media(min-width:1024px){
+ #top{top:20px;left:28px;right:28px}
+ #brand h1{font-size:24px}
+ #brand p{max-width:min(58vw,820px);font-size:12px}
+ #compass{top:22px;font-size:11px}
+ #legend{left:28px;top:132px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;font-size:10px}
+ #legend div{margin:3px 0;white-space:nowrap}
+ #minimap{width:150px;height:150px;right:28px;top:96px}
+ #toast{top:96px;font-size:13px}
+ #prompt{bottom:150px;font-size:13px}
+ #nearBox{right:28px;bottom:150px;font-size:12px;max-width:300px}
+ #cockpit .dash{bottom:64px;width:min(72vw,680px)}
+ .gauge b{font-size:17px}.gauge span{font-size:9.5px}
+ #actions{right:28px;bottom:104px;align-items:center}
+ #landBtn{width:76px;height:76px}
+ #pilotChip{left:28px;bottom:118px}
+ #galNav{justify-content:flex-start;padding:12px 28px 14px;scrollbar-width:thin;scrollbar-color:rgba(216,195,138,.45) transparent;-webkit-mask-image:none;mask-image:none}
+ #galNav::-webkit-scrollbar{display:block;height:5px}
+ #galNav::-webkit-scrollbar-thumb{background:rgba(216,195,138,.4);border-radius:3px}
+ #galNav button{font-size:12px;padding:9px 11px}
+ .plabel{font-size:12px}.plabel.gal{font-size:14px}
+ .panel{width:min(760px,92vw);max-height:88dvh;padding:24px 28px}
+ #listPanel{width:min(980px,94vw)}
+ #listPanel .body{display:grid;grid-template-columns:1fr 1fr;column-gap:34px;align-items:start}
+ /* Start: alles sichtbar, Buttons immer erreichbar */
+ #setup{padding:22px}
+ .setupCard{width:min(1140px,96vw);max-height:calc(100dvh - 44px);padding:24px 30px 18px;display:flex;flex-direction:column}
+ #setupBody{display:flex;flex-direction:column;min-height:0}
+ .cardGrid{grid-template-columns:repeat(9,1fr);gap:10px;overflow:visible}
+ .selCard{padding:12px 5px 10px;font-size:12px}
+ .charFig{width:56px;height:78px}
+ .introSteps{display:grid;grid-template-columns:1fr 1fr;column-gap:38px;font-size:15px}
+ .setupBtns{position:sticky;bottom:0;margin-top:auto;padding:14px 0 4px;background:linear-gradient(0deg,rgba(7,9,19,.97) 72%,transparent)}
+ .setupBtns .primary{padding:13px 30px;font-size:14.5px}
+}
+@media(min-width:1024px) and (max-height:820px){
+ .charFig{width:44px;height:62px}
+ .setupCard h2{font-size:26px}
+ .cardGrid{margin:10px 0}
+ .selCard small{font-size:11px}
+}
+@media(min-width:1800px){
+ .setupCard{width:min(1280px,94vw)}
+ #brand p{font-size:13px}
+ .plabel{font-size:13px}.plabel.gal{font-size:15px}
+ #galNav button{font-size:13px}
+}
