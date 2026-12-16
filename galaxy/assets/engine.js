@@ -1,7 +1,7 @@
 // Universal Solutions – Galaxien anfliegen. Eigene Canvas-Engine, keine Abhängigkeiten.
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
-const BUILD='Build 2026-12-16 · Galaxie v4';
+const BUILD='Build 2026-12-16 · Galaxie v5';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -51,8 +51,8 @@ const dist3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 function toast(t){const el=$('#toast');el.textContent=t;el.style.opacity=1;clearTimeout(toast._t);toast._t=setTimeout(()=>el.style.opacity=0,2600);}
 
 // ---------- HUD aufbauen ----------
-$('#legend').innerHTML=GAL.map(g=>`<div style="color:${g.color}"><i style="background:${g.color}"></i><span style="color:#e8e2d0">${g.short}</span></div>`).join('');
-$('#galNav').innerHTML=GAL.map((g,i)=>`<button type="button" data-gal="${i}" style="border-color:${g.color}"><i style="background:${g.color};color:${g.color}"></i>${g.name}</button>`).join('');
+$('#legend').innerHTML=GAL.map(g=>`<div style="color:${g.color}"><i style="background:${g.color}"></i><span style="color:${g.color}">${g.short}</span></div>`).join('');
+$('#galNav').innerHTML=GAL.map((g,i)=>`<button type="button" data-gal="${i}" style="border-color:${g.color};color:${g.color}"><i style="background:${g.color};color:${g.color}"></i>${g.name}</button>`).join('');
 $('#galNav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)flyToGalaxy(GAL[+b.dataset.gal]);});
 function flyToGalaxy(g){if(mode==='surface')takeoff();target={kind:'galaxy',ref:g,pos:g.center,name:g.name};toast('Autopilot ins Sonnensystem: '+g.name+' – Planet antippen zum Landen');}
 function flyToPlanet(p){if(mode==='surface')takeoff();target={kind:'planet',ref:p,pos:p.pos,name:p.name};toast('Autopilot: '+p.name+' ('+p.galaxy.name+')');}
@@ -150,7 +150,7 @@ while(labelPool.length<items.length){const b=document.createElement('button');b.
 labelPool.forEach((el,i)=>{const it=items[i];
 if(!it){el.style.display='none';return;}
 el.style.display='block';el.style.left=it.x+'px';el.style.top=it.y+'px';
-el.className='plabel'+(it.gal?' gal':'');el.textContent=it.text;el.style.borderColor=it.color;
+el.className='plabel'+(it.gal?' gal':'');el.textContent=it.text;el.style.color=it.color;el.style.borderColor=hexA(it.color,0.42);el.style.textShadow=`0 0 7px ${hexA(it.color,0.65)},0 1px 4px rgba(0,0,0,.85)`;
 el.onclick=it.onclick;});}
 
 // ---------- Flug-Update ----------
@@ -296,8 +296,8 @@ if(q){ctx.strokeStyle='#ffe9b0';ctx.lineWidth=1.6;const r=17+Math.sin(performanc
 ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.stroke();
 ctx.beginPath();ctx.moveTo(q.x-r-8,q.y);ctx.lineTo(q.x-r+4,q.y);ctx.moveTo(q.x+r-4,q.y);ctx.lineTo(q.x+r+8,q.y);ctx.stroke();}
 else{ // Rand-Pfeil
-ctx.fillStyle='#ffe9b0';ctx.font='700 22px system-ui';ctx.textAlign='center';
-ctx.fillText('➤ Ziel',W/2,120);}}
+ctx.fillStyle='rgba(255,233,176,.9)';ctx.font='600 18px system-ui';ctx.textAlign='center';ctx.shadowColor='rgba(255,233,176,.7)';ctx.shadowBlur=8;
+ctx.fillText('➤ Ziel',W/2,120);ctx.shadowBlur=0;}}
 }
 function drawShip(x,y,s,roll){
 ctx.save();ctx.translate(x,y);ctx.rotate(roll*0.8);
@@ -385,14 +385,14 @@ ctx.fillStyle=p.color;ctx.beginPath();ctx.moveTo(x-66,depthY-118);ctx.lineTo(x,d
 // Bildschirm
 ctx.fillStyle='rgba(143,211,255,.22)';roundRect(x-42,depthY-104,84,52,8);ctx.fill();
 ctx.strokeStyle='rgba(143,211,255,.8)';ctx.lineWidth=1.4;roundRect(x-42,depthY-104,84,52,8);ctx.stroke();
-ctx.fillStyle='#eaf7ff';ctx.font='700 12px system-ui';ctx.textAlign='center';
+ctx.fillStyle='rgba(234,247,255,.92)';ctx.font='600 11px system-ui';ctx.textAlign='center';
 wrapText(st.title,x,depthY-84,78,14);
 // Figur an der Station
 drawFigure(x+38,depthY,0.82,shade(p.color,35),0,1,false);
 // Marker
 const bob=Math.sin(performance.now()/380+i)*5;
-ctx.fillStyle=isNear?'#ffe9b0':'#fff';ctx.font='800 20px system-ui';
-ctx.fillText('▼',x,depthY-162+bob);
+ctx.fillStyle=isNear?'#ffe9b0':'rgba(255,255,255,.9)';ctx.font='700 17px system-ui';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7;
+ctx.fillText('▼',x,depthY-162+bob);ctx.shadowBlur=0;
 if(isNear)labelAt(x,depthY-196,st.title+' · E reden','#ffe9b0');
 });
 // Spielerfigur
@@ -400,15 +400,15 @@ const py=H*0.80+player.depth*46;
 if(player.pulse>0){ctx.strokeStyle=`rgba(255,233,176,${player.pulse})`;ctx.lineWidth=3;
 ctx.beginPath();ctx.ellipse(W/2,py-42,(1-player.pulse)*150+24,(1-player.pulse)*66+14,0,0,7);ctx.stroke();}
 drawFigure(W/2,py-player.jumpY,1.06,HEROES[player.hero][1],player.walk,player.dir,true);
-labelAt(W/2,py-player.jumpY-132,HEROES[player.hero][0],'#fff');
-ctx.fillStyle='rgba(255,255,255,.92)';ctx.font='600 14px system-ui';ctx.textAlign='center';
+labelAt(W/2,py-player.jumpY-132,HEROES[player.hero][0],'#f8fafc');
+ctx.fillStyle='rgba(255,255,255,.82)';ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.shadowColor='rgba(255,255,255,.45)';ctx.shadowBlur=6;
 ctx.fillText(p.name+' · '+p.galaxy.name+' — laufen WASD/Joystick · Shift rennen · Space springen · Q Fähigkeit · H Held · T abheben',W/2,64);
-setLabels([]);
+ctx.shadowBlur=0;setLabels([]);
 }
-function labelAt(x,y,text,color){ctx.font='700 13px system-ui';const w=ctx.measureText(text).width+22;
-ctx.fillStyle='rgba(6,9,20,.72)';roundRect(x-w/2,y-15,w,26,13);ctx.fill();
-ctx.strokeStyle=color;ctx.lineWidth=1.2;roundRect(x-w/2,y-15,w,26,13);ctx.stroke();
-ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(text,x,y+3);}
+function labelAt(x,y,text,color){ctx.font='600 11.5px system-ui';const w=ctx.measureText(text).width+18;
+ctx.fillStyle='rgba(6,9,20,.38)';roundRect(x-w/2,y-13,w,23,12);ctx.fill();
+ctx.strokeStyle=hexA(color,0.45);ctx.lineWidth=1;roundRect(x-w/2,y-13,w,23,12);ctx.stroke();
+ctx.fillStyle=color;ctx.textAlign='center';ctx.shadowColor=hexA(color,0.7);ctx.shadowBlur=7;ctx.fillText(text,x,y+3);ctx.shadowBlur=0;}
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function wrapText(t,x,y,maxW,lh){const words=t.split(' ');let line='',yy=y;
 for(const w of words){const test=line?line+' '+w:w;
@@ -499,8 +499,8 @@ const p=currentPlanet,r=Math.pow(clamp(landT,0,1),1.6)*Math.max(W,H)*0.85+40;
 const sg=ctx.createRadialGradient(W/2-r*0.3,H*0.46-r*0.35,r*0.1,W/2,H*0.46,r);
 sg.addColorStop(0,shade(p.color,90));sg.addColorStop(0.6,p.color);sg.addColorStop(1,shade(p.color,-100));
 ctx.fillStyle=sg;ctx.beginPath();ctx.arc(W/2,H*0.46,r,0,7);ctx.fill();
-ctx.fillStyle='#fff';ctx.font='700 22px system-ui';ctx.textAlign='center';
-ctx.fillText('Landung auf '+p.name+' …',W/2,H*0.16);
+ctx.fillStyle='rgba(255,255,255,.94)';ctx.font='600 18px system-ui';ctx.textAlign='center';ctx.shadowColor=hexA(p.color,0.8);ctx.shadowBlur=10;
+ctx.fillText('Landung auf '+p.name+' …',W/2,H*0.16);ctx.shadowBlur=0;
 $('#fade').style.opacity=clamp((landT-0.72)/0.28,0,1);
 setLabels([]);
 if(landT>=1){mode='surface';document.body.classList.add('surface');
