@@ -105,6 +105,8 @@ function startMic(){
  if(bar.hidden){bar.hidden=false;document.body.classList.add('seeking');}
  try{rec=new SR();}catch(e){setStatus('Mikrofon nicht verfügbar.');return;}
  rec.lang='de-DE';rec.interimResults=true;rec.maxAlternatives=1;
+ // Datenschutz: wenn der Browser es kann, Spracherkennung nur auf dem Gerät (processLocally); sonst Standard des Browsers.
+ try{if('processLocally' in rec)rec.processLocally=true;}catch(e){}
  rec.onresult=e=>{let fin='',tmp='';for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else tmp+=r[0].transcript;}
   const all=(fin+' '+tmp).trim();if(all){input.value=all;setStatus('Ich höre: „'+all+'“ …');voicePreview(all,!tmp&&!!fin);}};
  rec.onerror=e=>{setStatus(e.error==='not-allowed'||e.error==='service-not-allowed'?'Mikrofon nicht erlaubt – bitte im Browser freigeben oder tippen.':'Nicht verstanden – nochmal oder tippen.');};
