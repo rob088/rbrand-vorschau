@@ -1,7 +1,7 @@
 // Universal Solutions – Galaxien anfliegen. Eigene Canvas-Engine, keine Abhängigkeiten.
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
-const BUILD='Build 2026-12-17 · Galaxy Two v5';
+const BUILD='Build 2026-12-17 · Galaxy Two v6';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -167,7 +167,7 @@ PROBLEMS.map((pr,i)=>`<label><input type="checkbox" class="prob" value="${i}">${
 $('#planetPanel .body').innerHTML=`<p class="sub" style="color:${p.galaxy.color}">${p.galaxy.name} · ${p.name}</p><h2>${st.title}</h2><p>${st.text}</p>`+
 (st.deepLink?`<p><button type="button" class="tapBtn" id="deepLink">Pages App öffnen (iPhone)</button></p>`:'')+
 (st.link?`<p><button type="button" class="tapBtn" id="tapLink">${st.deepLink?'iCloud Pages öffnen (Fallback)':st.title+' öffnen'}</button></p>`:'')+miniTool(p,st)+finder+
-`<div class="station"><h3>Anfrage kopieren</h3><textarea id="enquiry">Hallo Brandt Solutions, ich war auf dem Planeten ${p.name} (${p.galaxy.name}) und möchte mehr erfahren. Mein Thema: </textarea>
+`<div class="station"><h3>Anfrage kopieren</h3><textarea id="enquiry">Hallo R.Brandt Solutions, ich war auf dem Planeten ${p.name} (${p.galaxy.name}) und möchte mehr erfahren. Mein Thema: </textarea>
 <p><button type="button" class="copyBtn" id="copyBtn">Nachricht kopieren</button></p>
 <p class="sub">Nachricht kopieren und direkt an uns schicken – wir melden uns persönlich zurück.</p></div>`;
 $('#planetPanel').hidden=false;musicDuck(true);
@@ -753,7 +753,7 @@ $('#musicBtn').onclick=openMusic;
 const CREW=[
 {id:'nova',name:'Nova',role:'Pilotin',color:'#7c3aed',accent:'#f5c451',hair:'#2b1a12',prop:'star',hello:'Ich halte den Kurs, du erkundest die Planeten.',qa:[['Wohin fliegen wir?','Tippe unten eine Galaxie an – der Autopilot macht den Rest. YouTube ist rot, Apple weiß-neonblau.'],['Was machst du an Bord?','Kurs, Funk und gute Laune. Auf Planeten gehst du allein, ich bleibe im Schiff.']]},
 {id:'milo',name:'Milo',role:'Techniker',color:'#0f766e',accent:'#8fd3ff',hair:'#111827',prop:'rod',hello:'Antrieb läuft rund. Musik gefällig? Taste M.',qa:[['Wie lande ich?','Nah an einen Planeten fliegen und E oder LAND drücken. Abheben geht mit T.'],['Was ist neu?','Hintergrundmusik zum Auswählen – Sternenflug ist mein Favorit.']]},
-{id:'ada',name:'Ada',role:'Navigatorin',color:'#b45309',accent:'#ffe9b0',hair:'#4a3220',prop:'frame',hello:'20 Galaxien, 143 Planeten – ich habe alle Karten.',qa:[['Wo finde ich alles?','Oben auf „Lieber lesen statt fliegen?“ – dort steht jede Galaxie mit allen Planeten.'],['Tipp für den Start?','Brandt Solutions ist blau, die Coachings gold, welTVision grün, DIP-Partei weiß.']]},
+{id:'ada',name:'Ada',role:'Navigatorin',color:'#b45309',accent:'#ffe9b0',hair:'#4a3220',prop:'frame',hello:'20 Galaxien, 143 Planeten – ich habe alle Karten.',qa:[['Wo finde ich alles?','Oben auf „Lieber lesen statt fliegen?“ – dort steht jede Galaxie mit allen Planeten.'],['Tipp für den Start?','R.Brandt Solutions ist blau, die Coachings gold, welTVision grün, DIP-Partei weiß.']]},
 {id:'finn',name:'Finn',role:'Koch & Moral',color:'#15803d',accent:'#fde68a',hair:'#78350f',prop:'cape',hello:'Kantine ist offen. Erst essen, dann landen.',qa:[['Was gibt es heute?','Sternensuppe. Und danach einen ruhigen Flug mit Planetenruhe-Musik.'],['Kommst du mit runter?','Nein, ich bleibe an Bord und passe aufs Schiff auf. Du läufst unten frei rum.']]},
 {id:'zoe',name:'Zoe',role:'Funkerin',color:'#be185d',accent:'#f9a8d4',hair:'#1f2937',prop:'bow',hello:'Alle Frequenzen offen – auch zu YouTube und Netflix.',qa:[['Wie öffne ich echte Seiten?','An den Stationen auf den Planeten per Tap – zum Beispiel Videos ansehen oder Pages öffnen.'],['Wer spricht mit mir unten?','Die Stationen und bei den goldenen Planeten die Speaker. Ich bleibe hier am Funk.']]},
 {id:'bruno',name:'Bruno',role:'Sicherheit',color:'#334155',accent:'#d8c38a',hair:'#0f172a',prop:'staff',hello:'Alles sicher an Bord. Guten Flug, Captain.',qa:[['Ist Landen sicher?','Jeder Planet ist landbar. Laufen mit WASD oder Joystick, reden mit E.'],['Und wenn ich mich verlaufe?','T drücken, abheben, und ich hole dich mit dem Autopiloten zurück.']]}];
@@ -838,9 +838,11 @@ applySelection();
 if(!hadSaved)openSetup(1);
 
 // ---------- Hauptloop: Desktop bis 60 FPS, Handy/Lite ~30 FPS ----------
+let rafOn=true;
 let last=performance.now(),acc=0;
 function frame(now){
-requestAnimationFrame(frame);
+if(document.hidden){rafOn=false;return;}
+requestAnimationFrame(frame);rafOn=true;
 acc+=now-last;last=now;
 const frameMs=lite?33:16;if(acc<frameMs)return;const dt=Math.min(acc/1000,0.09);acc=0;
 let nearDist=Infinity;
@@ -870,3 +872,27 @@ window.__GALAXY={ship,planets,galaxies:GAL,flyToGalaxy,flyToPlanet,
 get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,stationPos,nearStation,get currentPlanet(){return currentPlanet;},get desktop(){return desktop;},get lite(){return lite;},get surfZoom(){return surfZoom;},fmtDist,layoutLabels,hudZones,updateGalNavHint,openMusic,setVibe,get music(){return musicState;},openBoard,CREW};
 if(hadSaved)toast('Willkommen zurück, '+curChar().name+' – Sonnensystem antippen und reinfliegen.');
 requestAnimationFrame(frame);
+
+// ---------- v6: Tab im Hintergrund = Rendering pausiert; Galaxienflug per Scrollen/Wischen ----------
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!rafOn){rafOn=true;last=performance.now();acc=0;requestAnimationFrame(frame);}});
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let galIdx=-1,scrollAcc=0,scrollLock=0,touchY0=null,touchX0=null;
+function goGalaxyStep(dir){
+ if(setupOpen)return;
+ if(galIdx<0){galIdx=dir>0?0:GAL.length-1;}
+ else galIdx=(galIdx+dir+GAL.length)%GAL.length;
+ const g=GAL[galIdx];
+ if(mode==='surface')takeoff();
+ $('#planetPanel').hidden=true;
+ if(REDUCED){target=null;ship.pos=[g.center[0],g.center[1]+g.maxOrbit*0.35+220,g.center[2]+g.maxOrbit*1.9+900];ship.yaw=0;ship.pitch=-0.08;ship.speed=0;toast('Galaxie '+(galIdx+1)+'/'+GAL.length+': '+g.name);}
+ else{flyToGalaxy(g);toast('Galaxienflug '+(galIdx+1)+'/'+GAL.length+': '+g.name+(dir>0?' ↓':' ↑'));}
+ document.querySelectorAll('#galNav button').forEach((b,i)=>b.classList.toggle('tourHere',i===galIdx));
+}
+function scrollStep(d){const t=performance.now();scrollAcc+=d;if(t<scrollLock)return;if(Math.abs(scrollAcc)<40)return;goGalaxyStep(scrollAcc>0?1:-1);scrollAcc=0;scrollLock=t+900;}
+addEventListener('wheel',e=>{if(e.target.closest&&e.target.closest('.panel,#setup,#galNav'))return;if(!$('#planetPanel').hidden||!$('#listPanel').hidden)return;scrollStep(e.deltaY);},{passive:true});
+canvas.addEventListener('touchstart',e=>{if(e.touches.length===1){touchY0=e.touches[0].clientY;touchX0=e.touches[0].clientX;}else touchY0=null;},{passive:true});
+canvas.addEventListener('touchend',e=>{if(touchY0===null)return;const t=e.changedTouches[0],dy=touchY0-t.clientY,dx=touchX0-t.clientX;touchY0=null;if(Math.abs(dy)>70&&Math.abs(dy)>Math.abs(dx)*1.4)goGalaxyStep(dy>0?1:-1);},{passive:true});
+addEventListener('keydown',e=>{if(setupOpen)return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;if(e.key==='PageDown'||e.key===']'){e.preventDefault();goGalaxyStep(1);}else if(e.key==='PageUp'||e.key==='['){e.preventDefault();goGalaxyStep(-1);}});
+$('#galNav').addEventListener('click',e=>{const b=e.target.closest('button[data-gal]');if(b){galIdx=+b.dataset.gal;document.querySelectorAll('#galNav button').forEach((x,i)=>x.classList.toggle('tourHere',i===galIdx));}});
+$('#tourNext').onclick=()=>goGalaxyStep(1);
+$('#tourPrev').onclick=()=>goGalaxyStep(-1);

@@ -2,8 +2,8 @@
 const S=(title,text,link)=>({title,text,link:link||null});
 const P=(name,color,desc,stations)=>({name,color,desc,stations});
 window.GALAXIES=[
-{id:"brandt",name:"Brandt Solutions",short:"Brandt Solutions – Tools",color:"#38bdf8",color2:"#93c5fd",center:[-1750,60,-1050],
- desc:"Blaues Sonnensystem: Brandt Solutions mit den Tool-Planeten.  Du hast eine Schwierigkeit in deinem Geschäft? Unser Tool kann sie lösen.",
+{id:"brandt",name:"R.Brandt Solutions",short:"R.Brandt Solutions – Tools",color:"#38bdf8",color2:"#93c5fd",center:[-1750,60,-1050],
+ desc:"Blaues Sonnensystem: R.Brandt Solutions mit den Tool-Planeten.  Du hast eine Schwierigkeit in deinem Geschäft? Unser Tool kann sie lösen.",
  planets:[
   P("Tool Planet","#38bdf8","Problem-first: Schwierigkeit benennen, passendes Tool bekommen.",[
     S("Finder","Kreuze unten an, wo es in deinem Geschäft klemmt – du bekommst eine unverbindliche Ersteinschätzung."),
@@ -34,8 +34,8 @@ window.GALAXIES=[
   P("Webseite","#1d4ed8","Keine Webseite oder Anfragen kommen unstrukturiert? Eine Seite, die Anfragen sortiert.",[
     S("Problem","Interessenten finden dich nicht oder schreiben ohne die wichtigen Angaben."),
     S("Lösung","Webseite mit Angebots-Finder und strukturierter Anfrage.")])]},
-{id:"coachings",name:"Brandt Coachings",short:"Brandt Coachings",color:"#f5c451",color2:"#ffe9b0",center:[1750,260,-1050],
- desc:"Goldenes Sonnensystem: Brandt Coachings mit allen Speakern als eigenen Planeten – Jim Rohn in der Mitte.",
+{id:"coachings",name:"R.Brandt Coachings",short:"R.Brandt Coachings",color:"#f5c451",color2:"#ffe9b0",center:[1750,260,-1050],
+ desc:"Goldenes Sonnensystem: R.Brandt Coachings mit allen Speakern als eigenen Planeten – Jim Rohn in der Mitte.",
  planets:[
   P("Jim Rohn","#f5c451","Mitte des goldenen Sonnensystems: persönliche Entwicklung und einfache Disziplinen.",[
     S("Jim Rohn","Persönliche Entwicklung und einfache Disziplinen, jeden Tag wiederholt."),
