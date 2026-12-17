@@ -1,5 +1,5 @@
-/* R.Brandt preview - offline cache (rb-flight-v4). Network-first (bypassing the HTTP cache) for pages/scripts, cache-first for heavy static assets. */
-const CACHE='rb-flight-v4';
+/* R.Brandt preview - offline cache (rb-flight-v5). Network-first (bypassing the HTTP cache) for pages/scripts, cache-first for heavy static assets. */
+const CACHE='rb-flight-v5';
 const PRE=['./','index.html','solutions.html','coachings.html','manifest.json','assets/game.js','assets/heroes.js','assets/analyse.js','assets/three.module.min.js',
  'assets/Philosopher-Regular.ttf','assets/Philosopher-Bold.ttf','assets/icon-192.png','assets/icon-512.png','assets/icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(PRE.map(u=>fetch(u,{cache:'reload'}).then(r=>r.ok?c.put(u,r):null).catch(()=>null)))).then(()=>self.skipWaiting()));});

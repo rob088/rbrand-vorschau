@@ -1,7 +1,7 @@
 // Universal Solutions – Galaxien anfliegen. Eigene Canvas-Engine, keine Abhängigkeiten.
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
-const BUILD='Build 2026-12-17 · Galaxy Two v6';
+const BUILD='Build 2026-12-17 · Galaxy Two v7 · 3D-Landung';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -80,7 +80,8 @@ if(nav&&nav.addEventListener)nav.addEventListener('scroll',updateGalNavHint,{pas
 if(hint)hint.onclick=()=>{if(nav&&nav.scrollBy)nav.scrollBy({left:Math.max(240,(nav.clientWidth||600)*0.6),behavior:'smooth'});};
 updateGalNavHint();setTimeout(updateGalNavHint,350);}
 function flyToGalaxy(g){if(mode==='surface')takeoff();target={kind:'galaxy',ref:g,pos:g.center,name:g.name};toast('Autopilot ins Sonnensystem: '+g.name+' – Planet antippen zum Landen');}
-function flyToPlanet(p){if(mode==='surface')takeoff();target={kind:'planet',ref:p,pos:p.pos,name:p.name};toast('Autopilot: '+p.name+' ('+p.galaxy.name+')');}
+let autoLand=null;
+function flyToPlanet(p){if(mode==='surface')takeoff();target={kind:'planet',ref:p,pos:p.pos,name:p.name};autoLand=p;toast('Autopilot: '+p.name+' ('+p.galaxy.name+') – Landung folgt automatisch');}
 
 // Listen-Ansicht
 function buildList(){
@@ -222,7 +223,7 @@ else if(mode==='surface'){const st=nearStation();if(st)openStation(currentPlanet
 $('#landBtn').onclick=actionE;
 $('#takeoffHud').onclick=()=>{if(mode==='surface')takeoff();};
 function startLanding(p){mode='landing';landT=0;currentPlanet=p;target=null;nearPlanet=null;document.body.classList.add('landing');$('#fade').style.opacity=0;toast('Landung auf '+p.name+' …');}
-function takeoff(){mode='space';nearPlanet=null;document.body.classList.remove('surface','landing');$('#planetPanel').hidden=true;
+function takeoff(){if(window.GalaxyWalk3D)window.GalaxyWalk3D.exit();autoLand=null;mode='space';nearPlanet=null;document.body.classList.remove('surface','landing');$('#planetPanel').hidden=true;
 if(currentPlanet){ship.pos=[currentPlanet.pos[0],currentPlanet.pos[1]+currentPlanet.r*3.2,currentPlanet.pos[2]+currentPlanet.r*6];}
 ship.speed=60;toast('Abgehoben – weiter geht der Flug');}
 function stationPos(i,n){const cols=Math.ceil(n/2);const col=i%cols,row=Math.floor(i/cols);
@@ -753,7 +754,7 @@ $('#musicBtn').onclick=openMusic;
 const CREW=[
 {id:'nova',name:'Nova',role:'Pilotin',color:'#7c3aed',accent:'#f5c451',hair:'#2b1a12',prop:'star',hello:'Ich halte den Kurs, du erkundest die Planeten.',qa:[['Wohin fliegen wir?','Tippe unten eine Galaxie an – der Autopilot macht den Rest. YouTube ist rot, Apple weiß-neonblau.'],['Was machst du an Bord?','Kurs, Funk und gute Laune. Auf Planeten gehst du allein, ich bleibe im Schiff.']]},
 {id:'milo',name:'Milo',role:'Techniker',color:'#0f766e',accent:'#8fd3ff',hair:'#111827',prop:'rod',hello:'Antrieb läuft rund. Musik gefällig? Taste M.',qa:[['Wie lande ich?','Nah an einen Planeten fliegen und E oder LAND drücken. Abheben geht mit T.'],['Was ist neu?','Hintergrundmusik zum Auswählen – Sternenflug ist mein Favorit.']]},
-{id:'ada',name:'Ada',role:'Navigatorin',color:'#b45309',accent:'#ffe9b0',hair:'#4a3220',prop:'frame',hello:'20 Galaxien, 143 Planeten – ich habe alle Karten.',qa:[['Wo finde ich alles?','Oben auf „Lieber lesen statt fliegen?“ – dort steht jede Galaxie mit allen Planeten.'],['Tipp für den Start?','R.Brandt Solutions ist blau, die Coachings gold, welTVision grün, DIP-Partei weiß.']]},
+{id:'ada',name:'Ada',role:'Navigatorin',color:'#b45309',accent:'#ffe9b0',hair:'#4a3220',prop:'frame',hello:'23 Galaxien, 161 Planeten – ich habe alle Karten.',qa:[['Wo finde ich alles?','Oben auf „Lieber lesen statt fliegen?“ – dort steht jede Galaxie mit allen Planeten.'],['Tipp für den Start?','R.Brandt Solutions ist blau, die Coachings gold, welTVision grün, DIP-Partei weiß.']]},
 {id:'finn',name:'Finn',role:'Koch & Moral',color:'#15803d',accent:'#fde68a',hair:'#78350f',prop:'cape',hello:'Kantine ist offen. Erst essen, dann landen.',qa:[['Was gibt es heute?','Sternensuppe. Und danach einen ruhigen Flug mit Planetenruhe-Musik.'],['Kommst du mit runter?','Nein, ich bleibe an Bord und passe aufs Schiff auf. Du läufst unten frei rum.']]},
 {id:'zoe',name:'Zoe',role:'Funkerin',color:'#be185d',accent:'#f9a8d4',hair:'#1f2937',prop:'bow',hello:'Alle Frequenzen offen – auch zu YouTube und Netflix.',qa:[['Wie öffne ich echte Seiten?','An den Stationen auf den Planeten per Tap – zum Beispiel Videos ansehen oder Pages öffnen.'],['Wer spricht mit mir unten?','Die Stationen und bei den goldenen Planeten die Speaker. Ich bleibe hier am Funk.']]},
 {id:'bruno',name:'Bruno',role:'Sicherheit',color:'#334155',accent:'#d8c38a',hair:'#0f172a',prop:'staff',hello:'Alles sicher an Bord. Guten Flug, Captain.',qa:[['Ist Landen sicher?','Jeder Planet ist landbar. Laufen mit WASD oder Joystick, reden mit E.'],['Und wenn ich mich verlaufe?','T drücken, abheben, und ich hole dich mit dem Autopiloten zurück.']]}];
@@ -846,7 +847,7 @@ requestAnimationFrame(frame);rafOn=true;
 acc+=now-last;last=now;
 const frameMs=lite?33:16;if(acc<frameMs)return;const dt=Math.min(acc/1000,0.09);acc=0;
 let nearDist=Infinity;
-if(mode==='space'){nearDist=updateSpace(dt);drawSpace();}
+if(mode==='space'){nearDist=updateSpace(dt);drawSpace();if(autoLand&&nearPlanet===autoLand&&!setupOpen){const ap=autoLand;autoLand=null;startLanding(ap);}}
 else if(mode==='landing'){
 landT+=dt/1.7;
 // Planet wächst, dann Fade zur Oberfläche
@@ -862,14 +863,15 @@ setLabels([]);
 if(landT>=1){mode='surface';document.body.classList.remove('landing');document.body.classList.add('surface');
 player.x=-880;player.z=0;player.depth=0;player.jumpY=0;player.camX=-880;player.camZ=0;
 setTimeout(()=>{$('#fade').style.opacity=0;},60);
-toast('Gelandet auf '+p.name+' – laufe zu einer Station und drücke E');}
+const w3=window.GalaxyWalk3D&&window.GalaxyWalk3D.enter(p,{openStation:st=>openStation(p,st),takeoff});
+toast(w3?'Gelandet auf '+p.name+' – lauf mit deinem Helden zu den leuchtenden Stationen':'Gelandet auf '+p.name+' – laufe zu einer Station und drücke E');}
 }
-else{updateSurface(dt);drawSurface();}
+else{if(window.GalaxyWalk3D&&window.GalaxyWalk3D.active)return;updateSurface(dt);drawSurface();}
 drawMinimap();updateHUD(nearDist);
 }
 document.body.classList.add('view-cockpit');
 window.__GALAXY={ship,planets,galaxies:GAL,flyToGalaxy,flyToPlanet,
-get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,stationPos,nearStation,get currentPlanet(){return currentPlanet;},get desktop(){return desktop;},get lite(){return lite;},get surfZoom(){return surfZoom;},fmtDist,layoutLabels,hudZones,updateGalNavHint,openMusic,setVibe,get music(){return musicState;},openBoard,CREW};
+get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,takeoff,stationPos,nearStation,get currentPlanet(){return currentPlanet;},get desktop(){return desktop;},get lite(){return lite;},get surfZoom(){return surfZoom;},fmtDist,layoutLabels,hudZones,updateGalNavHint,openMusic,setVibe,get music(){return musicState;},openBoard,CREW};
 if(hadSaved)toast('Willkommen zurück, '+curChar().name+' – Sonnensystem antippen und reinfliegen.');
 requestAnimationFrame(frame);
 
@@ -879,6 +881,7 @@ const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let galIdx=-1,scrollAcc=0,scrollLock=0,touchY0=null,touchX0=null;
 function goGalaxyStep(dir){
  if(setupOpen)return;
+ autoLand=null;
  if(galIdx<0){galIdx=dir>0?0:GAL.length-1;}
  else galIdx=(galIdx+dir+GAL.length)%GAL.length;
  const g=GAL[galIdx];
@@ -888,7 +891,7 @@ function goGalaxyStep(dir){
  else{flyToGalaxy(g);toast('Galaxienflug '+(galIdx+1)+'/'+GAL.length+': '+g.name+(dir>0?' ↓':' ↑'));}
  document.querySelectorAll('#galNav button').forEach((b,i)=>b.classList.toggle('tourHere',i===galIdx));
 }
-function scrollStep(d){const t=performance.now();scrollAcc+=d;if(t<scrollLock)return;if(Math.abs(scrollAcc)<40)return;goGalaxyStep(scrollAcc>0?1:-1);scrollAcc=0;scrollLock=t+900;}
+function scrollStep(d){if(mode!=='space')return;const t=performance.now();scrollAcc+=d;if(t<scrollLock)return;if(Math.abs(scrollAcc)<40)return;goGalaxyStep(scrollAcc>0?1:-1);scrollAcc=0;scrollLock=t+900;}
 addEventListener('wheel',e=>{if(e.target.closest&&e.target.closest('.panel,#setup,#galNav'))return;if(!$('#planetPanel').hidden||!$('#listPanel').hidden)return;scrollStep(e.deltaY);},{passive:true});
 canvas.addEventListener('touchstart',e=>{if(e.touches.length===1){touchY0=e.touches[0].clientY;touchX0=e.touches[0].clientX;}else touchY0=null;},{passive:true});
 canvas.addEventListener('touchend',e=>{if(touchY0===null)return;const t=e.changedTouches[0],dy=touchY0-t.clientY,dx=touchX0-t.clientX;touchY0=null;if(Math.abs(dy)>70&&Math.abs(dy)>Math.abs(dx)*1.4)goGalaxyStep(dy>0?1:-1);},{passive:true});
