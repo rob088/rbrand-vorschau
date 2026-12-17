@@ -1,7 +1,7 @@
 // Universal Solutions – Galaxien anfliegen. Eigene Canvas-Engine, keine Abhängigkeiten.
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
-const BUILD='Build 2026-12-16 · Galaxy Two v4';
+const BUILD='Build 2026-12-17 · Galaxy Two v5';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -91,7 +91,7 @@ buildList();
 $('#listBtn').onclick=()=>{$('#listPanel').hidden=false;};
 $('#listPanel .close').onclick=()=>{$('#listPanel').hidden=true;};
 $('#listPanel .body').addEventListener('click',e=>{const b=e.target.closest('button[data-planet]');if(!b)return;$('#listPanel').hidden=true;flyToPlanet(planets[+b.dataset.planet]);});
-$('#planetPanel .close').onclick=()=>{$('#planetPanel').hidden=true;};
+$('#planetPanel .close').onclick=()=>{$('#planetPanel').hidden=true;musicDuck(false);};
 
 // ---------- Stationen-Panel + Finder + Anfrage ----------
 const PROBLEMS=[['Belege und Buchhaltung unsortiert','Buchhaltung'],['Angebote dauern zu lange','Tool Planet'],['Kunden- und Projektakten verstreut','CRM & Kundenakte'],['Termine oder Wartungen werden vergessen','Wartung & Termine'],['Anfragen kommen unstrukturiert rein','Webseite'],['Keine Webseite oder kaum Sichtbarkeit','Webseite'],['Team- und Urlaubsplanung ist Chaos','Dashboard']];
@@ -170,7 +170,7 @@ $('#planetPanel .body').innerHTML=`<p class="sub" style="color:${p.galaxy.color}
 `<div class="station"><h3>Anfrage kopieren</h3><textarea id="enquiry">Hallo Brandt Solutions, ich war auf dem Planeten ${p.name} (${p.galaxy.name}) und möchte mehr erfahren. Mein Thema: </textarea>
 <p><button type="button" class="copyBtn" id="copyBtn">Nachricht kopieren</button></p>
 <p class="sub">Nachricht kopieren und direkt an uns schicken – wir melden uns persönlich zurück.</p></div>`;
-$('#planetPanel').hidden=false;
+$('#planetPanel').hidden=false;musicDuck(true);
 const tap=$('#tapLink');if(tap)tap.onclick=()=>window.open(st.link,'_blank','noopener');const deep=$('#deepLink');if(deep)deep.onclick=()=>{toast('Versuche, die Pages App zu öffnen – sonst iCloud Pages als Fallback');location.href=st.deepLink;};wireMini(p,st);
 $('#copyBtn').onclick=async()=>{const t=$('#enquiry').value;try{await navigator.clipboard.writeText(t);toast('Anfrage kopiert');}catch(e){$('#enquiry').select();document.execCommand&&document.execCommand('copy');toast('Anfrage markiert – bitte kopieren');}};
 const probs=[...document.querySelectorAll('.prob')];
@@ -182,11 +182,11 @@ $('#finderResult').textContent=sel.length?`Empfehlung: ${[...new Set(sel.map(s=>
 // ---------- Eingaben ----------
 addEventListener('keydown',e=>{const tag=(e.target&&e.target.tagName)||'';
 if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(e.target&&e.target.isContentEditable))return;
-if(e.key==='Escape'){if(!$('#planetPanel').hidden){$('#planetPanel').hidden=true;return;}
+if(e.key==='Escape'){if(!$('#musicPanel').hidden){$('#musicPanel').hidden=true;return;}if(!$('#boardPanel').hidden){$('#boardPanel').hidden=true;return;}if(!$('#planetPanel').hidden){$('#planetPanel').hidden=true;musicDuck(false);return;}
 if(!$('#listPanel').hidden){$('#listPanel').hidden=true;return;}}
 if(setupOpen)return;const k=e.key.toLowerCase();keys[k]=true;keys[e.key]=true;
 if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
-if(k==='e')actionE(); if(k==='t'&&mode==='surface')takeoff();
+if(k==='m'){openMusic();return;} if(k==='e')actionE(); if(k==='t'&&mode==='surface')takeoff();
 if(k==='v'&&mode==='space'){view=(view+1)%3;document.body.classList.remove('view-cockpit','view-ship','view-overview');document.body.classList.add('view-'+['cockpit','ship','overview'][view]);toast('Ansicht: '+VIEWNAMES[view]);}
 if(k==='h'&&mode==='surface'){const i=(CHARS.findIndex(c=>c.id===sel.charId)+1)%CHARS.length;sel.charId=CHARS[i].id;saveSel();applySelection();toast('Charakter: '+curChar().name);}
 if(k==='q'&&mode==='surface'){player.pulse=1;toast(curChar().name+' wirkt: '+curChar().ability);}
@@ -502,8 +502,13 @@ const run=(keys['shift']||keys['Shift'])?2.1:1;
 let mx=(keys['a']||keys['arrowleft']?-1:0)+(keys['d']||keys['arrowright']?1:0)+joyX;
 let mz=(keys['w']||keys['arrowup']?1:0)+(keys['s']||keys['arrowdown']?-1:0)-joyY;
 const len=Math.hypot(mx,mz);if(len>1){mx/=len;mz/=len;}
+const prevX=player.x,prevZ=player.z;
 player.x=clamp(player.x+mx*360*run*dt,-1120,1120);
 player.z=clamp(player.z+mz*300*run*dt,-340,340);
+// Grobe Kollision: nicht durch Stations-Kioske laufen (vor der Station stehen bleiben = reden)
+if(currentPlanet)currentPlanet.stations.forEach((st,i)=>{const sp=stationPos(i,currentPlanet.stations.length);
+const dx=player.x-sp.x,dz=(player.z-sp.z)*1.6,d=Math.hypot(dx,dz);
+if(d<62&&d>0.01){player.x=sp.x+dx/d*62;player.z=sp.z+dz/d/1.6;}});
 player.depth=player.z/340;
 if(Math.abs(mx)>0.08)player.dir=mx>0?1:-1;
 if(len>0.1)player.walk+=dt*(run>1?13:9);
@@ -573,7 +578,7 @@ labelAt(q.x,q.y-kh-66*sc,st.title+(isNear?' · E reden':''),p.galaxy.color);}});
 items.push({z:player.z,fn:()=>{const q=surfProject(player.x,player.z);const sc=q.scale;
 if(player.pulse>0){ctx.strokeStyle=`rgba(255,233,176,${player.pulse})`;ctx.lineWidth=3;
 ctx.beginPath();ctx.ellipse(q.x,q.y-42*sc,(1-player.pulse)*150*sc+24,(1-player.pulse)*66*sc+14,0,0,7);ctx.stroke();}
-drawFigure(q.x,q.y-player.jumpY*sc,1.08*sc,curChar(),player.walk,player.dir,true);
+const bobY=Math.abs(Math.sin(player.walk))*4*sc;drawFigure(q.x,q.y-player.jumpY*sc-bobY,1.08*sc,curChar(),player.walk,player.dir,true);
 labelAt(q.x,q.y-player.jumpY*sc-138*sc,curChar().name,p.galaxy.color);}});
 items.sort((a,b)=>b.z-a.z).forEach(it=>it.fn());
 const surfTitle=p.name+' · '+p.galaxy.name;
@@ -684,10 +689,85 @@ else nb.style.display='none';
 $('#hint').textContent=mode==='surface'
 ?(desktop?'Auf der Oberfläche: WASD/Pfeile laufen · Maus ziehen = Kamera · Mausrad = Zoom · Shift rennen · Space springen · E reden · Q Fähigkeit · H Held · T abheben'
 :'Auf der Oberfläche: frei laufen WASD/Joystick · Shift rennen · Space springen · E reden · Q Fähigkeit · H Held · T abheben')
-:(desktop?'Ein Universum, viele Sonnensysteme · Galaxie anklicken = Autopilot · Maus ziehen lenken · Mausrad Tempo · WASD/Pfeile fliegen · E landen · T abheben · V Ansicht · R/F Höhe'
+:(desktop?'Ein Universum, viele Sonnensysteme · Galaxie anklicken = Autopilot · Maus ziehen lenken · Mausrad Tempo · WASD/Pfeile fliegen · E landen · T abheben · V Ansicht · R/F Höhe · M Musik'
 :'Ein Universum, viele Sonnensysteme · Sonnensystem antippen = reinfliegen · WASD/Pfeile fliegen · E landen · T abheben · V Ansicht');
 }
 
+
+// ---------- Hintergrundmusik: lokal generiert (WebAudio), keine Dateien/Streams ----------
+const VIBES=[
+{id:'sternenflug',name:'Sternenflug',desc:'Ruhige Pads für den Flug',root:130.81,scale:[0,4,7,11,14],chords:[[0,4,7,11],[ -3,0,4,7],[-5,-1,2,7],[-1,2,5,9]],bar:8,arp:0.5,wave:'triangle',cut:900,vol:0.5},
+{id:'nebeltraum',name:'Nebeltraum',desc:'Tiefe, weiche Flächen',root:98,scale:[0,3,7,10,14],chords:[[0,3,7,10],[-4,0,3,7],[-2,2,5,10],[3,7,10,14]],bar:11,arp:0.22,wave:'sine',cut:520,vol:0.55},
+{id:'sonnenwind',name:'Sonnenwind',desc:'Helle, langsame Arpeggios',root:146.83,scale:[0,2,4,7,9,12,14],chords:[[0,4,7,12],[2,5,9,14],[-3,0,4,9],[5,9,12,16]],bar:6.5,arp:0.85,wave:'sine',cut:1500,vol:0.42},
+{id:'planetenruhe',name:'Planetenruhe',desc:'Sehr minimal, fast Stille',root:110,scale:[0,7,12,16],chords:[[0,7,12],[-5,2,7],[3,10,15],[-2,5,12]],bar:13,arp:0.14,wave:'sine',cut:640,vol:0.4},
+{id:'aus',name:'Aus',desc:'Keine Musik',root:0,scale:[],chords:[],bar:8,arp:0,wave:'sine',cut:800,vol:0}];
+let musicState={vibe:'sternenflug',vol:0.6,playing:false};
+try{const m=JSON.parse(localStorage.getItem('galaxyTwoMusic')||'null');if(m&&VIBES.some(v=>v.id===m.vibe))musicState=Object.assign(musicState,m);}catch(err){}
+let audioCtx=null,masterGain=null,musicTimer=null,musicStep=0,nextBarAt=0,ducked=false;
+function saveMusic(){try{localStorage.setItem('galaxyTwoMusic',JSON.stringify({vibe:musicState.vibe,vol:musicState.vol}));}catch(err){}}
+function vibeDef(){return VIBES.find(v=>v.id===musicState.vibe)||VIBES[0];}
+function applyMusicGain(){if(masterGain&&audioCtx){const t=audioCtx.currentTime;masterGain.gain.cancelScheduledValues(t);masterGain.gain.setTargetAtTime(musicState.vol*0.16*(ducked?0.4:1),t,0.6);}}
+function musicDuck(on){ducked=!!on;applyMusicGain();}
+function noteFreq(root,semi){return root*Math.pow(2,semi/12);}
+function padNote(freq,at,dur,v){const o=audioCtx.createOscillator(),o2=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
+o.type=v.wave;o.frequency.value=freq;o2.type='sine';o2.frequency.value=freq*2.003;
+f.type='lowpass';f.frequency.value=v.cut;const g2=audioCtx.createGain();g2.gain.value=0.18;
+g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(0.055,at+dur*0.35);g.gain.setValueAtTime(0.055,at+dur*0.7);g.gain.linearRampToValueAtTime(0,at+dur);
+o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(masterGain);o.start(at);o2.start(at);o.stop(at+dur+0.1);o2.stop(at+dur+0.1);}
+function pluck(freq,at,v){const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
+o.type='sine';o.frequency.value=freq;f.type='lowpass';f.frequency.value=v.cut*1.6;
+g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(0.035,at+0.04);g.gain.exponentialRampToValueAtTime(0.0004,at+2.6);
+o.connect(f);f.connect(g);g.connect(masterGain);o.start(at);o.stop(at+2.8);}
+function scheduleBar(at){const v=vibeDef();if(!v.root)return;const chord=v.chords[musicStep%v.chords.length];
+chord.forEach(semi=>padNote(noteFreq(v.root,semi),at,v.bar*1.15,v));
+padNote(noteFreq(v.root/2,chord[0]),at,v.bar*1.15,v);
+const n=Math.round(v.arp*6);for(let i=0;i<n;i++){const semi=v.scale[(musicStep*2+i*2)%v.scale.length]+12;
+pluck(noteFreq(v.root,semi),at+ (i+0.5)*(v.bar/Math.max(1,n)) + Math.sin(musicStep+i)*0.3,v);}
+musicStep++;}
+function musicTick(){if(!audioCtx)return;while(nextBarAt<audioCtx.currentTime+2.5){scheduleBar(Math.max(nextBarAt,audioCtx.currentTime+0.05));nextBarAt+=vibeDef().bar;}}
+function startMusic(){const v=vibeDef();if(!v.root){stopMusic();return;}
+const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('Musik wird in diesem Browser nicht unterstützt');return;}
+if(!audioCtx){audioCtx=new AC();masterGain=audioCtx.createGain();masterGain.gain.value=0;
+const comp=audioCtx.createDynamicsCompressor();masterGain.connect(comp);comp.connect(audioCtx.destination);}
+if(audioCtx.resume)audioCtx.resume();
+applyMusicGain();
+if(!musicTimer){nextBarAt=audioCtx.currentTime+0.1;musicStep=0;musicTick();musicTimer=setInterval(musicTick,700);}
+musicState.playing=true;}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+if(masterGain&&audioCtx)masterGain.gain.setTargetAtTime(0,audioCtx.currentTime,0.4);musicState.playing=false;}
+function setVibe(id){if(!VIBES.some(v=>v.id===id))return;musicState.vibe=id;saveMusic();
+if(id==='aus')stopMusic();else{stopMusic();startMusic();}
+renderMusic();toast(id==='aus'?'Musik aus':'Musik: '+vibeDef().name);}
+function renderMusic(){const body=$('#musicPanel .body');if(!body)return;
+body.innerHTML=`<h2>🎵 Hintergrundmusik</h2><p class="sub">Dein Vibe für den Flug – lokal generiert, läuft über Flug, Landung und Planeten weiter.</p>
+<div class="vibeGrid">${VIBES.map(v=>`<button type="button" class="vibeCard${musicState.vibe===v.id?' on':''}" data-vibe="${v.id}"><b>${v.name}</b><small>${v.desc}</small></button>`).join('')}</div>
+<label class="volRow">Lautstärke <input type="range" id="musicVol" min="0" max="100" value="${Math.round(musicState.vol*100)}"></label>
+<p class="sub">${musicState.playing?'Spielt gerade: '+vibeDef().name:'Tippe einen Vibe an, um zu starten.'}</p>`;
+body.querySelectorAll('[data-vibe]').forEach(b=>b.onclick=()=>setVibe(b.dataset.vibe));
+const vol=$('#musicVol');if(vol)vol.oninput=()=>{musicState.vol=vol.value/100;saveMusic();applyMusicGain();};}
+function openMusic(){renderMusic();$('#musicPanel').hidden=false;}
+$('#musicPanel .close').onclick=()=>{$('#musicPanel').hidden=true;};
+$('#musicBtn').onclick=openMusic;
+
+// ---------- Crew: nur an Bord, läuft nicht mit auf Planeten ----------
+const CREW=[
+{id:'nova',name:'Nova',role:'Pilotin',color:'#7c3aed',accent:'#f5c451',hair:'#2b1a12',prop:'star',hello:'Ich halte den Kurs, du erkundest die Planeten.',qa:[['Wohin fliegen wir?','Tippe unten eine Galaxie an – der Autopilot macht den Rest. YouTube ist rot, Apple weiß-neonblau.'],['Was machst du an Bord?','Kurs, Funk und gute Laune. Auf Planeten gehst du allein, ich bleibe im Schiff.']]},
+{id:'milo',name:'Milo',role:'Techniker',color:'#0f766e',accent:'#8fd3ff',hair:'#111827',prop:'rod',hello:'Antrieb läuft rund. Musik gefällig? Taste M.',qa:[['Wie lande ich?','Nah an einen Planeten fliegen und E oder LAND drücken. Abheben geht mit T.'],['Was ist neu?','Hintergrundmusik zum Auswählen – Sternenflug ist mein Favorit.']]},
+{id:'ada',name:'Ada',role:'Navigatorin',color:'#b45309',accent:'#ffe9b0',hair:'#4a3220',prop:'frame',hello:'20 Galaxien, 143 Planeten – ich habe alle Karten.',qa:[['Wo finde ich alles?','Oben auf „Lieber lesen statt fliegen?“ – dort steht jede Galaxie mit allen Planeten.'],['Tipp für den Start?','Brandt Solutions ist blau, die Coachings gold, welTVision grün, DIP-Partei weiß.']]},
+{id:'finn',name:'Finn',role:'Koch & Moral',color:'#15803d',accent:'#fde68a',hair:'#78350f',prop:'cape',hello:'Kantine ist offen. Erst essen, dann landen.',qa:[['Was gibt es heute?','Sternensuppe. Und danach einen ruhigen Flug mit Planetenruhe-Musik.'],['Kommst du mit runter?','Nein, ich bleibe an Bord und passe aufs Schiff auf. Du läufst unten frei rum.']]},
+{id:'zoe',name:'Zoe',role:'Funkerin',color:'#be185d',accent:'#f9a8d4',hair:'#1f2937',prop:'bow',hello:'Alle Frequenzen offen – auch zu YouTube und Netflix.',qa:[['Wie öffne ich echte Seiten?','An den Stationen auf den Planeten per Tap – zum Beispiel Videos ansehen oder Pages öffnen.'],['Wer spricht mit mir unten?','Die Stationen und bei den goldenen Planeten die Speaker. Ich bleibe hier am Funk.']]},
+{id:'bruno',name:'Bruno',role:'Sicherheit',color:'#334155',accent:'#d8c38a',hair:'#0f172a',prop:'staff',hello:'Alles sicher an Bord. Guten Flug, Captain.',qa:[['Ist Landen sicher?','Jeder Planet ist landbar. Laufen mit WASD oder Joystick, reden mit E.'],['Und wenn ich mich verlaufe?','T drücken, abheben, und ich hole dich mit dem Autopiloten zurück.']]}];
+function openBoard(){const body=$('#boardPanel .body');
+body.innerHTML=`<h2>⌂ An Bord</h2><p class="sub">Deine Crew bleibt im Raumschiff – auf den Planeten läufst du allein mit deinem Charakter. Tippe jemanden an und rede.</p>
+<div class="crewGrid">${CREW.map((c,i)=>`<button type="button" class="crewCard" data-crew="${i}" style="color:${c.accent}">${charSVG(c)}<b>${c.name}</b><small>${c.role}</small></button>`).join('')}</div>
+<div id="crewTalk" class="station"><p>„${CREW[0].hello}“ – ${CREW[0].name}, ${CREW[0].role}</p></div>`;
+$('#boardPanel').hidden=false;
+body.querySelectorAll('[data-crew]').forEach(b=>b.onclick=()=>{const c=CREW[+b.dataset.crew];
+$('#crewTalk').innerHTML=`<p>„${c.hello}“ – <b>${c.name}</b>, ${c.role}</p>`+
+c.qa.map((q,i)=>`<p><button type="button" class="copyBtn" data-q="${i}">${q[0]}</button></p>`).join('')+`<p id="crewAnswer" class="sub"></p>`;
+body.querySelectorAll('[data-q]').forEach(qb=>qb.onclick=()=>{$('#crewAnswer').textContent=c.name+': '+c.qa[+qb.dataset.q][1];});});}
+$('#boardPanel .close').onclick=()=>{$('#boardPanel').hidden=true;};
+$('#boardBtn').onclick=openBoard;
 
 // ---------- Select your character / Intro ----------
 function charSVG(c){
@@ -742,7 +822,7 @@ body.innerHTML=`<h2>So geht Galaxy Two</h2>
 <li><b>Rumlaufen:</b> Auf der Oberfläche laufen, rennen (Shift), springen (Space), Fähigkeit (Q), Charakter wechseln (H), abheben (T). Du läufst frei in alle Richtungen über den Planeten, die Kamera folgt dir.</li>
 <li><b>Entdecken:</b> Jeder Planet hat sechs Stationen – hingehen, antippen oder E drücken: Tools, Coachings, Formate und Angebote entdecken und Anfrage kopieren.</li>
 <li><b>Internet-Galaxien:</b> Neu dabei sind YouTube (rot), Wikipedia (weiß-schwarz), Alphabet/Google (bunt), Apple (weiß-neonblau mit Apfel-Sonne), Hüter des Lichts, GitHub, Spotify, Instagram, Amazon und Netflix. Auf Pages- und Docs-Planeten kannst du lokal Dokumente erstellen, echte Dienste öffnen sich nur per Tap.</li></ol>
-<p class="sub">${curChar().name} startet ins Raumschiff.</p>
+<p class="sub">${curChar().name} startet ins Raumschiff. Musik gibt es oben über 🎵 oder Taste M, deine Crew wartet an Bord (⌂) und bleibt im Schiff.</p>
 <div class="setupBtns"><button type="button" id="setupBack">Zurück</button><button type="button" class="primary" id="setupStart">Start ins Raumschiff</button></div>`;
 $('#setupBack').onclick=()=>{setupStep=1;renderSetup();};
 $('#setupStart').onclick=()=>{closeSetup();toast('Willkommen an Bord, '+curChar().name+' – Sonnensystem antippen und reinfliegen.');};
@@ -787,6 +867,6 @@ drawMinimap();updateHUD(nearDist);
 }
 document.body.classList.add('view-cockpit');
 window.__GALAXY={ship,planets,galaxies:GAL,flyToGalaxy,flyToPlanet,
-get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,stationPos,nearStation,get currentPlanet(){return currentPlanet;},get desktop(){return desktop;},get lite(){return lite;},get surfZoom(){return surfZoom;},fmtDist,layoutLabels,hudZones,updateGalNavHint};
+get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,stationPos,nearStation,get currentPlanet(){return currentPlanet;},get desktop(){return desktop;},get lite(){return lite;},get surfZoom(){return surfZoom;},fmtDist,layoutLabels,hudZones,updateGalNavHint,openMusic,setVibe,get music(){return musicState;},openBoard,CREW};
 if(hadSaved)toast('Willkommen zurück, '+curChar().name+' – Sonnensystem antippen und reinfliegen.');
 requestAnimationFrame(frame);
