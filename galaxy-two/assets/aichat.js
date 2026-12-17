@@ -39,8 +39,8 @@ function open(text){
  if(!URL0){toast('KI-Anbindung folgt – dein Text bleibt hier kopierbar');return false;}
  const u=URL0+(t?(URL0.includes('?')?'&':'?')+'draft='+encodeURIComponent(t):'');
  const w=Math.min(420,screen.availWidth||420),h=Math.min(680,screen.availHeight||680);
- const win=window.open(u,'galaxyAI','popup=yes,width='+w+',height='+h+',left='+Math.max(0,(screen.availWidth||w)-w-24)+',top=60,noopener');
- if(!win){window.open(u,'_blank','noopener');}
+ const win=window.open(u,'galaxyAI','popup=yes,width='+w+',height='+h+',left='+Math.max(0,(screen.availWidth||w)-w-24)+',top=60');
+ if(win){try{win.opener=null;}catch(e){}}else{window.open(u,'_blank','noopener');}
  toast('KI-Chat geöffnet');return true;}
 $('#aiTalk').onclick=()=>open();
 $('#aiCopy').onclick=async()=>{const t=lastText||'Ich bin eine KI, mit der ihr reden könnt.';try{await navigator.clipboard.writeText(t);toast('Text kopiert');}catch(e){toast('Kopieren nicht möglich');}};
