@@ -2,7 +2,7 @@
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
 const REDUCED_W=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BUILD='Build 2026-12-17 · Galaxy Two v7 · 3D-Landung';
+const BUILD='Build 2026-12-18 · Galaxy Two v7.2 · 3D-Landung';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -306,11 +306,11 @@ const ls=gal?0.22:0.14;
 return{w:Math.min(Math.max(60,W-16),Math.ceil(String(text).length*fs*(0.60+ls))+(gal?28:24)),
 h:Math.ceil(fs+(gal?20:16))};}
 // Sperrzonen: Kopfzeile/Hilfe, Legende, Minimap + Info-Karte, Aktionen, Joystick/Pilot, Prompt, Nav/Dash.
+function legendZone(){const el=$('#legend');if(!el)return null;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')return null;const r=el.getBoundingClientRect();if(!r.width||!r.height)return null;return {l:0,t:r.top-6,r:r.right+10,b:r.bottom+6};}
 function hudZones(){const z=[];const short=H<=540; // Querformat: Legende/Hilfezeile ausgeblendet (CSS)
 const topH=short?64:W>=1024?96:W>760?104:122;
 z.push({l:0,t:0,r:W,b:topH});
-if(!short&&W>=1024)z.push({l:0,t:118,r:Math.min(440,W*0.44),b:322}); // Legende 2-spaltig
-else if(!short&&W>760)z.push({l:0,t:132,r:368,b:344}); // Legende 2-spaltig (Tablet)
+if(!short&&W>760){const lg=legendZone();if(lg)z.push(lg);} // Legende 2-spaltig: echte Größe (scrollt bei vielen Galaxien)
 if(short){z.push({l:W-124,t:72,r:W,b:172}); // kompakte Minimap
 if(nearPlanet)z.push({l:W-288,t:164,r:W,b:Math.min(272,H-118)});} // Info-Karte nur wenn sichtbar
 else if(W>=1024){z.push({l:W-192,t:84,r:W,b:254}); // Minimap
@@ -865,6 +865,7 @@ if(landT>=1){mode='surface';document.body.classList.remove('landing');document.b
 player.x=-880;player.z=0;player.depth=0;player.jumpY=0;player.camX=-880;player.camZ=0;
 setTimeout(()=>{$('#fade').style.opacity=0;},60);
 const w3=window.GalaxyWalk3D&&window.GalaxyWalk3D.enter(p,{openStation:st=>openStation(p,st),takeoff});
+if(!w3&&window.GalaxyWalk3D&&window.GalaxyWalk3D.showChoice2D)window.GalaxyWalk3D.showChoice2D(p,{takeoff}); // 2D-Fallback: gleiche Landewahl
 toast(w3?'Gelandet auf '+p.name+' – lauf mit deinem Helden zu den leuchtenden Stationen':'Gelandet auf '+p.name+' – laufe zu einer Station und drücke E');}
 }
 else{if(window.GalaxyWalk3D&&window.GalaxyWalk3D.active)return;updateSurface(dt);drawSurface();}

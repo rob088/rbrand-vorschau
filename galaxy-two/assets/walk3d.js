@@ -283,6 +283,13 @@ function exit(){
  hideChoice();
  if(S){disposeObj(S.scene);S=null;}
 }
-window.GalaxyWalk3D={enter,exit,get active(){return active;},HEROES,
+function showChoice2D(p,o){ // 2D-Fallback (?walk=2d oder ohne WebGL): gleiche Landewahl über der 2D-Oberfläche
+ try{buildUI();}catch(e){return false;}
+ const c=$('#landChoice');if(!c)return false;
+ if(c.parentElement!==document.body)document.body.appendChild(c);
+ c.classList.add('on2d');
+ opts=Object.assign({},o||{});
+ showChoice(p);return true;}
+window.GalaxyWalk3D={enter,exit,showChoice2D,get active(){return active;},HEROES,
  get state(){return S?{x:S.player.position.x,z:S.player.position.z,yaw:S.yaw,hero:S.heroId,near:S.near&&S.near.label,intro:S.intro,stations:S.interact.length,picking:!$('#w3Pick').hidden}:null;},
  walkTo(i){if(!S)return;const it=S.interact[i];if(it){S.intro=1;S.goto={x:it.pos.x,z:it.pos.z,it};}},pickHero};

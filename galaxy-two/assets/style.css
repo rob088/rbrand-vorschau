@@ -422,3 +422,10 @@ body.warp #sky{filter:saturate(1.25) brightness(1.08)}
 #shopBtn,#gdomBtn{white-space:nowrap}
 body.walk3d #gdomPanel{display:none}
 @media (prefers-reduced-motion: reduce){#w3d.in,#landChoice,#gdomPanel.in{animation:none}#w3Cap,#w3Take,.lcBtns button{transition:none}body.warp #sky{filter:none}}
+
+/* ===== v7.2 lokaler Entwurf: Legende links scrollbar, keine Überlagerung durch Galaxie-Labels; Landewahl im 2D-Fallback ===== */
+#legend{max-height:calc(100vh - 132px - 176px);overflow-y:auto;overflow-x:hidden;pointer-events:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(216,195,138,.5) transparent;padding:4px 6px 4px 2px}
+#legend::-webkit-scrollbar{width:5px}
+#legend::-webkit-scrollbar-thumb{background:rgba(216,195,138,.5);border-radius:3px}
+body:not(.surface):not(.landing) #legend{background:linear-gradient(90deg,rgba(4,5,11,.5),rgba(4,5,11,.28));border-radius:10px}
+#landChoice.on2d{position:fixed;z-index:45}

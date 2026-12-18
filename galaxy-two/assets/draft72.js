@@ -29,13 +29,31 @@ function nearestLabel(x,y,maxD){
  document.querySelectorAll('#labels .plabel').forEach(el=>{if(el.style.display==='none')return;const r=el.getBoundingClientRect();const d=Math.hypot((r.left+r.right)/2-x,(r.top+r.bottom)/2-y);if(d<bd){bd=d;best=el;}});
  return best;
 }
+// Ziel beim ersten Klick/Tipp sperren: Der erste Klick startet den Autopilot, dadurch verschieben sich Labels,
+// und der zweite Klick bzw. das dblclick-Ereignis träfe sonst ein anderes (verschobenes) Label.
+let locked=null;
+function rawTarget(e){
+ let el=e.target&&e.target.closest&&e.target.closest('.plabel');
+ if(!el&&e.target&&e.target.id==='sky')el=nearestLabel(e.clientX,e.clientY,170);
+ return labelTarget(el);
+}
+function blocked(e){return !!(e.target&&e.target.closest&&e.target.closest('.panel,#setup,#seekBar,#aiChat,#gdomPanel,button:not(.plabel),nav,header,input'));}
+document.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch')return; if(e.button!==undefined&&e.button!==0)return;
+ const g=G();if(!g||g.mode!=='space'||g.setupOpen||blocked(e))return;
+ const now=performance.now();
+ if(locked&&now-locked.t<500&&Math.hypot(e.clientX-locked.x,e.clientY-locked.y)<24){locked.second=true;locked.t2=now;const lt=locked.target;setTimeout(()=>warpTo(lt.kind,lt.ref),0);return;}
+ const t=rawTarget(e);
+ locked=t?{t:now,x:e.clientX,y:e.clientY,target:t,second:false}:null;
+},true);
 document.addEventListener('dblclick',e=>{
  const g=G();if(!g||g.mode!=='space'||g.setupOpen)return;
  if(e.target.closest&&e.target.closest('.panel,#setup,#seekBar,#aiChat,#gdomPanel,button:not(.plabel),nav,header,input'))return;
  let el=e.target.closest&&e.target.closest('.plabel');
  if(!el&&e.target.id==='sky')el=nearestLabel(e.clientX,e.clientY,170);
  let t=labelTarget(el);
- if(!t&&e.target.id==='sky'){
+ if(locked&&performance.now()-locked.t<900){t=locked.target;if(locked.second){locked=null;return;}locked=null;} // gesperrtes Ziel vom ersten Klick (schon beim zweiten pointerdown ausgeführt)
+ else if(!t&&e.target.id==='sky'){
   // irgendwo im Raum: nächstes sichtbares Ziel in Klickrichtung, sonst die nächste Galaxie voraus
   el=nearestLabel(e.clientX,e.clientY,1e9);t=labelTarget(el);
  }
