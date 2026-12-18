@@ -1,6 +1,7 @@
 // Universal Solutions – Galaxien anfliegen. Eigene Canvas-Engine, keine Abhängigkeiten.
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
+const REDUCED_W=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BUILD='Build 2026-12-17 · Galaxy Two v7 · 3D-Landung';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
@@ -80,7 +81,7 @@ if(nav&&nav.addEventListener)nav.addEventListener('scroll',updateGalNavHint,{pas
 if(hint)hint.onclick=()=>{if(nav&&nav.scrollBy)nav.scrollBy({left:Math.max(240,(nav.clientWidth||600)*0.6),behavior:'smooth'});};
 updateGalNavHint();setTimeout(updateGalNavHint,350);}
 function flyToGalaxy(g){if(mode==='surface')takeoff();target={kind:'galaxy',ref:g,pos:g.center,name:g.name};toast('Autopilot ins Sonnensystem: '+g.name+' – Planet antippen zum Landen');}
-let autoLand=null;
+let autoLand=null,warpOn=false;
 function flyToPlanet(p){if(mode==='surface')takeoff();target={kind:'planet',ref:p,pos:p.pos,name:p.name};autoLand=p;toast('Autopilot: '+p.name+' ('+p.galaxy.name+') – Landung folgt automatisch');}
 
 // Listen-Ansicht
@@ -280,12 +281,12 @@ const horiz=Math.hypot(target.pos[0]-ship.pos[0],target.pos[2]-ship.pos[2]);
 ship.pitch+= (clamp(Math.atan2(target.pos[1]-ship.pos[1],horiz),-0.9,0.9)-ship.pitch)*Math.min(1,dt*2.5);
 const stopAt=target.kind==='planet'?target.ref.r*4.2:target.ref.maxOrbit+330;
 thrust=d>stopAt?clamp((d-stopAt)/700,0.18,1):0;
-if(d<=stopAt+6){const t=target;target=null;ship.speed*=0.25;
+if(d<=stopAt+6){const t=target;target=null;ship.speed*=0.25;if(warpOn){ship.speed=0;warpOn=false;document.body.classList.remove('warp');}
 toast(t.kind==='planet'?t.name+' erreicht – E oder LAND zum Landen':t.name+' erreicht – Planet antippen oder weiterfliegen');}
-if(keys['a']||keys['d']||keys['arrowleft']||keys['arrowright']||Math.abs(joyX)>0.6)target=null; // manuell übernehmen
+if(keys['a']||keys['d']||keys['arrowleft']||keys['arrowright']||Math.abs(joyX)>0.6){target=null;warpOn=false;document.body.classList.remove('warp');} // manuell übernehmen
 }
 wheelBoost*=Math.pow(0.35,dt);if(Math.abs(wheelBoost)<2)wheelBoost=0;
-const maxSpeed=(target&&dist3(ship.pos,target.pos)>1700?1500:640)+Math.max(0,wheelBoost);
+const maxSpeed=(warpOn&&target?5200:(target&&dist3(ship.pos,target.pos)>1700?1500:640))+Math.max(0,wheelBoost);
 ship.speed+= ((thrust*maxSpeed+wheelBoost)-ship.speed)*Math.min(1,dt*(thrust||wheelBoost?0.9:0.55));
 if(Math.abs(ship.speed)<0.4&&!thrust)ship.speed=0;
 const b=basis();
@@ -754,7 +755,7 @@ $('#musicBtn').onclick=openMusic;
 const CREW=[
 {id:'nova',name:'Nova',role:'Pilotin',color:'#7c3aed',accent:'#f5c451',hair:'#2b1a12',prop:'star',hello:'Ich halte den Kurs, du erkundest die Planeten.',qa:[['Wohin fliegen wir?','Tippe unten eine Galaxie an – der Autopilot macht den Rest. YouTube ist rot, Apple weiß-neonblau.'],['Was machst du an Bord?','Kurs, Funk und gute Laune. Auf Planeten gehst du allein, ich bleibe im Schiff.']]},
 {id:'milo',name:'Milo',role:'Techniker',color:'#0f766e',accent:'#8fd3ff',hair:'#111827',prop:'rod',hello:'Antrieb läuft rund. Musik gefällig? Taste M.',qa:[['Wie lande ich?','Nah an einen Planeten fliegen und E oder LAND drücken. Abheben geht mit T.'],['Was ist neu?','Hintergrundmusik zum Auswählen – Sternenflug ist mein Favorit.']]},
-{id:'ada',name:'Ada',role:'Navigatorin',color:'#b45309',accent:'#ffe9b0',hair:'#4a3220',prop:'frame',hello:'23 Galaxien, 161 Planeten – ich habe alle Karten.',qa:[['Wo finde ich alles?','Oben auf „Lieber lesen statt fliegen?“ – dort steht jede Galaxie mit allen Planeten.'],['Tipp für den Start?','R.Brandt Solutions ist blau, die Coachings gold, welTVision grün, DIP-Partei weiß.']]},
+{id:'ada',name:'Ada',role:'Navigatorin',color:'#b45309',accent:'#ffe9b0',hair:'#4a3220',prop:'frame',hello:'24 Galaxien, 167 Planeten – ich habe alle Karten.',qa:[['Wo finde ich alles?','Oben auf „Lieber lesen statt fliegen?“ – dort steht jede Galaxie mit allen Planeten.'],['Tipp für den Start?','R.Brandt Solutions ist blau, die Coachings gold, welTVision grün, DIP-Partei weiß.']]},
 {id:'finn',name:'Finn',role:'Koch & Moral',color:'#15803d',accent:'#fde68a',hair:'#78350f',prop:'cape',hello:'Kantine ist offen. Erst essen, dann landen.',qa:[['Was gibt es heute?','Sternensuppe. Und danach einen ruhigen Flug mit Planetenruhe-Musik.'],['Kommst du mit runter?','Nein, ich bleibe an Bord und passe aufs Schiff auf. Du läufst unten frei rum.']]},
 {id:'zoe',name:'Zoe',role:'Funkerin',color:'#be185d',accent:'#f9a8d4',hair:'#1f2937',prop:'bow',hello:'Alle Frequenzen offen – auch zu YouTube und Netflix.',qa:[['Wie öffne ich echte Seiten?','An den Stationen auf den Planeten per Tap – zum Beispiel Videos ansehen oder Pages öffnen.'],['Wer spricht mit mir unten?','Die Stationen und bei den goldenen Planeten die Speaker. Ich bleibe hier am Funk.']]},
 {id:'bruno',name:'Bruno',role:'Sicherheit',color:'#334155',accent:'#d8c38a',hair:'#0f172a',prop:'staff',hello:'Alles sicher an Bord. Guten Flug, Captain.',qa:[['Ist Landen sicher?','Jeder Planet ist landbar. Laufen mit WASD oder Joystick, reden mit E.'],['Und wenn ich mich verlaufe?','T drücken, abheben, und ich hole dich mit dem Autopiloten zurück.']]}];
@@ -849,10 +850,10 @@ const frameMs=lite?33:16;if(acc<frameMs)return;const dt=Math.min(acc/1000,0.09);
 let nearDist=Infinity;
 if(mode==='space'){nearDist=updateSpace(dt);drawSpace();if(autoLand&&nearPlanet===autoLand&&!setupOpen){const ap=autoLand;autoLand=null;startLanding(ap);}}
 else if(mode==='landing'){
-landT+=dt/1.7;
+landT+=dt/2.0;
 // Planet wächst, dann Fade zur Oberfläche
 drawSpace();
-const p=currentPlanet,r=Math.pow(clamp(landT,0,1),1.6)*Math.max(W,H)*0.85+40;
+const p=currentPlanet,lt=clamp(landT,0,1),le=lt<.5?2*lt*lt:1-Math.pow(-2*lt+2,2)/2,r=Math.pow(le,1.6)*Math.max(W,H)*0.85+40;
 const sg=ctx.createRadialGradient(W/2-r*0.3,H*0.46-r*0.35,r*0.1,W/2,H*0.46,r);
 sg.addColorStop(0,shade(p.color,90));sg.addColorStop(0.6,p.color);sg.addColorStop(1,shade(p.color,-100));
 ctx.fillStyle=sg;ctx.beginPath();ctx.arc(W/2,H*0.46,r,0,7);ctx.fill();
@@ -871,7 +872,7 @@ drawMinimap();updateHUD(nearDist);
 }
 document.body.classList.add('view-cockpit');
 window.__GALAXY={ship,planets,galaxies:GAL,flyToGalaxy,flyToPlanet,
-get target(){return target;},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,takeoff,stationPos,nearStation,get currentPlanet(){return currentPlanet;},get desktop(){return desktop;},get lite(){return lite;},get surfZoom(){return surfZoom;},fmtDist,layoutLabels,hudZones,updateGalNavHint,openMusic,setVibe,get music(){return musicState;},openBoard,CREW};
+get target(){return target;},get warp(){return warpOn;},setWarp(v){warpOn=!!v;document.body.classList.toggle('warp',warpOn&&!REDUCED_W());},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,takeoff,stationPos,nearStation,get currentPlanet(){return currentPlanet;},get desktop(){return desktop;},get lite(){return lite;},get surfZoom(){return surfZoom;},fmtDist,layoutLabels,hudZones,updateGalNavHint,openMusic,setVibe,get music(){return musicState;},openBoard,CREW};
 if(hadSaved)toast('Willkommen zurück, '+curChar().name+' – Sonnensystem antippen und reinfliegen.');
 requestAnimationFrame(frame);
 

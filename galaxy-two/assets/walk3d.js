@@ -31,18 +31,24 @@ function buildUI(){
  root.innerHTML='<canvas id="w3dCanvas" tabindex="0" aria-label="3D-Planetenoberfläche: mit deinem Helden herumlaufen"></canvas>'+
  '<div class="w3Top"><button id="w3Back" type="button">🚀 Zurück ins Raumschiff</button><span id="w3Title"></span><button id="w3Hero" type="button">Held wechseln</button></div>'+
  '<p id="w3Hint"></p><div id="w3Joy" aria-label="Thumb-Joystick zum Laufen"><div id="w3Stick"></div></div>'+
- '<button id="w3Act" type="button" hidden></button><button id="w3Jump" type="button" aria-label="Springen">⤒</button>'+
+ '<button id="w3Act" type="button" hidden></button><button id="w3Jump" type="button" aria-label="Springen">⤒<small>JUMP</small></button><button id="w3Power" type="button" aria-label="Helden-Fähigkeit">✨<small>Power</small></button>'+
+ '<div id="w3Cap" aria-live="polite"></div><div id="w3Take" hidden></div>'+
+ '<section id="landChoice" class="glass" hidden aria-label="Wie möchtest du den Planeten erkunden?"><p class="lcKick" id="lcKick"></p><h2 id="lcTitle"></h2><div class="lcBtns"><button type="button" id="lcPlanet">🪐 Planetarisch darstellen<small>Auf dem Planeten herumlaufen</small></button><button type="button" id="lcWeb">🌐 Direkt zur Webseite<small id="lcWebSub">Öffnet die echte Webseite in einem neuen Tab</small></button></div><button type="button" id="lcBack" class="lcBack">↩ Zurück ins All</button></section>'+
  '<section id="w3Pick" hidden aria-label="Held wählen"><div class="w3Card"><p class="w3Kick">Wie im R.Brandt Free Flight</p><h2>Wähle deinen Helden</h2><div id="w3Heroes"></div><p class="w3Sub">Deine Wahl gilt auch im Free Flight auf der Startseite.</p></div></section>';
  document.body.appendChild(root);
  $('#w3Heroes').innerHTML=HEROES.map(h=>'<button type="button" data-hero="'+h.id+'"><i style="background:'+h.color+'"></i><b>'+esc(h.name)+'</b><span>'+esc(h.role)+'</span></button>').join('');
  $('#w3Heroes').addEventListener('click',e=>{const b=e.target.closest('button[data-hero]');if(b)pickHero(b.dataset.hero);});
- $('#w3Back').onclick=()=>{if(opts&&opts.takeoff)opts.takeoff();else exit();};
+ $('#w3Back').onclick=()=>leave();
  $('#w3Hero').onclick=()=>openPick();
  $('#w3Act').onclick=()=>{if(S&&S.near)openSt(S.near);};
- $('#w3Jump').onclick=jump;
- $('#w3Hint').textContent=coarse?'Joystick: laufen · Boden antippen = hinlaufen · Station antippen = öffnen':'WASD/Pfeile: laufen · Shift: rennen · Leertaste: springen · E: Station · H: Held · T: zurück ins Schiff · Klick auf den Boden = hinlaufen';
+ $('#w3Jump').onclick=jump;$('#w3Power').onclick=ability;
+ $('#lcPlanet').onclick=()=>{hideChoice();if(S&&!savedHero())openPick();const cv=$('#w3dCanvas');if(cv&&!coarse)cv.focus({preventScroll:true});};
+ $('#lcWeb').onclick=e=>{const u=e.currentTarget.dataset.url;if(u)window.open(u,'_blank','noopener');};
+ $('#lcBack').onclick=()=>{hideChoice();leave();};
+ $('#w3Hint').textContent=coarse?'Joystick: laufen · Boden antippen = hinlaufen · Station antippen = öffnen':'WASD/Pfeile: laufen · Shift: rennen · Leertaste: springen · Q: Power · E: Station · H: Held · T: zurück ins Schiff · Klick auf den Boden = hinlaufen';
  const jz=$('#w3Joy'),stick=$('#w3Stick');
- const jm=e=>{const r=jz.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;joy.x=Math.max(-1,Math.min(1,(e.clientX-cx)/(r.width/2)));joy.y=Math.max(-1,Math.min(1,(e.clientY-cy)/(r.height/2)));stick.style.transform='translate('+joy.x*34+'px,'+joy.y*34+'px)';};
+ const jm=e=>{const r=jz.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const R=Math.max(30,r.width/2),d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}
+  joy.x=dx/R;joy.y=dy/R;if(Math.abs(joy.x)<.12)joy.x=0;if(Math.abs(joy.y)<.12)joy.y=0;stick.style.transform='translate('+(dx*34/R)+'px,'+(dy*34/R)+'px)';};
  jz.addEventListener('pointerdown',e=>{joy.id=e.pointerId;jz.setPointerCapture(e.pointerId);jm(e);e.preventDefault();});
  jz.addEventListener('pointermove',e=>{if(e.pointerId===joy.id)jm(e);});
  const je=e=>{if(e.pointerId!==joy.id)return;joy.id=null;joy.x=joy.y=0;stick.style.transform='';};
@@ -55,31 +61,38 @@ function buildUI(){
  addEventListener('keydown',onKey,true);
  addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;},true);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active){last=performance.now();}});
+ addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 }
 function inField(e){const t=e.target;const tag=(t&&t.tagName)||'';return tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable);}
 function panelOpen(){const p=$('#planetPanel');return p&&!p.hidden;}
 function onKey(e){
  if(!active||inField(e))return;
+ if(choiceOpen){if(e.key==='Escape'){hideChoice();}e.stopImmediatePropagation();return;}
  const k=e.key.toLowerCase();
- if(!$('#w3Pick').hidden){if(k==='escape'&&savedHero()){closePick();e.stopImmediatePropagation();}return;}
+ if(!$('#w3Pick').hidden){if(k==='arrowleft'||k==='a'||k==='arrowright'||k==='d'){e.preventDefault();pickNav(k==='arrowleft'||k==='a'?-1:1);e.stopImmediatePropagation();return;}if((k==='enter'||k===' ')&&!/BUTTON/.test((e.target&&e.target.tagName)||'')){e.preventDefault();pickHero(pickCur||savedHero()||'leo');e.stopImmediatePropagation();return;}if(k==='escape'&&savedHero()){closePick();e.stopImmediatePropagation();}return;}
  const move=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'];
  if(move.includes(k)){keys[k]=true;if(k.startsWith('arrow'))e.preventDefault();e.stopImmediatePropagation();return;}
  if(k===' '){e.preventDefault();e.stopImmediatePropagation();jump();return;}
- if(k==='e'){e.stopImmediatePropagation();if(S&&S.near)openSt(S.near);return;}
+ if(k==='e'||k==='enter'){e.stopImmediatePropagation();if(S&&S.near)openSt(S.near);else if(S&&S.intro>=1)caption('Geh zu einer leuchtenden Station.');return;}
+ if(k==='q'||k==='f'){e.stopImmediatePropagation();ability();return;}
  if(k==='h'||k==='q'){e.stopImmediatePropagation();if(k==='h')openPick();return;}
- if(k==='t'){e.stopImmediatePropagation();if(opts&&opts.takeoff)opts.takeoff();else exit();return;}
+ if(k==='t'){e.stopImmediatePropagation();leave();return;}
 }
-function openPick(){$('#w3Pick').hidden=false;const cur=S?S.heroId:savedHero();document.querySelectorAll('#w3Heroes button').forEach(b=>b.classList.toggle('on',b.dataset.hero===cur));}
+let pickCur=null;
+function openPick(){$('#w3Pick').hidden=false;pickCur=(S&&S.heroId)||savedHero()||'leo';document.querySelectorAll('#w3Heroes button').forEach(b=>b.classList.toggle('on',b.dataset.hero===pickCur));}
+function pickNav(d){const i=HEROES.findIndex(h=>h.id===pickCur);pickCur=HEROES[(i+d+HEROES.length)%HEROES.length].id;document.querySelectorAll('#w3Heroes button').forEach(b=>b.classList.toggle('on',b.dataset.hero===pickCur));}
+function caption(t){const c=$('#w3Cap');if(!c)return;c.textContent=t;c.classList.add('show');clearTimeout(caption.tm);caption.tm=setTimeout(()=>c.classList.remove('show'),reduce?4500:6000);}
 function closePick(){$('#w3Pick').hidden=true;}
 function pickHero(id){try{localStorage.setItem(KEY,id);}catch(e){}closePick();if(S)setHero(id);toast('Held: '+heroInfo(id).name+' – los geht’s!');}
 function toast(t){const el=$('#toast');if(!el)return;el.textContent=t;el.classList.add('on');el.style.opacity=1;clearTimeout(toast.tm);toast.tm=setTimeout(()=>{el.style.opacity='';el.classList.remove('on');},2600);}
 
-function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio||1,LOW?1:1.75));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio||1,LOW?1.25:1.75));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 function ensureRenderer(){
  if(renderer)return true;
- try{renderer=new THREE.WebGLRenderer({canvas:$('#w3dCanvas'),antialias:!LOW,powerPreference:LOW?'low-power':'high-performance'});}catch(e){renderer=null;return false;}
+ try{renderer=new THREE.WebGLRenderer({canvas:$('#w3dCanvas'),antialias:!LOW,powerPreference:'high-performance'});}catch(e){renderer=null;return false;}
  renderer.outputColorSpace=THREE.SRGBColorSpace;
- camera=new THREE.PerspectiveCamera(60,1,0.1,600);size();return true;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ camera=new THREE.PerspectiveCamera(62,1,0.1,600);size();return true;
 }
 function groundH(x,z){const d=Math.hypot(x,z),flat=Math.min(1,Math.max(0,(d-8)/12));return(Math.sin(x*.11)*Math.cos(z*.09)*1.1+Math.sin(x*.29+z*.21)*.35)*flat;}
 function rng(seed){let s=seed>>>0||1;return()=>((s=(s*1664525+1013904223)>>>0)/4294967296);}
@@ -156,6 +169,26 @@ function setHero(id){
 function disposeObj(o){o.traverse(x=>{if(x.geometry)x.geometry.dispose();const m=x.material;if(m){(Array.isArray(m)?m:[m]).forEach(mm=>{if(mm.map)mm.map.dispose();mm.dispose();});}});}
 
 function openSt(it){if(!S)return;S.active=it;S.goto=null;S.mark.visible=false;if(opts&&opts.openStation)opts.openStation(it.s,it.i);}
+let bursts=[],abT=0,abCd=0,dotTex=null;
+function getDot(){if(dotTex)return dotTex;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);
+ r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.7)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);dotTex=new THREE.CanvasTexture(c);return dotTex;}
+const isRise=k=>k==='flow'||k==='petals';
+function makeBurst(scene,pos,hex,kind){
+ const n=LOW?28:56,col=new THREE.Color(hex||'#d8c38a');
+ const geo=new THREE.BufferGeometry();const arr=new Float32Array(n*3);geo.setAttribute('position',new THREE.BufferAttribute(arr,3));
+ const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:kind==='petals'?1.0:.8,map:getDot(),color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));pts.frustumCulled=false;scene.add(pts);
+ const PP=[];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,rise=isRise(kind);PP.push({a,sp:rise?.8+Math.random()*1.6:3+Math.random()*5,up:rise?2+Math.random()*3:1+Math.random()*4,w:kind==='flow'?2.5:0});}
+ let ring=null;if(kind==='roar'||kind==='shock'||kind==='beep'||kind==='spark'){ring=new THREE.Mesh(new THREE.RingGeometry(.8,1,40),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));ring.rotation.x=-Math.PI/2;ring.position.set(pos.x,.15,pos.z);scene.add(ring);}
+ let flash=null;if(kind==='flash'){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:getDot(),color:col,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));m.scale.setScalar(6);m.position.set(pos.x,pos.y+1.4,pos.z);scene.add(m);flash=m;}
+ const o=pos.clone();const b={t:0,dur:1.5,update(dt){this.t+=dt;const t=this.t,k=t/this.dur;
+  for(let i=0;i<n;i++){const q=PP[i],a=q.a+q.w*t,r=q.sp*Math.min(t,.9);arr[i*3]=o.x+Math.cos(a)*r;arr[i*3+1]=o.y+1+q.up*t-4*t*t*(isRise(kind)?.1:1);arr[i*3+2]=o.z+Math.sin(a)*r;}
+  geo.attributes.position.needsUpdate=true;pts.material.opacity=Math.max(0,1-k);
+  if(ring){const sc=1+t*7;ring.scale.set(sc,sc,1);ring.material.opacity=Math.max(0,.9*(1-k));}
+  if(flash){flash.scale.setScalar(6+t*10);flash.material.opacity=Math.max(0,.9*(1-k*1.5));}
+  return t<this.dur;},dispose(){scene.remove(pts);geo.dispose();pts.material.dispose();if(ring){scene.remove(ring);ring.geometry.dispose();ring.material.dispose();}if(flash){scene.remove(flash);flash.material.dispose();}}};
+ bursts.push(b);}
+function ability(){if(!active||!S||S.intro<1||!$('#w3Pick').hidden||abCd>0)return;abCd=1.4;abT=.001;
+ makeBurst(S.scene,S.player.position,S.player.userData.color,S.player.userData.kind);caption(heroInfo(S.heroId).name+' setzt seine Kraft ein.');}
 function jump(){if(S&&S.intro>=1&&S.jy<=0.01){S.vy=8.5;}}
 function tapAt(cx,cy){
  if(!S||S.intro<1)return;
@@ -169,14 +202,13 @@ const angleDiff=(a,b)=>{let d=a-b;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)
 const camT=new V3(),look=new V3();
 function update(dt,t){
  const P=S.player;
- if(S.intro<1){S.intro=Math.min(1,S.intro+dt/1.8);const e=1-Math.pow(1-S.intro,3);
+ if(S.intro<1){S.intro=Math.min(1,S.intro+dt/2.2);const e=1-Math.pow(1-S.intro,3);
   S.ship.position.y=1.3+(1-e)*24;S.ship.rotation.y=.8+(1-e)*2.4;P.visible=S.intro>.8;
   camera.position.set(8,7+(1-e)*8,18);camera.lookAt(S.ship.position.x,S.ship.position.y*.6+.6,S.ship.position.z);
-  if(S.intro>=1&&!savedHero())openPick();return;}
- const picking=!$('#w3Pick').hidden;
+  if(S.intro>=1&&!savedHero()&&!choiceOpen)openPick();return;}
+ const picking=!$('#w3Pick').hidden||choiceOpen;
  let fwd=0,turn=0;
  if(!picking){fwd=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y;turn=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;}
- if(Math.abs(joy.x)<.12&&joy.id!==null)turn-=joy.x;if(Math.abs(joy.y)<.12&&joy.id!==null)fwd+=joy.y;
  fwd=Math.max(-1,Math.min(1,fwd));turn=Math.max(-1,Math.min(1,turn));
  if(fwd||turn){S.goto=null;S.mark.visible=false;}
  if(S.goto){const dx=S.goto.x-P.position.x,dz=S.goto.z-P.position.z,d=Math.hypot(dx,dz),stop=S.goto.it?2.6:.35;
@@ -192,7 +224,9 @@ function update(dt,t){
  const sx=P.position.x-S.ship.position.x,sz=P.position.z-S.ship.position.z,sL=Math.hypot(sx,sz);if(sL<2.4&&sL>0){P.position.x+=sx/sL*(2.4-sL);P.position.z+=sz/sL*(2.4-sL);}
  S.vy-=24*dt;S.jy+=S.vy*dt;if(S.jy<=0){S.jy=0;S.vy=0;}
  P.position.y=groundH(P.position.x,P.position.z)+S.jy;P.rotation.y=S.yaw;
- if(P.userData.tick)P.userData.tick(dt,t,{speed:Math.abs(speed),air:S.jy>.08,ab:0});
+ abCd=Math.max(0,abCd-dt);if(abT>0){abT+=dt/.9;if(abT>=1)abT=0;}
+ if(P.userData.tick)P.userData.tick(dt,t,{speed:Math.abs(speed),air:S.jy>.08,ab:abT});
+ bursts=bursts.filter(b=>{if(b.update(dt))return true;b.dispose();return false;});
  // Kamera 3rd person
  const rgt=new V3(f.z,0,-f.x);
  camT.copy(P.position).addScaledVector(f,-6.2).addScaledVector(rgt,-1.1).add(new V3(0,3.9,0));
@@ -224,14 +258,29 @@ function enter(p,o){
  $('#w3Title').textContent=p.name+(p.galaxy?' · '+p.galaxy.name:'');
  $('#w3d').hidden=false;document.body.classList.add('walk3d');size();
  active=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+ const w=$('#w3d');w.classList.remove('in');void w.offsetWidth;w.classList.add('in');
+ showChoice(p);
+ setTimeout(()=>{if(active&&S)caption('Gelandet auf '+p.name+'. Lauf zu den leuchtenden Stationen, um mehr zu erfahren.');},reduce?100:2300);
  if(reduce&&!savedHero())openPick();
  setTimeout(()=>{const cv=$('#w3dCanvas');if(cv&&!coarse)cv.focus({preventScroll:true});},50);
  return true;
 }
+let leaving=false;
+function leave(){if(leaving)return;if(!active){if(opts&&opts.takeoff)opts.takeoff();return;}leaving=true;
+ const tk=$('#w3Take');const done=()=>{leaving=false;if(opts&&opts.takeoff)opts.takeoff();else exit();if(tk){setTimeout(()=>{tk.classList.remove('on');setTimeout(()=>{tk.hidden=true;},reduce?10:480);},60);}};
+ if(!tk){done();return;}tk.hidden=false;void tk.offsetWidth;tk.classList.add('on');setTimeout(done,reduce?10:500);}
+function planetUrl(p){const own=/galaxy-two\/?(\?|$)/;const l=((p&&p.stations)||[]).map(x=>x.link).filter(Boolean).filter(u=>/^https?:\/\//.test(u));const ext=l.find(u=>!own.test(u));return ext||null;}
+function showChoice(p){const c=$('#landChoice');if(!c)return;choiceOpen=true;c.hidden=false;
+ $('#lcKick').textContent=(p.galaxy?p.galaxy.name+' · ':'')+'Gelandet';$('#lcTitle').textContent=p.name+' – wie möchtest du ihn erkunden?';
+ const u=planetUrl(p),wb=$('#lcWeb');wb.disabled=!u;wb.dataset.url=u||'';$('#lcWebSub').textContent=u?('Öffnet '+u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]+' in einem neuen Tab'):'Für diesen Planeten ist keine eigene Webseite hinterlegt';}
+function hideChoice(){choiceOpen=false;const c=$('#landChoice');if(c)c.hidden=true;}
+let choiceOpen=false;
 function exit(){
  if(!S&&!active)return;active=false;cancelAnimationFrame(raf);
  const r=$('#w3d');if(r)r.hidden=true;closePick&&$('#w3Pick')&&closePick();document.body.classList.remove('walk3d');
- for(const k in keys)keys[k]=false;joy.x=joy.y=0;joy.id=null;
+ for(const k in keys)keys[k]=false;joy.x=joy.y=0;joy.id=null;bursts=[];abT=0;abCd=0;
+ const c=$('#w3Cap');if(c)c.classList.remove('show');
+ hideChoice();
  if(S){disposeObj(S.scene);S=null;}
 }
 window.GalaxyWalk3D={enter,exit,get active(){return active;},HEROES,
