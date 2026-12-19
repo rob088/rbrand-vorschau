@@ -2,7 +2,7 @@
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
 const REDUCED_W=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BUILD='Build 2026-12-18 · Galaxy Two v7.2 · 3D-Landung';
+const BUILD='Build 2026-12-19 · Galaxy Two v7.3 · Sonnensystem & Erde';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -15,7 +15,7 @@ if(coarse)document.body.classList.add('coarse');
 markDesktop();
 $('#build').textContent=BUILD+(lite?' · Lite':'');
 let W=0,H=0,DPR=1;
-function resize(){markDesktop();DPR=Math.min(devicePixelRatio||1,lite?1.25:2);
+function resize(){markDesktop();DPR=Math.min(devicePixelRatio||1,lite?1.2:1.5);
  // Canvas-Pixel sinnvoll deckeln (sehr große/4K-Fenster bleiben flüssig)
  W=innerWidth;H=innerHeight;if(typeof updateGalNavHint==='function')updateGalNavHint();
  while(W*H*DPR*DPR>5200000&&DPR>1)DPR-=0.1;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);}
@@ -48,9 +48,9 @@ const stars=[];{let s=4242;const rnd=()=>{s=(s*16807)%2147483647;return s/214748
 for(let i=0;i<(lite?420:800);i++)stars.push([(rnd()-0.5)*6000,(rnd()-0.5)*3600,(rnd()-0.5)*6000,0.6+rnd()*1.7]);}
 
 // ---------- Zustand ----------
-const ship={pos:[0,640,3350],yaw:0,pitch:-0.05,roll:0,speed:0};
+const ship={pos:[0,520,2750],yaw:0,pitch:-0.08,roll:0,speed:0,throttle:0,turnVel:0,pitchVel:0};
 let mode='space'; // space | landing | surface
-let view=0; // 0 Cockpit, 1 Schiff, 2 Übersicht
+let view=1; // 0 Cockpit, 1 Schiff (sichtbares Raumschiff), 2 Übersicht
 const VIEWNAMES=['Cockpit','Schiff','Übersicht'];
 let target=null; // {kind:'planet'|'galaxy',ref,pos,name}
 let nearPlanet=null,currentPlanet=null,landT=0;
@@ -163,6 +163,7 @@ const copy=$('#miniCopy');if(copy)copy.onclick=async()=>{try{await navigator.cli
 const search=$('#miniSearch');if(search)search.onclick=()=>{const q=encodeURIComponent(($('#miniQuery')||{}).value||'');const urls={'search-google':'https://www.google.com/search?q=','search-wiki':'https://de.wikipedia.org/wiki/Spezial:Suche?search=','search-spotify':'https://open.spotify.com/search/','search-amazon':'https://www.amazon.de/s?k='};window.open((urls[st.tool]||'https://www.google.com/search?q=')+q,'_blank','noopener');};
 }
 function openStation(p,st){
+if(window.V73Portal&&st&&st.v73Portal&&window.V73Portal.open(p,st)){musicDuck(true);return;}
 const finder=p.name==='Tool Planet'?`<div class="station finder"><h3>Wo klemmt es bei dir?</h3>`+
 PROBLEMS.map((pr,i)=>`<label><input type="checkbox" class="prob" value="${i}">${pr[0]}</label>`).join('')+
 `<p id="finderResult">Kreuze an, was zutrifft – du bekommst eine Ersteinschätzung.</p></div>`:'';
@@ -207,15 +208,20 @@ canvas.addEventListener('wheel',e=>{e.preventDefault();
  if(mode==='space'){wheelBoost=clamp(wheelBoost+d*4.2,-520,900);}
  else if(mode==='surface'){surfZoom=clamp(surfZoom+d*0.0016,0.72,1.45);}
 },{passive:false});
-// Joystick
-const joy=$('#joy'),stick=$('#stick');let joyId=null;
-joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyMove(e);});
-joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e);});
-const joyEnd=()=>{joyId=null;joyX=joyY=0;stick.style.transform='';};
-joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
-function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-joyX=clamp((e.clientX-cx)/(r.width/2),-1,1);joyY=clamp((e.clientY-cy)/(r.height/2),-1,1);
-stick.style.transform=`translate(${joyX*34}px,${joyY*34}px)`;}
+// Ergonomisches Mobile-D-Pad (Vorne/Unten/Rechts/Links) mit Press-and-Hold, Daumen-Slide & sanfter Dämpfung
+let dpRawX=0,dpRawY=0,dpId=null;
+const dpad=$('#dpad');
+if(dpad){
+  const setDp=el=>{
+    const b=el&&el.closest&&el.closest('#dpad .dpBtn');
+    dpad.querySelectorAll('.dpBtn').forEach(x=>x.classList.toggle('on',x===b));
+    if(b){dpRawX=+b.dataset.dx;dpRawY=+b.dataset.dy;}else{dpRawX=0;dpRawY=0;}
+  };
+  dpad.addEventListener('pointerdown',e=>{dpId=e.pointerId;dpad.setPointerCapture(dpId);setDp(e.target);e.preventDefault();});
+  dpad.addEventListener('pointermove',e=>{if(e.pointerId!==dpId)return;setDp(document.elementFromPoint(e.clientX,e.clientY));e.preventDefault();});
+  const dpEnd=e=>{if(e.pointerId!==dpId)return;dpId=null;dpRawX=0;dpRawY=0;dpad.querySelectorAll('.dpBtn').forEach(x=>x.classList.remove('on'));};
+  dpad.addEventListener('pointerup',dpEnd);dpad.addEventListener('pointercancel',dpEnd);
+}
 
 function actionE(){
 if(mode==='space'&&nearPlanet)startLanding(nearPlanet);
@@ -260,35 +266,57 @@ el.style.display='block';el.style.left=it.x+'px';el.style.top=it.y+'px';
 el.className='plabel'+(it.gal?' gal':'');el.textContent=it.text;el.style.color=it.color;el.style.textShadow=`0 0 6px ${hexA(it.color,0.55)},0 0 16px ${hexA(it.color,0.28)},0 1px 3px rgba(0,0,0,.75)`;
 el.onclick=it.onclick;});}
 
-// ---------- Flug-Update ----------
+// ---------- Flug-Update (v7.3: Autofahrwerk-Physik + sanft gedämpftes Mobile-D-Pad) ----------
 function updateSpace(dt){
 for(const p of planets){p.angle+=p.orbitSpeed*dt;placePlanet(p);}
 if(target&&target.kind==='planet')target.pos=target.ref.pos;
-const turn=(keys['a']||keys['arrowleft']?-1:0)+(keys['d']||keys['arrowright']?1:0)+joyX;
-const pitchIn=(keys['arrowup']?1:0)+(keys['arrowdown']?-1:0)-joyY*0.7;
-ship.yaw+=turn*1.5*dt+dragDX;ship.pitch=clamp(ship.pitch+pitchIn*0.9*dt-dragDY,-1.1,1.1);
+// Sanftes Exponential-Damping für Mobile-D-Pad (~200ms Anlauf, weiches Auslaufen, ~60% ruhigere Lenkung)
+const dpRate=1-Math.exp(-dt*(Math.abs(dpRawX)+Math.abs(dpRawY)>0?5.0:6.5));
+joyX+=(dpRawX-joyX)*dpRate;joyY+=(dpRawY-joyY)*dpRate;
+if(Math.abs(joyX)<0.01)joyX=0;if(Math.abs(joyY)<0.01)joyY=0;
+
+const keyTurn=(keys['a']||keys['arrowleft']?-1:0)+(keys['d']||keys['arrowright']?1:0);
+const turnWant=keyTurn+joyX*0.62; // Mobile ruhig & präzise
+const pitchWant=(keys['arrowup']?0.55:0)+(keys['arrowdown']?-0.55:0);
+// Gedämpfte Lenkung (Autofahrwerk: kein ruckartiges Einlenken)
+ship.turnVel+=(turnWant-ship.turnVel)*Math.min(1,dt*5.8);
+ship.pitchVel+=(pitchWant-ship.pitchVel)*Math.min(1,dt*5.0);
+ship.yaw+=ship.turnVel*1.38*dt+dragDX;
+ship.pitch=clamp(ship.pitch+ship.pitchVel*0.85*dt-dragDY,-1.05,1.05);
 dragDX=dragDY=0;
-ship.roll+=((-turn*0.32)-ship.roll)*Math.min(1,dt*5);
-let thrust=0;
-if(keys['w']||keys['arrowup'])thrust=1; if(keys['s']||keys['arrowdown'])thrust=-0.55;
-if(joyY<-0.25)thrust=Math.max(thrust,-joyY);
+ship.roll+=((-ship.turnVel*0.42)-ship.roll)*Math.min(1,dt*4.5);
+
+let thrustIn=0;
+if(keys['w']||keys['arrowup'])thrustIn=1;
+if(keys['s']||keys['arrowdown'])thrustIn=-0.55;
+if(joyY<-0.08)thrustIn=Math.max(thrustIn,-joyY*0.92);
+if(joyY>0.12)thrustIn=Math.min(thrustIn,-joyY*0.52);
+
 if(target){
 const d=dist3(ship.pos,target.pos);
 const wantYaw=Math.atan2(target.pos[0]-ship.pos[0],-(target.pos[2]-ship.pos[2]));
 let dy=wantYaw-ship.yaw;while(dy>Math.PI)dy-=2*Math.PI;while(dy<-Math.PI)dy+=2*Math.PI;
-ship.yaw+=clamp(dy,-1.6*dt,1.6*dt);ship.roll+=((clamp(-dy,-0.4,0.4))-ship.roll)*Math.min(1,dt*4);
+ship.yaw+=clamp(dy,-1.5*dt,1.5*dt);ship.roll+=((clamp(-dy,-0.42,0.42))-ship.roll)*Math.min(1,dt*4);
 const horiz=Math.hypot(target.pos[0]-ship.pos[0],target.pos[2]-ship.pos[2]);
-ship.pitch+= (clamp(Math.atan2(target.pos[1]-ship.pos[1],horiz),-0.9,0.9)-ship.pitch)*Math.min(1,dt*2.5);
+ship.pitch+=(clamp(Math.atan2(target.pos[1]-ship.pos[1],horiz),-0.9,0.9)-ship.pitch)*Math.min(1,dt*2.4);
 const stopAt=target.kind==='planet'?target.ref.r*4.2:target.ref.maxOrbit+330;
-thrust=d>stopAt?clamp((d-stopAt)/700,0.18,1):0;
-if(d<=stopAt+6){const t=target;target=null;ship.speed*=0.25;if(warpOn){ship.speed=0;warpOn=false;document.body.classList.remove('warp');}
-toast(t.kind==='planet'?t.name+' erreicht – E oder LAND zum Landen':t.name+' erreicht – Planet antippen oder weiterfliegen');}
-if(keys['a']||keys['d']||keys['arrowleft']||keys['arrowright']||Math.abs(joyX)>0.6){target=null;warpOn=false;document.body.classList.remove('warp');} // manuell übernehmen
+thrustIn=d>stopAt?clamp((d-stopAt)/720,0.18,1):0;
+if(d<=stopAt+6){const t=target;target=null;ship.speed*=0.25;ship.throttle*=0.2;if(warpOn){ship.speed=0;warpOn=false;document.body.classList.remove('warp');}
+toast(t.kind==='planet'?t.name+' erreicht – E oder LANDEN zum Landen':t.name+' erreicht – Planet antippen oder weiterfliegen');}
+if(keys['a']||keys['d']||keys['arrowleft']||keys['arrowright']||Math.abs(joyX)>0.45){target=null;warpOn=false;document.body.classList.remove('warp');}
 }
+
+// Progressive Gas-Kurve (sanftes Anfahren aus dem Stand, progressiver Aufbau, weiches Ausrollen)
+const thrRate=thrustIn!==0?2.6:1.7;
+ship.throttle+=(thrustIn-ship.throttle)*Math.min(1,dt*thrRate);
+if(Math.abs(ship.throttle)<0.008&&!thrustIn)ship.throttle=0;
+const curvedThr=Math.sign(ship.throttle)*Math.pow(Math.abs(ship.throttle),1.32);
+
 wheelBoost*=Math.pow(0.35,dt);if(Math.abs(wheelBoost)<2)wheelBoost=0;
-const maxSpeed=(warpOn&&target?5200:(target&&dist3(ship.pos,target.pos)>1700?1500:640))+Math.max(0,wheelBoost);
-ship.speed+= ((thrust*maxSpeed+wheelBoost)-ship.speed)*Math.min(1,dt*(thrust||wheelBoost?0.9:0.55));
-if(Math.abs(ship.speed)<0.4&&!thrust)ship.speed=0;
+const maxSpeed=(warpOn&&target?5200:(target&&dist3(ship.pos,target.pos)>1700?1500:680))+Math.max(0,wheelBoost);
+const targetSpd=curvedThr*maxSpeed+wheelBoost;
+ship.speed+=(targetSpd-ship.speed)*Math.min(1,dt*(Math.abs(thrustIn)>0.05||wheelBoost?1.45:0.78));
+if(Math.abs(ship.speed)<0.4&&!thrustIn)ship.speed=0;
 const b=basis();
 ship.pos[0]+=b.fwd[0]*ship.speed*dt;ship.pos[1]+=b.fwd[1]*ship.speed*dt;ship.pos[2]+=b.fwd[2]*ship.speed*dt;
 if(keys['r'])ship.pos[1]+=140*dt; if(keys['f'])ship.pos[1]-=140*dt;
@@ -459,24 +487,73 @@ else{ // Rand-Pfeil
 ctx.fillStyle='rgba(255,233,176,.9)';ctx.font='300 16px system-ui';ctx.textAlign='center';ctx.shadowColor='rgba(255,233,176,.7)';ctx.shadowBlur=8;
 ctx.fillText('➤ Ziel',W/2,120);ctx.shadowBlur=0;}}
 }
+const shipSparks=[];
 function drawShip(x,y,s,roll){
-ctx.save();ctx.translate(x,y);ctx.rotate(roll*0.8);
-const flame=clamp(Math.abs(ship.speed)/520,0.12,1);
-const fg=ctx.createRadialGradient(0,s*0.55,2,0,s*0.55,s*(0.7+flame));
-fg.addColorStop(0,'rgba(255,240,190,.95)');fg.addColorStop(0.4,'rgba(143,211,255,.75)');fg.addColorStop(1,'rgba(143,211,255,0)');
-ctx.fillStyle=fg;ctx.beginPath();ctx.ellipse(0,s*0.62,s*0.34,s*(0.55+flame*0.75),0,0,7);ctx.fill();
-ctx.fillStyle='#2a3358'; // Flügel
-ctx.beginPath();ctx.moveTo(-s*0.18,0);ctx.lineTo(-s*1.25,s*0.62);ctx.lineTo(-s*0.95,s*0.72);ctx.lineTo(-s*0.2,s*0.42);ctx.closePath();ctx.fill();
-ctx.beginPath();ctx.moveTo(s*0.18,0);ctx.lineTo(s*1.25,s*0.62);ctx.lineTo(s*0.95,s*0.72);ctx.lineTo(s*0.2,s*0.42);ctx.closePath();ctx.fill();
-ctx.strokeStyle='#d8c38a';ctx.lineWidth=2;ctx.stroke();
-const bg=ctx.createLinearGradient(-s*0.3,0,s*0.3,0);
-bg.addColorStop(0,'#141a33');bg.addColorStop(0.5,'#8fa8d8');bg.addColorStop(1,'#141a33');
-ctx.fillStyle=bg;ctx.beginPath();ctx.moveTo(0,-s*1.05);ctx.quadraticCurveTo(s*0.34,-s*0.2,s*0.27,s*0.55);
-ctx.lineTo(-s*0.27,s*0.55);ctx.quadraticCurveTo(-s*0.34,-s*0.2,0,-s*1.05);ctx.fill();
-ctx.strokeStyle='rgba(216,195,138,.85)';ctx.stroke();
-const cg=ctx.createRadialGradient(-s*0.07,-s*0.42,2,0,-s*0.35,s*0.24);
-cg.addColorStop(0,'#eaf7ff');cg.addColorStop(1,'#2a7fd6');
-ctx.fillStyle=cg;ctx.beginPath();ctx.ellipse(0,-s*0.34,s*0.15,s*0.27,0,0,7);ctx.fill();
+const cfg=window.GALAXY_SHIP_CUSTOM||{hull:'#e2e8f0',wings:'delta',thruster:'#38bdf8',canopy:'#7dd3fc',accent:'#f5c451'};
+const t=performance.now()*0.001;
+const hoverY=Math.sin(t*2.4)*4.5;
+const pitchOff=clamp(-ship.pitch*24,-18,18);
+const inertiaX=clamp(-ship.turnVel*22,-24,24);
+const flame=clamp(Math.abs(ship.speed)/540+Math.abs(ship.throttle)*0.35,0.16,1.25);
+ctx.save();
+ctx.translate(x+inertiaX,y+hoverY+pitchOff);
+ctx.rotate(roll*0.95);
+ctx.scale(1,clamp(1-Math.abs(ship.pitch)*0.12,0.85,1.04));
+
+// Animierte Triebwerk-Partikel & Zwillings-Plasmastrahlen
+if(Math.random()<0.45+flame*0.45){
+  shipSparks.push({ox:(Math.random()-0.5)*s*0.42,oy:s*0.58,vy:s*(1.4+flame*1.8),life:1,r:2+Math.random()*3});
+}
+for(let i=shipSparks.length-1;i>=0;i--){
+  const sp=shipSparks[i];sp.oy+=sp.vy*0.016;sp.life-=0.06;
+  if(sp.life<=0){shipSparks.splice(i,1);continue;}
+  ctx.globalAlpha=sp.life*0.75;ctx.fillStyle=cfg.thruster;
+  ctx.beginPath();ctx.arc(sp.ox,sp.oy,sp.r*sp.life,0,7);ctx.fill();
+}
+ctx.globalAlpha=1;
+
+for(const sx of [-0.18,0.18]){
+  const fg=ctx.createRadialGradient(sx*s,s*0.55,2,sx*s,s*0.55,s*(0.55+flame*0.65));
+  fg.addColorStop(0,'#ffffff');fg.addColorStop(0.28,cfg.thruster);fg.addColorStop(1,'rgba(56,189,248,0)');
+  ctx.fillStyle=fg;ctx.beginPath();ctx.ellipse(sx*s,s*(0.62+flame*0.18),s*0.22,s*(0.38+flame*0.62),0,0,7);ctx.fill();
+}
+
+// Flügel-Kit (standard | delta | twin | halo)
+ctx.fillStyle=cfg.hull;ctx.strokeStyle=cfg.accent;ctx.lineWidth=2.2;
+if(cfg.wings==='halo'){
+  ctx.save();ctx.strokeStyle=cfg.accent;ctx.lineWidth=Math.max(4,s*0.075);
+  ctx.beginPath();ctx.ellipse(0,s*0.18,s*1.22,s*0.34,0,0,7);ctx.stroke();
+  ctx.strokeStyle=cfg.hull;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,s*0.18,s*1.12,s*0.26,0,0,7);ctx.stroke();
+  ctx.restore();
+} else if(cfg.wings==='twin'){
+  for(const dir of [-1,1]){
+    ctx.beginPath();ctx.moveTo(dir*s*0.18,-s*0.08);ctx.lineTo(dir*s*1.32,s*0.34);ctx.lineTo(dir*s*1.18,s*0.52);ctx.lineTo(dir*s*0.2,s*0.28);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.save();ctx.fillStyle=cfg.accent;ctx.globalAlpha=0.88;
+    ctx.beginPath();ctx.moveTo(dir*s*0.2,s*0.25);ctx.lineTo(dir*s*1.02,s*0.72);ctx.lineTo(dir*s*0.76,s*0.78);ctx.lineTo(dir*s*0.18,s*0.46);ctx.closePath();ctx.fill();ctx.restore();
+  }
+} else if(cfg.wings==='delta'){
+  ctx.beginPath();ctx.moveTo(0,-s*0.58);ctx.lineTo(-s*1.36,s*0.56);ctx.lineTo(-s*0.72,s*0.64);ctx.lineTo(0,s*0.22);ctx.lineTo(s*0.72,s*0.64);ctx.lineTo(s*1.36,s*0.56);ctx.closePath();ctx.fill();ctx.stroke();
+} else {
+  for(const dir of [-1,1]){
+    ctx.beginPath();ctx.moveTo(dir*s*0.18,0);ctx.lineTo(dir*s*1.22,s*0.58);ctx.lineTo(dir*s*0.92,s*0.68);ctx.lineTo(dir*s*0.2,s*0.42);ctx.closePath();ctx.fill();ctx.stroke();
+  }
+}
+
+// 3D-schattierter Rumpf
+const bg=ctx.createLinearGradient(-s*0.34,0,s*0.34,0);
+bg.addColorStop(0,'#0f172a');bg.addColorStop(0.35,cfg.hull);bg.addColorStop(0.55,'#ffffff');bg.addColorStop(0.75,cfg.hull);bg.addColorStop(1,'#0f172a');
+ctx.fillStyle=bg;
+ctx.beginPath();ctx.moveTo(0,-s*1.08);ctx.quadraticCurveTo(s*0.36,-s*0.22,s*0.3,s*0.56);
+ctx.lineTo(-s*0.3,s*0.56);ctx.quadraticCurveTo(-s*0.36,-s*0.22,0,-s*1.08);ctx.fill();
+ctx.strokeStyle=cfg.accent;ctx.lineWidth=2;ctx.stroke();
+
+// Akzent-Rumpfstreifen & Seiten-Winglets
+ctx.strokeStyle=cfg.accent;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-s*0.02);ctx.lineTo(0,s*0.52);ctx.stroke();
+// Cockpit-Kuppel
+const cg=ctx.createRadialGradient(-s*0.06,-s*0.46,2,0,-s*0.36,s*0.26);
+cg.addColorStop(0,'#ffffff');cg.addColorStop(0.45,cfg.canopy);cg.addColorStop(1,'#0f172a');
+ctx.fillStyle=cg;ctx.beginPath();ctx.ellipse(0,-s*0.36,s*0.16,s*0.29,0,0,7);ctx.fill();
+ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.2;ctx.stroke();
 ctx.restore();
 }
 function drawNose(){ // Cockpit-Nase + Schubflammen an den Seiten
@@ -679,11 +756,11 @@ $('#compass').textContent=dirs[(idx+6)%8]+' '+dirs[(idx+7)%8]+' '+dirs[(idx+1)%8
 const prompt=$('#prompt'),land=$('#landBtn');
 if(mode==='space'&&nearPlanet){prompt.style.display='block';
 prompt.textContent='E / LAND: auf '+nearPlanet.name+' landen ('+fmtDist(nearDist)+')';
-land.disabled=false;land.classList.add('ready');land.textContent='LAND';}
+land.disabled=false;land.classList.add('ready');if(!land.dataset.wordmark){land.textContent='LAND';}}
 else if(mode==='surface'){const st=nearStation();
 prompt.style.display=st?'block':'none';if(st)prompt.textContent='E: mit '+st.title+' reden';
-land.disabled=!st;land.classList.toggle('ready',!!st);land.textContent='REDEN';}
-else{prompt.style.display='none';land.disabled=true;land.classList.remove('ready');land.textContent='LAND';}
+land.disabled=!st;land.classList.toggle('ready',!!st);if(!land.dataset.wordmark){land.textContent='REDEN';}}
+else{prompt.style.display='none';land.disabled=true;land.classList.remove('ready');if(!land.dataset.wordmark){land.textContent='LAND';}}
 const nb=$('#nearBox');
 if(mode==='space'&&nearPlanet){nb.style.display='block';
 nb.innerHTML='<b>'+nearPlanet.name+'</b><br>'+nearPlanet.galaxy.name+' · '+fmtDist(nearDist)+'<br>'+nearPlanet.desc;}
@@ -871,7 +948,7 @@ toast(w3?'Gelandet auf '+p.name+' – lauf mit deinem Helden zu den leuchtenden 
 else{if(window.GalaxyWalk3D&&window.GalaxyWalk3D.active)return;updateSurface(dt);drawSurface();}
 drawMinimap();updateHUD(nearDist);
 }
-document.body.classList.add('view-cockpit');
+document.body.classList.add('view-ship');
 window.__GALAXY={ship,planets,galaxies:GAL,flyToGalaxy,flyToPlanet,
 get target(){return target;},get warp(){return warpOn;},setWarp(v){warpOn=!!v;document.body.classList.toggle('warp',warpOn&&!REDUCED_W());},get mode(){return mode;},get nearPlanet(){return nearPlanet;},get sel(){return sel;},get setupOpen(){return setupOpen;},openSetup,closeSetup,curChar,startLanding,actionE,player,openStation,takeoff,stationPos,nearStation,get currentPlanet(){return currentPlanet;},get desktop(){return desktop;},get lite(){return lite;},get surfZoom(){return surfZoom;},fmtDist,layoutLabels,hudZones,updateGalNavHint,openMusic,setVibe,get music(){return musicState;},openBoard,CREW};
 if(hadSaved)toast('Willkommen zurück, '+curChar().name+' – Sonnensystem antippen und reinfliegen.');

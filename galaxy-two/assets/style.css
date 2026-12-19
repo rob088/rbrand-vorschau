@@ -429,3 +429,169 @@ body.walk3d #gdomPanel{display:none}
 #legend::-webkit-scrollbar-thumb{background:rgba(216,195,138,.5);border-radius:3px}
 body:not(.surface):not(.landing) #legend{background:linear-gradient(90deg,rgba(4,5,11,.5),rgba(4,5,11,.28));border-radius:10px}
 #landChoice.on2d{position:fixed;z-index:45}
+
+/* ==================== Galaxy Two v7.3 · High-Craft UI, D-Pad, LANDEN-Wordmark, Portals, RTS-Lager & Hangar ==================== */
+#joy,#w3Joy{display:none!important}
+
+/* Persistenter 3D ⇄ Webseite Toggle */
+#topViewToggle{display:inline-flex;align-items:center}
+.viewSeg,.w3ViewSeg{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(10,16,34,.82);border:1px solid rgba(125,211,252,.35);backdrop-filter:blur(12px)}
+.vsBtn{border:0;background:transparent;color:#cbd5e1;font:600 12px/1 system-ui,-apple-system,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s;white-space:nowrap}
+.vsBtn.on{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#06101f;box-shadow:0 0 14px rgba(56,189,248,.45)}
+#hangarBtn,#earthQuickBtn{background:rgba(15,23,42,.82);border:1px solid rgba(245,196,81,.45);color:#fde68a}
+#hangarBtn:hover,#earthQuickBtn:hover{background:rgba(245,196,81,.18);border-color:#fde68a}
+
+/* Webseiten-Ansicht Overlay (mit permanentem 3D ⇄ Webseite Toggle oben) */
+#webViewShell{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:#070d1d;color:#f8fafc}
+#webViewShell[hidden]{display:none}
+.wvBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(9,14,30,.94);border-bottom:1px solid rgba(148,163,184,.22);flex-wrap:wrap}
+.wvMeta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wvMeta b{font-size:14px;color:#fff}
+.wvMeta span{font-size:12px;color:#94a3b8}
+.wvMeta a,.wvExt{color:#7dd3fc;text-decoration:none;font-weight:600;font-size:12px}
+.wvRight{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wvBody{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wvFrame{width:100%;height:100%;border:0;background:#fff}
+.wvCard{max-width:520px;margin:24px;padding:28px;border-radius:18px;background:rgba(15,23,42,.88);border:1px solid rgba(125,211,252,.28);text-align:center}
+.wvCard h3{margin:0 0 10px;font-size:20px}
+.wvCard p{color:#cbd5e1;line-height:1.55}
+
+/* Bespoke Custom SVG Wordmark LANDEN Button */
+#landBtn.landenBtn{position:relative;width:auto!important;height:auto!important;min-width:136px;border-radius:16px!important;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 18px 8px;border-radius:16px;background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(30,58,138,.88));border:1.5px solid rgba(253,230,138,.72);box-shadow:0 8px 28px rgba(56,189,248,.32),inset 0 1px 0 rgba(255,255,255,.22);cursor:pointer;overflow:hidden;transition:transform .16s,box-shadow .2s,border-color .2s}
+#landBtn.landenBtn:hover{transform:translateY(-2px);border-color:#fde68a;box-shadow:0 12px 34px rgba(253,230,138,.38),0 0 22px rgba(56,189,248,.45)}
+#landBtn.landenBtn:active{transform:scale(.97)}
+.landenWordmark{display:block;filter:drop-shadow(0 0 8px rgba(125,211,252,.65))}
+#landBtn.landenBtn small{font:600 9.5px/1 system-ui,sans-serif;letter-spacing:.26em;color:#fde68a;opacity:.92}
+
+/* Ergonomisches Mobile 4-Wege-Steuerkreuz (Vorne / Unten / Links / Rechts) */
+.dpad{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(74px + env(safe-area-inset-bottom));z-index:26;display:none;grid-template-columns:60px 60px 60px;grid-template-rows:60px 60px 60px;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+#w3Dpad{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));z-index:28}
+.dpBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:60px;height:60px;border-radius:16px;border:1px solid rgba(148,163,184,.42);background:rgba(10,18,38,.72);backdrop-filter:blur(10px);color:#f1f5f9;font:700 18px/1 system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .12s,border-color .12s,transform .12s}
+.dpBtn small{font:600 9.5px/1 system-ui,sans-serif;letter-spacing:.04em;color:#cbd5e1}
+.dpBtn.on,.dpBtn:active{background:rgba(56,189,248,.34);border-color:#7dd3fc;color:#fff;transform:scale(.95);box-shadow:0 0 18px rgba(56,189,248,.42)}
+.dpUp{grid-column:2;grid-row:1}
+.dpLeft{grid-column:1;grid-row:2}
+.dpRight{grid-column:3;grid-row:2}
+.dpDown{grid-column:2;grid-row:3}
+@media (pointer:coarse),(max-width:760px){
+  .dpad{display:grid}
+  #w3Jump{right:max(14px,env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom))}
+  #w3Power{right:max(14px,env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom))}
+  #w3Act{right:max(14px,env(safe-area-inset-right));left:auto;transform:none;bottom:calc(168px + env(safe-area-inset-bottom));max-width:190px;font-size:12px;padding:10px 12px}
+  #actions{right:max(12px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom))}
+  #aiChat,#aiBubble{bottom:calc(268px + env(safe-area-inset-bottom))}
+  #pilotChip{display:none!important}
+}
+
+/* 3D-Oberflächen-HUD: offen sichtbarer Webseiten-Link, Kompass & Spezial-Button */
+.w3Top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.w3WebLink{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid rgba(125,211,252,.5);color:#7dd3fc;text-decoration:none;font:600 12px/1 system-ui,sans-serif;backdrop-filter:blur(10px);white-space:nowrap}
+.w3WebLink:hover{background:rgba(56,189,248,.2);color:#fff}
+#w3Special{padding:7px 13px;border-radius:999px;background:linear-gradient(135deg,rgba(245,196,81,.24),rgba(52,211,153,.24));border:1px solid rgba(253,230,138,.65);color:#fde68a;font:700 12px/1 system-ui,sans-serif;cursor:pointer}
+#w3Compass{position:absolute;top:64px;right:16px;padding:6px 12px;border-radius:999px;background:rgba(8,14,28,.72);border:1px solid rgba(148,163,184,.25);color:#cbd5e1;font:500 11.5px/1 system-ui,sans-serif;backdrop-filter:blur(8px);pointer-events:none}
+
+/* Live-Planetenportale (YouTube Top-10, Wikipedia Live, WELTVISION Blitzlicht, Coachings, DIP) */
+.v73Kick{margin:0 0 4px;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7dd3fc}
+.v73Coach{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;margin:10px 0 12px;border-radius:14px;background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.24);border-left:3px solid var(--cc,#38bdf8)}
+.v73CoachDot{width:12px;height:12px;border-radius:50%;margin-top:4px;flex:0 0 12px;box-shadow:0 0 12px var(--cc,#38bdf8)}
+.v73Coach b{color:#fff;font-size:13.5px}
+.v73Coach small{color:#94a3b8;font-size:11.5px;margin-left:6px}
+.v73Coach p{margin:4px 0 0;color:#e2e8f0;font-size:13px;line-height:1.45}
+.v73WebBar{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:0 0 12px;border-radius:10px;background:rgba(56,189,248,.1);border:1px solid rgba(125,211,252,.28);font-size:12.5px}
+.v73WebBar a{color:#7dd3fc;font-weight:700;text-decoration:none}
+.v73Tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.v73Tabs button{border:1px solid rgba(148,163,184,.3);background:rgba(15,23,42,.75);color:#cbd5e1;padding:7px 12px;border-radius:999px;font:600 12px/1 system-ui,sans-serif;cursor:pointer}
+.v73Tabs button.on{background:linear-gradient(135deg,#38bdf8,#6366f1);color:#06101f;border-color:transparent}
+.ytPlayerWrap{margin-bottom:14px;border-radius:14px;overflow:hidden;background:#050814;border:1px solid rgba(148,163,184,.25)}
+.ytFrame{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.ytNow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;flex-wrap:wrap}
+.ytNow b{display:block;color:#fff;font-size:14.5px}
+.ytNow span{display:block;color:#94a3b8;font-size:12px;margin-top:2px}
+.ytGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.ytCard{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.24);color:#f1f5f9;cursor:pointer;text-decoration:none;transition:border-color .15s,background .15s}
+.ytCard:hover,.ytCard.on{border-color:#7dd3fc;background:rgba(56,189,248,.14)}
+.ytCard b{font-size:13px;color:#fff}
+.ytCard small{font-size:11.5px;color:#94a3b8;line-height:1.35}
+.ytCard.staticCard{cursor:default}
+
+/* Wikipedia Live Reader */
+.wikiBar{display:flex;gap:8px;margin-bottom:10px}
+.wikiBar input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(7,13,29,.9);color:#fff;font-size:13.5px}
+.wikiPills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.wikiCard{display:flex;gap:14px;padding:14px;border-radius:14px;background:rgba(15,23,42,.84);border:1px solid rgba(148,163,184,.24);align-items:flex-start}
+.wikiImg{width:110px;height:110px;object-fit:cover;border-radius:10px;flex:0 0 110px}
+.wikiCard h3{margin:0 0 4px;font-size:17px;color:#fff}
+.wikiDesc{margin:0 0 8px;color:#7dd3fc;font-size:12px;font-weight:600}
+.wikiCard p{margin:0 0 10px;color:#e2e8f0;font-size:13px;line-height:1.5}
+.wikiAttr{margin:10px 0 0;font-size:11.5px;color:#94a3b8}
+.wikiAttr a{color:#7dd3fc}
+
+/* WELTVISION Blitzlicht Flash & Media Portal */
+#blitzFlash{position:fixed;inset:0;z-index:200;pointer-events:none;background:radial-gradient(circle at 50% 45%,#ffffff 0%,rgba(253,230,138,.85) 38%,rgba(52,211,153,.2) 72%,transparent 100%);opacity:0}
+#blitzFlash.fire{animation:blitzBurst .52s ease-out forwards}
+@keyframes blitzBurst{0%{opacity:.95}30%{opacity:.7}100%{opacity:0}}
+.wvHeadRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wvHeadRow h2{margin:0}
+.blitzBtn{border:1px solid rgba(253,230,138,.7);background:linear-gradient(135deg,rgba(253,230,138,.25),rgba(52,211,153,.22));color:#fde68a;font:700 12px/1 system-ui,sans-serif;padding:8px 13px;border-radius:999px;cursor:pointer}
+.wvPosterGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.wvPoster{border-radius:14px;overflow:hidden;background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.25);display:flex;flex-direction:column}
+.wvThumb{position:relative;aspect-ratio:16/10;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.wvTag{align-self:flex-start;padding:4px 9px;border-radius:999px;background:rgba(7,13,29,.68);font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.06em}
+.wvPlayBadge{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(7,13,29,.66);border:1px solid rgba(255,255,255,.45);font-size:14px}
+.wvThumb strong{font-size:16px;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+.wvInfo{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wvInfo p{margin:0;color:#e2e8f0;font-size:12.5px;line-height:1.45}
+.wvInfo small{color:#94a3b8;font-size:11.5px}
+.wvActs{margin-top:auto}
+
+/* Heidelberg RTS-Lager Panel */
+.campPanel{position:fixed;right:18px;bottom:22px;z-index:45;width:min(440px,calc(100vw - 28px));max-height:76vh;overflow:auto;padding:16px 18px;border-radius:18px;background:rgba(8,14,28,.92);border:1px solid rgba(245,196,81,.48);box-shadow:0 20px 50px rgba(0,0,0,.55);backdrop-filter:blur(14px);color:#f8fafc}
+.campPanel[hidden]{display:none}
+.campHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.campHead small{color:#fde68a;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.campHead h3{margin:2px 0 0;font-size:17px}
+.campRes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.campRes span{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(148,163,184,.22);font-size:12px}
+.campGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.campCard{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px;border-radius:12px;background:rgba(15,23,42,.86);border:1px solid rgba(148,163,184,.26);color:#fff;cursor:pointer}
+.campCard:hover{border-color:#fde68a;background:rgba(245,196,81,.12)}
+.campCard small{color:#94a3b8;font-size:11px;line-height:1.3}
+.campCard em{font-style:normal;color:#fde68a;font-size:11.5px;font-weight:700;margin-top:2px}
+.campActs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.campBuilt{margin:4px 0 0;font-size:11.5px;color:#cbd5e1}
+
+/* Raumschiff-Hangar Customizer */
+.hgGrid{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start;margin:12px 0}
+@media(max-width:680px){.hgGrid{grid-template-columns:1fr}}
+.hangarSvg{width:100%;height:auto;border-radius:14px;border:1px solid rgba(125,211,252,.28)}
+.hgRow{margin-bottom:10px}
+.hgRow>span{display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;font-weight:600}
+.hgOpts{display:flex;flex-wrap:wrap;gap:7px}
+.hgSw{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer}
+.hgSw.on{border-color:#fff;box-shadow:0 0 0 3px rgba(56,189,248,.65)}
+.hgPill{padding:6px 11px;border-radius:999px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.8);color:#e2e8f0;font:600 12px/1 system-ui,sans-serif;cursor:pointer}
+.hgPill.on{background:#38bdf8;color:#06101f;border-color:transparent}
+.v73Card{padding:14px;border-radius:14px;background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.25)}
+.coachSteps{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
+.cStep{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#e2e8f0;line-height:1.45}
+.v73Foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+.ytConsent{padding:28px 18px;text-align:center;background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(30,41,59,.9));display:flex;flex-direction:column;align-items:center;gap:10px}
+.ytConsent strong{font-size:17px;color:#fff}
+.ytConsent p{margin:0;max-width:440px;font-size:12.5px;color:#cbd5e1;line-height:1.45}
+
+.heroThumb{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid #38bdf8;flex:0 0 34px}
+.alishaHeroCard{display:flex;gap:16px;align-items:center;padding:14px;margin:10px 0 14px;border-radius:16px;background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(30,58,95,.72));border:1px solid rgba(56,189,248,.45)}
+.alishaPortrait{width:112px;height:112px;border-radius:14px;object-fit:cover;border:2px solid #f5c451;box-shadow:0 8px 24px rgba(56,189,248,.32);flex:0 0 112px}
+.alishaBadge{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(56,189,248,.22);color:#7dd3fc;font:700 10px/1 system-ui,sans-serif;letter-spacing:.1em;margin-bottom:4px}
+.alishaHeroCard h3{margin:0 0 6px;font-size:18px;color:#fff}
+.alishaHeroCard p{margin:0 0 10px;font-size:12.5px;color:#e2e8f0;line-height:1.45}
+@media(max-width:540px){.alishaHeroCard{flex-direction:column;text-align:center}}
+
+.wbGrid{display:grid;grid-template-columns:1fr 120px;gap:10px}
+.wbGrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1}
+.wbGrid label.wbFull{grid-column:1/-1}
+.wbGrid input[type=text]{padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(7,13,29,.9);color:#fff;font-size:13px}
+.wbGrid input[type=color]{width:100%;height:38px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:transparent;cursor:pointer}
+
+@media (max-width:440px){.dpad{left:10px;grid-template-columns:54px 54px 54px;grid-template-rows:54px 54px 54px;gap:3px}.dpBtn{width:54px;height:54px;font-size:16px}#landBtn.landenBtn{min-width:124px;padding:8px 12px 6px}.landenWordmark{width:118px;height:24px}}

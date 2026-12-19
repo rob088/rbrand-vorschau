@@ -7,7 +7,7 @@
 <title>Galaxy Two – Das Internet als Galaxie</title>
 <link rel="icon" href="../assets/icon-192.png" type="image/png">
 <meta name="description" content="Galaxy Two – Das Internet als Galaxie: Nach und nach das gesamte Internet als Galaxie: YouTube rot, Wikipedia weiß-schwarz, Alphabet bunt, Apple weiß-neonblau, Hüter des Lichts gold-weiß – plus R.Brandt Solutions, Coachings, welTVision und DIP-Partei.">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=73">
 </head>
 <body>
 <canvas id="sky" aria-label="Raumschiff-Flugwelt: Galaxien und Planeten anfliegen"></canvas>
@@ -39,7 +39,12 @@
 <div class="hud" id="prompt"></div>
 <div class="hud" id="nearBox"></div>
 
-<div class="hud" id="joy" aria-label="Thumb-Joystick"><div id="stick"></div></div>
+<div class="hud dpad" id="dpad" aria-label="Steuerkreuz: Vorne, Unten, Links, Rechts">
+  <button type="button" class="dpBtn dpUp" data-dx="0" data-dy="-1" aria-label="Vorne"><span>▲</span><small>Vorne</small></button>
+  <button type="button" class="dpBtn dpLeft" data-dx="-1" data-dy="0" aria-label="Links"><span>◀</span><small>Links</small></button>
+  <button type="button" class="dpBtn dpRight" data-dx="1" data-dy="0" aria-label="Rechts"><span>▶</span><small>Rechts</small></button>
+  <button type="button" class="dpBtn dpDown" data-dx="0" data-dy="1" aria-label="Unten"><span>▼</span><small>Unten</small></button>
+</div>
 <div class="hud" id="actions">
   <button id="landBtn" type="button">LAND</button>
   <button id="takeoffHud" type="button">T · Abheben</button>
@@ -79,11 +84,13 @@
 <noscript><p style="position:fixed;inset:20px;z-index:60;color:#fff">Diese Galaxien-Welt braucht JavaScript. R.Brandt Solutions: Klein 300 € · Mittel 600 € · Heavy 2.400 € Ersteinschätzung, Hosting 50 €/Monat. Nachricht kopieren und direkt an uns schicken – wir melden uns persönlich zurück.</p></noscript>
 <script src="assets/data.js?v=7"></script>
 <script src="assets/holdings.js?v=72"></script>
-<script src="assets/engine.js?v=7"></script>
+<script src="assets/v73data.js?v=73"></script>
+<script src="assets/engine.js?v=73"></script>
 <script src="assets/config.js?v=7"></script>
 <script src="assets/search.js?v=7"></script>
 <script src="assets/aichat.js?v=7"></script>
-<script type="module" src="assets/walk3d.js?v=7"></script>
+<script type="module" src="assets/walk3d.js?v=73"></script>
 <script src="assets/draft72.js?v=72"></script>
+<script src="assets/v73portal.js?v=73"></script>
 </body>
 </html>
