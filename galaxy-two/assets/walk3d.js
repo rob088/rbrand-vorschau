@@ -3,11 +3,12 @@
 // 100% eigener prozeduraler Code + lokales Three.js (MIT, ../../assets), keine CDNs, 100% eigene prozedurale Assets.
 import * as THREE from '../../assets/three.module.min.js';
 import { buildHero } from '../../assets/heroes.js';
+import { makeHeidelbergTopo, buildHeidelbergWorld } from './heidelberg3d.js';
 
 const HEROES = [
   { id:'leo', name:'Leo', role:'Löwenritter · goldgerüsteter Wächter des Ordens', color:'#f2c75a' },
   { id:'simon', name:'Simon', role:'Film- & Visionskrieger · welTVision', color:'#7fe7ff' },
-  { id:'doris', name:'Doris', role:'Weise von Vision & Flow · goldenes Licht', color:'#ffd980' },
+  { id:'doris', name:'Doris Mayer', role:'Mindset- & Business-Coach · Vision & Flow', color:'#ffd980' },
   { id:'lara', name:'Lara', role:'Kriegerin · starke Kämpferin des Ordens', color:'#ff5a6e' },
   { id:'tek', name:'Tek', role:'Tech-Ingenieur · baut Tools für R.Brandt Solutions', color:'#6fd3ff' },
   { id:'mira', name:'Mira', role:'Fülle-Magierin · lila-rosa Magie', color:'#ff9ad5' },
@@ -41,6 +42,7 @@ function mat(c, o = {}){ return new THREE.MeshStandardMaterial(Object.assign({ c
 
 // ---------- Prozedurale 3D-Sphären-Topographie (echte Hügel, Täler, Grate, Plateaus) ----------
 function makeTopo(p){
+  if(p && p.isEarth) return makeHeidelbergTopo();
   const seed = (hashStr(p.name || 'planet') % 997) * 0.13;
   const isEarth = !!p.isEarth;
   const amp = isEarth ? 4.4 : (p.globeR > 100 ? 4.2 : 3.2);
@@ -102,10 +104,11 @@ function buildUI(){
         '<button type="button" class="vsBtn" data-vmode="web">🌐 Webseite</button>'+
       '</div>'+
       '<button id="w3Special" type="button" hidden></button>'+
+      '<button id="w3TalkBtn" type="button" hidden>💬 Dialog</button>'+
       '<button id="w3Hero" type="button">Held wechseln</button>'+
     '</div>'+
     '<p id="w3Hint"></p>'+
-    '<div id="w3Compass" aria-live="polite"></div>'+
+    '<div id="w3Compass" class="w3CompassBar" aria-live="polite"></div>'+
     '<div id="w3Dpad" class="dpad" aria-label="Steuerkreuz: Vorne, Unten, Links, Rechts">'+
       '<button type="button" class="dpBtn dpUp" data-dx="0" data-dy="-1" aria-label="Vorne"><span>▲</span><small>Vorne</small></button>'+
       '<button type="button" class="dpBtn dpLeft" data-dx="-1" data-dy="0" aria-label="Links"><span>◀</span><small>Links</small></button>'+
@@ -118,6 +121,7 @@ function buildUI(){
     '<div id="w3Cap" aria-live="polite"></div>'+
     '<div id="w3Take" hidden></div>'+
     '<section id="campPanel" class="campPanel" hidden aria-label="Heidelberg RTS-Lager Menü"></section>'+
+    '<section id="w3Dialogue" class="w3Dialogue" hidden aria-label="Charakter-Dialog"></section>'+
     '<section id="landChoice" class="glass" hidden aria-label="Wie möchtest du den Planeten erkunden?">'+
       '<p class="lcKick" id="lcKick"></p><h2 id="lcTitle"></h2>'+
       '<div class="lcBtns">'+
@@ -133,6 +137,7 @@ function buildUI(){
   $('#w3Heroes').addEventListener('click', e => { const b = e.target.closest('button[data-hero]'); if(b) pickHero(b.dataset.hero); });
   $('#w3Back').onclick = () => leave();
   $('#w3Hero').onclick = () => openPick();
+  const tb = $('#w3TalkBtn'); if(tb) tb.onclick = () => { if(S && S.dialogues && S.dialogues.length) openDialogue(S.dialogues[0]); };
   $('#w3Jump').onclick = () => jump();
   $('#w3Power').onclick = () => ability();
   $('#w3Act').onclick = () => { if(S && S.near) openSt(S.near); };
@@ -142,9 +147,7 @@ function buildUI(){
   $('#lcPlanet').onclick = () => { hideChoice(); if(S && !savedHero()) openPick(); const cv = $('#w3dCanvas'); if(cv && !coarse) cv.focus({ preventScroll: true }); };
   $('#lcWeb').onclick = e => { const u = e.currentTarget.dataset.url; if(u) window.open(u, '_blank', 'noopener'); };
   $('#lcBack').onclick = () => { hideChoice(); leave(); };
-  $('#w3Hint').textContent = coarse
-    ? 'Pfeiltasten: weich laufen · Boden antippen = hinlaufen · Station antippen = öffnen'
-    : 'WASD/Pfeile: laufen · Shift: rennen · Leertaste: springen · Q: Power · E: Station · H: Held · T: zurück ins Schiff';
+  $('#w3Hint').textContent = coarse ? 'Steuerkreuz: direkt laufen · Wischen: Kamera drehen · Antippen: sprechen / öffnen' : 'WASD / Pfeile: direkt laufen (kamerarelativ) · Ziehen: Kamera · Leertaste: Sprung · E: Dialog/Station · T: Raumschiff';
 
   // Ergonomisches Mobile-D-Pad mit Press-and-Hold + Daumen-Slide (Multi-Direction)
   const dp = $('#w3Dpad');
@@ -200,7 +203,7 @@ function buildUI(){
 }
 
 function inField(e){ const t = e.target; const tag = (t && t.tagName) || ''; return tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t && t.isContentEditable); }
-function panelOpen(){ const p = $('#planetPanel'); const cp = $('#campPanel'); return (p && !p.hidden) || (cp && !cp.hidden); }
+function panelOpen(){ const p = $('#planetPanel'); const cp = $('#campPanel'); const dl = $('#w3Dialogue'); return (p && !p.hidden) || (cp && !cp.hidden) || (dl && !dl.hidden); }
 
 function onKey(e){
   if(!active || inField(e)) return;
@@ -672,52 +675,48 @@ function buildScene(p){
   const topoH = makeTopo(p);
 
   const scene = new THREE.Scene();
-  // Klarer tiefer Sternenhimmel, damit die Planetenkrümmung & Atmosphäre immer gestochen scharf sichtbar sind
-  scene.background = new THREE.Color('#02030a');
-  // Pre-baked deep violet & sapphire nebula sky dome (baked once, zero per-frame shader cost)
-  const skyDome = new THREE.Mesh(new THREE.SphereGeometry(R * 5.2 + 220, 24, 16), new THREE.MeshBasicMaterial({ map: getNebulaTex(), side: THREE.BackSide, depthWrite: false }));
-  scene.add(skyDome);
-
-  // Realistische leuchtende Sterne (vorgebackene Glow/Sparkle-Sprites in Weiß, Eisblau, Cyan, Gold)
-  const N = LOW ? 650 : 1350;
-  const pos = new Float32Array(N * 3), scol = new Float32Array(N * 3), Rnd = rng(hashStr(p.name) + 19);
-  const starPalette = [[1,1,1],[0.78,0.9,1],[0.64,0.95,1],[1,0.88,0.65],[0.88,0.84,1]];
-  for(let i = 0; i < N; i++){
-    const u = Rnd() * 2 - 1, a = Rnd() * Math.PI * 2, sr = Math.sqrt(1 - u*u), d = R * 4.4 + 150;
-    pos.set([Math.cos(a)*sr*d, u*d, Math.sin(a)*sr*d], i * 3);
-    const sp = starPalette[Math.floor(Rnd() * starPalette.length)];
-    const br = 0.65 + Rnd() * 0.35;
-    scol.set([sp[0]*br, sp[1]*br, sp[2]*br], i * 3);
+  const Rnd = rng(hashStr(p.name) + 19);
+  let heidelbergWorld = null;
+  if(!isEarth){
+    scene.background = new THREE.Color('#02030a');
+    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(R * 5.2 + 220, 24, 16), new THREE.MeshBasicMaterial({ map: getNebulaTex(), side: THREE.BackSide, depthWrite: false }));
+    scene.add(skyDome);
+    const N = LOW ? 650 : 1350;
+    const pos = new Float32Array(N * 3), scol = new Float32Array(N * 3);
+    const starPalette = [[1,1,1],[0.78,0.9,1],[0.64,0.95,1],[1,0.88,0.65],[0.88,0.84,1]];
+    for(let i = 0; i < N; i++){
+      const u = Rnd() * 2 - 1, a = Rnd() * Math.PI * 2, sr = Math.sqrt(1 - u*u), d = R * 4.4 + 150;
+      pos.set([Math.cos(a)*sr*d, u*d, Math.sin(a)*sr*d], i * 3);
+      const sp = starPalette[Math.floor(Rnd() * starPalette.length)];
+      const br = 0.65 + Rnd() * 0.35;
+      scol.set([sp[0]*br, sp[1]*br, sp[2]*br], i * 3);
+    }
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    sg.setAttribute('color', new THREE.BufferAttribute(scol, 3));
+    scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ map: getStarTex(), vertexColors: true, size: LOW ? 7.5 : 8.5, sizeAttenuation: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })));
+    scene.add(new THREE.HemisphereLight('#f0f7ff', c.clone().multiplyScalar(0.55), 1.15));
+    const keyLight = new THREE.DirectionalLight('#fff4de', 2.0);
+    keyLight.position.set(R * 1.8, R * 2.4, R * 1.4);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(gc, 0.85);
+    rimLight.position.set(-R * 2.0, -R * 0.6, -R * 1.8);
+    scene.add(rimLight);
+    const skyOrb = new THREE.Mesh(new THREE.SphereGeometry(22, 24, 16), new THREE.MeshBasicMaterial({ color: gc, transparent: true, opacity: 0.85 }));
+    skyOrb.position.set(-R * 2.1, R * 2.3, -R * 2.8);
+    scene.add(skyOrb);
   }
-  const sg = new THREE.BufferGeometry();
-  sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  sg.setAttribute('color', new THREE.BufferAttribute(scol, 3));
-  scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ map: getStarTex(), vertexColors: true, size: LOW ? 7.5 : 8.5, sizeAttenuation: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })));
-
-  // Hochwertige 3-Punkt-Beleuchtung (saubere Optik wie die besten früheren 3D-Versionen)
-  scene.add(new THREE.HemisphereLight('#f0f7ff', c.clone().multiplyScalar(0.55), isEarth ? 1.35 : 1.15));
-  const keyLight = new THREE.DirectionalLight('#fff4de', isEarth ? 2.25 : 2.0);
-  keyLight.position.set(R * 1.8, R * 2.4, R * 1.4);
-  scene.add(keyLight);
-  const rimLight = new THREE.DirectionalLight(gc, 0.85);
-  rimLight.position.set(-R * 2.0, -R * 0.6, -R * 1.8);
-  scene.add(rimLight);
-
-  // Leuchtende Sonne / Mond am fernen Himmel
-  const skyOrb = new THREE.Mesh(new THREE.SphereGeometry(22, 24, 16), new THREE.MeshBasicMaterial({ color: isEarth ? '#fde68a' : gc, transparent: true, opacity: 0.85 }));
-  skyOrb.position.set(-R * 2.1, R * 2.3, -R * 2.8);
-  scene.add(skyOrb);
 
   // Echte 3D-Planetenkugel mit vertex-verschobener Topographie & Höhen-/Biom-Farben
-  const segW = LOW ? 48 : 76, segH = LOW ? 34 : 54;
+  const segW = isEarth ? (LOW ? 64 : 110) : (LOW ? 48 : 76), segH = isEarth ? (LOW ? 48 : 80) : (LOW ? 34 : 54);
   const geo = new THREE.SphereGeometry(R, segW, segH);
   const pa = geo.attributes.position;
   const cols = new Float32Array(pa.count * 3);
   const cc = new THREE.Color();
-  const lowC = isEarth ? new THREE.Color('#1d72b8') : c.clone().multiplyScalar(0.38);
-  const midC = isEarth ? new THREE.Color('#3b9c54') : c.clone().multiplyScalar(0.76);
-  const highC = isEarth ? new THREE.Color('#b68c65') : c.clone().lerp(gc, 0.45);
-  const peakC = isEarth ? new THREE.Color('#e2e8f0') : new THREE.Color('#f8fafc');
+  const lowC = isEarth ? new THREE.Color('#2a5d78') : c.clone().multiplyScalar(0.38);
+  const midC = isEarth ? new THREE.Color('#648f3d') : c.clone().multiplyScalar(0.76);
+  const highC = isEarth ? new THREE.Color('#4b7532') : c.clone().lerp(gc, 0.45);
+  const peakC = isEarth ? new THREE.Color('#809c4d') : new THREE.Color('#f8fafc');
   const v = new V3();
 
   for(let i = 0; i < pa.count; i++){
@@ -741,12 +740,13 @@ function buildScene(p){
   const globe = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0.06 }));
   scene.add(globe);
 
-  // Leuchtender Atmosphären-Rand (sichtbare Horizont-Krümmung)
-  const atmo = new THREE.Mesh(
-    new THREE.SphereGeometry(R * 1.055, 42, 28),
-    new THREE.MeshBasicMaterial({ color: isEarth ? '#60a5fa' : c, transparent: true, opacity: 0.13, side: THREE.BackSide, depthWrite: false })
-  );
-  scene.add(atmo);
+  if(!isEarth){
+    const atmo = new THREE.Mesh(
+      new THREE.SphereGeometry(R * 1.055, 42, 28),
+      new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.13, side: THREE.BackSide, depthWrite: false })
+    );
+    scene.add(atmo);
+  }
 
   // Natürliche Felsen / Kristalle rund um die gesamte Kugel (beide Hemisphären!)
   if(!isEarth){
@@ -768,12 +768,12 @@ function buildScene(p){
     im.instanceMatrix.needsUpdate = true;
     scene.add(im);
   } else {
-    addHeidelbergLandmarks(scene, R, topoH);
+    heidelbergWorld = buildHeidelbergWorld(scene, R, topoH, LOW);
   }
 
   // Raumschiff hinter dem Landeplatz (auf der Nordhalbkugel)
   const ship = buildShip3D(p.color);
-  const shipN = new V3(0, 0.992, -0.125).normalize();
+  const shipN = isEarth ? new V3(0.055, 0.992, -0.105).normalize() : new V3(0, 0.992, -0.125).normalize();
   orientOnSphere(ship, shipN, R, topoH(shipN.x, shipN.y, shipN.z) + 1.0, 0);
   scene.add(ship);
 
@@ -784,7 +784,11 @@ function buildScene(p){
     const isFar = (i === sts.length - 1 && sts.length >= 3) || /Fernseite|Rückseite/i.test(st.title);
     let n;
     if(isEarth && st.v73Portal === 'heidelberg-camp'){
-      n = new V3(0.06, 0.996, 0.065).normalize();
+      n = new V3(0.075, 0.995, -0.045).normalize();
+    } else if(isEarth && !isFar){
+      const eSpots = [[0.095, -0.035], [-0.145, 0.155], [-0.195, 0.245], [-0.088, 0.145]];
+      const sp = eSpots[i % eSpots.length];
+      n = new V3(sp[0], Math.sqrt(Math.max(0.1, 1 - sp[0]*sp[0] - sp[1]*sp[1])), sp[1]).normalize();
     } else if(isFar){
       // Gegenüberliegende Hemisphäre (Fernseite)!
       n = new V3(0.15, -0.96, 0.22).normalize();
@@ -798,6 +802,17 @@ function buildScene(p){
       mesh = buildCampTent(1.15);
     } else if(p.isWeltvision && st.v73Portal === 'weltvision-blitzlicht'){
       mesh = buildWeltvisionStudio();
+    } else if(isEarth){
+      // Geerdeter Heidelberger Holz-/Sandstein-Wegweiser statt Sci-Fi-Laserstrahl
+      const sign = new THREE.Group();
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 2.2, 8), mat('#6b472b', { roughness: 0.88 }));
+      post.position.y = 1.1; sign.add(post);
+      const board = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.62, 0.14), mat('#d9b682', { roughness: 0.82 }));
+      board.position.y = 2.05; sign.add(board);
+      const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), mat('#ffe094', { emissive: '#ffba42', emissiveIntensity: 0.9 }));
+      lantern.position.y = 2.55; sign.add(lantern);
+      sign.userData.gem = lantern; sign.userData.phase = i * 1.1;
+      mesh = sign;
     } else {
       mesh = buildKiosk(i === 0 ? (p.color || '#38bdf8') : (p.color2 || p.color || '#f5c451'), i, isFar);
     }
@@ -806,19 +821,112 @@ function buildScene(p){
     interact.push({ st, label: st.title, normal: n, mesh, isFar });
   });
 
-  // 3D-Coach-NPC neben der Hauptstation
+  // 3D-Coach- & Charakter-NPCs mit Live-Sprechblasen-Dialogen
+  const dialogues = [];
   let coachNpc = null;
-  if(p.v73Coach){
+  if(isEarth){
+    const hdNpcs = [
+      {
+        id: 'maya', name: 'Maya', role: 'Meister · Heidelberg-Führung & Lagerbau', color: '#f5c451',
+        nx: -0.038, nz: 0.028, yaw: -0.45,
+        greeting: 'Willkommen am Philosophenweg über Heidelberg! Vor dir liegen der Neckar, die 3D Alte Brücke und oben am Königstuhl das Heidelberger Schloss.',
+        nodes: {
+          start: [
+            { label: 'Zeig mir die Alte Brücke & Altstadt', reply: 'Direkt unter uns spannt sich die Alte Brücke aus rotem Neckar-Sandstein mit ihren offenen Bögen und dem weißen Brückentor. Lauf einfach geradeaus hinunter!', next: 'bridge' },
+            { label: 'Wie baue ich mein RTS-Lager auf?', reply: 'Tippe auf „⛺ Lager bauen“ oder geh zum Zeltlager am Hang. Dort errichtest du Werkstätten, Marktplatz und Aussichtsturm und schickst Helfer los.', action: 'camp', next: 'camp' },
+            { label: 'Wen kann ich hier noch treffen?', reply: 'Am Ufer wartet Alisha mit ihrem Freestyle-Beat, und an der Altstadt-Promenade berät dich Doris Mayer zu Fokus und Business-Flow.', next: 'people' }
+          ],
+          bridge: [
+            { label: 'Was sieht man oben am Königstuhl?', reply: 'Dort thront das Heidelberger Schloss im warmen Golden-Hour-Licht – umgeben vom dichten Odenwald. Und dahinter siehst du die echte Erdkrümmung ins All!', next: 'start' },
+            { label: 'Mit Doris Mayer sprechen', reply: 'Ich verbinde dich direkt zu Doris Mayer an der Neckar-Promenade.', switchTo: 'doris' }
+          ],
+          camp: [
+            { label: '⛺ Lager-Menü jetzt öffnen', reply: 'Auf geht’s – dein Heidelberger Zeltlager wartet!', triggerCamp: true },
+            { label: 'Zurück zu den Heidelberg-Tipps', reply: 'Sehr gern – frag mich jederzeit nach der Stadt oder den Galaxien.', next: 'start' }
+          ],
+          people: [
+            { label: '🎤 Direkt mit Alisha sprechen', reply: 'Alisha steht gleich links am Aussichtspunkt – ich hol sie rüber!', switchTo: 'alisha' },
+            { label: '✨ Direkt mit Doris Mayer sprechen', reply: 'Doris Mayer freut sich auf das Gespräch mit dir!', switchTo: 'doris' }
+          ]
+        }
+      },
+      {
+        id: 'doris', name: 'Doris Mayer', role: 'Mindset- & Business-Coach · Vision & Flow', color: '#ffd980',
+        nx: -0.052, nz: 0.088, yaw: 0.25,
+        greeting: 'Schön, dass du da bist! Ich bin Doris Mayer. Von hier überblickst du das ganze Neckartal – genau diese Klarheit holen wir jetzt auch in dein nächstes Projekt.',
+        nodes: {
+          start: [
+            { label: 'Was ist mein klarster nächster Schritt?', reply: 'Wähle heute genau EINE Sache mit größter Hebelwirkung und bring sie in 25 Minuten fokussiert ins Rollen – ohne Nebengeräusche.', next: 'focus' },
+            { label: 'Wie halte ich im Alltag den Flow?', reply: 'Kurze bewusste Pausen wie dieser Blick über Heidelberg halten deinen Kopf frei. Erst Klarheit, dann Tempo.', next: 'focus' },
+            { label: 'Zurück zu Maya wechseln', reply: 'Maya wartet direkt oben am Aussichtspfad auf dich!', switchTo: 'maya' }
+          ],
+          focus: [
+            { label: 'Danke Doris Mayer, ich setze es um!', reply: 'Stark! Wenn du bereit bist, heb mit T wieder ins Raumschiff ab oder erkunde das Heidelberger Schloss.', next: 'start' },
+            { label: '🎤 Mit Alisha einen Beat starten', reply: 'Gute Energie! Ich schalte rüber zu Alisha.', switchTo: 'alisha' }
+          ]
+        }
+      },
+      {
+        id: 'alisha', name: 'Alisha', role: 'Rap-Artist · Beats & Freestyle', color: '#38bdf8',
+        portrait: 'assets/alisha-portrait.jpg',
+        nx: 0.036, nz: 0.048, yaw: 0.45,
+        greeting: 'Yo! Ich bin Alisha – krasser Ausblick über den Neckar und das Schloss im Sonnenuntergang, oder? Lust auf einen kurzen Heidelberg-Freestyle?',
+        nodes: {
+          start: [
+            { label: '🎤 Drop den Heidelberg-Beat!', reply: 'Beat läuft! „Rote Steine, Alte Brücke, Golden Hour überm Tal – von Heidelberg ins ganze All!“', triggerRap: true, next: 'beat' },
+            { label: 'Wie funktioniert die direkte Steuerung?', reply: 'Super direkt: Hoch, Runter, Links, Rechts bewegen dich sofort genau so, wie deine Kamera schaut – ganz ohne umständliches Vorher-Drehen!', next: 'beat' },
+            { label: 'Mit Maya sprechen', reply: 'Maya steht direkt neben dem Aussichtspfad – viel Spaß beim Erkunden!', switchTo: 'maya' }
+          ],
+          beat: [
+            { label: '🔥 Noch eine Line!', reply: '„Königstuhl im Abendgold, Sterne überm Horizont – neues Kapitel, voller Fokus, wir sind am Start!“', next: 'start' },
+            { label: '✨ Mit Doris Mayer sprechen', reply: 'Ich gebe rüber an Doris Mayer!', switchTo: 'doris' }
+          ]
+        }
+      }
+    ];
+    for(const npc of hdNpcs){
+      const mesh = npc.id === 'alisha' ? buildAlisha3D().root : buildCoachNPC(npc.color);
+      const ny = Math.sqrt(Math.max(0.1, 1 - npc.nx * npc.nx - npc.nz * npc.nz));
+      const cn = new V3(npc.nx, ny, npc.nz).normalize();
+      orientOnSphere(mesh, cn, R, topoH(cn.x, cn.y, cn.z), npc.yaw);
+      scene.add(mesh);
+      if(!coachNpc) coachNpc = mesh;
+      dialogues.push(npc);
+      interact.push({
+        st: { title: '💬 ' + npc.name + ' (' + npc.role + ')', text: npc.greeting, dialogueNpc: npc },
+        label: 'Mit ' + npc.name + ' sprechen',
+        normal: cn,
+        mesh,
+        isCoach: true,
+        dialogueNpc: npc
+      });
+    }
+  } else if(p.v73Coach){
     coachNpc = buildCoachNPC(p.v73Coach.color || '#f5c451');
     const cn = new V3(-0.075, 0.995, 0.065).normalize();
     orientOnSphere(coachNpc, cn, R, topoH(cn.x, cn.y, cn.z), 0.5);
     scene.add(coachNpc);
+    const genericNpc = {
+      id: 'coach', name: p.v73Coach.name, role: p.v73Coach.role, color: p.v73Coach.color || '#f5c451',
+      greeting: p.v73Coach.greeting,
+      nodes: {
+        start: [
+          { label: 'Was kann ich auf diesem Planeten entdecken?', reply: (p.v73Coach.tips && p.v73Coach.tips[0]) || ('Erkunde alle Stationen rund um ' + p.name + ' – auch auf der Fernseite!'), next: 'more' },
+          { label: 'Hast du noch einen Tipp?', reply: (p.v73Coach.tips && p.v73Coach.tips[1]) || 'Du kannst jederzeit mit T abheben oder oben zwischen 3D und Webseite wechseln.', next: 'start' }
+        ],
+        more: [
+          { label: 'Alles klar, danke!', reply: 'Viel Freude beim Erkunden von ' + p.name + '!', next: 'start' }
+        ]
+      }
+    };
+    dialogues.push(genericNpc);
     interact.push({
-      st: { title: '💬 Coach ' + p.v73Coach.name + ' (' + p.v73Coach.role + ')', text: p.v73Coach.greeting, v73Portal: sts[0] && sts[0].v73Portal },
-      label: 'Coach ' + p.v73Coach.name,
+      st: { title: '💬 Coach ' + p.v73Coach.name + ' (' + p.v73Coach.role + ')', text: p.v73Coach.greeting, v73Portal: sts[0] && sts[0].v73Portal, dialogueNpc: genericNpc },
+      label: 'Mit ' + p.v73Coach.name + ' sprechen',
       normal: cn,
       mesh: coachNpc,
-      isCoach: true
+      isCoach: true,
+      dialogueNpc: genericNpc
     });
   }
 
@@ -831,14 +939,15 @@ function buildScene(p){
   player.add(hero);
   scene.add(player);
 
-  // Startposition oben auf der Kugel, Blickrichtung +Z
+  // Startposition oben auf dem Philosophenweg-Aussichtspfad (0,1,0), Blickrichtung +Z ins Neckartal
   const up = new V3(0, 1, 0);
   const fwd = new V3(0, 0, 1);
+  const camFwd = new V3(0, 0, 1);
 
   return {
-    scene, globe, R, topoH, p, isEarth,
+    scene, globe, R, topoH, p, isEarth, heidelbergWorld, dialogues,
     player, hero, heroAnim, heroId,
-    up, fwd, jumpY: 0, vy: 0, walkPhase: 0,
+    up, fwd, camFwd, jumpY: 0, vy: 0, walkPhase: 0,
     interact, coachNpc, near: null, goto: null, bursts: [],
     camp: {
       holz: 120, stein: 80, energie: 60,
@@ -953,20 +1062,26 @@ function turnPlayer(angle){
   S.fwd.applyAxisAngle(S.up, angle).normalize();
 }
 
+// Direkte kamerarelative Kugelbewegung (parallel-transportiert camFwd & richtet Charakter sanft in Laufrichtung aus)
+function stepSphereDir(dir, dt, speed){
+  if(!S || dir.lengthSq() < 1e-6) return;
+  const d = dir.clone().normalize();
+  const ang = (speed * dt) / S.R;
+  const axis = new V3().crossVectors(S.up, d).normalize();
+  S.up.applyAxisAngle(axis, ang).normalize();
+  S.camFwd.applyAxisAngle(axis, ang);
+  S.camFwd.addScaledVector(S.up, -S.camFwd.dot(S.up)).normalize();
+  S.fwd.applyAxisAngle(axis, ang);
+  S.fwd.lerp(d, Math.min(1, dt * 11));
+  S.fwd.addScaledVector(S.up, -S.fwd.dot(S.up)).normalize();
+}
 function stepSphere(moveFwd, moveStrafe, dt, speed){
   if(!S) return;
-  const right = new V3().crossVectors(S.fwd, S.up).normalize();
+  const camRight = new V3().crossVectors(S.camFwd, S.up).normalize();
   const dir = new V3();
-  if(moveFwd) dir.addScaledVector(S.fwd, moveFwd);
-  if(moveStrafe) dir.addScaledVector(right, moveStrafe);
-  if(dir.lengthSq() < 1e-6) return;
-  dir.normalize();
-  const ang = (speed * dt) / S.R;
-  const axis = new V3().crossVectors(S.up, dir).normalize();
-  S.up.applyAxisAngle(axis, ang).normalize();
-  S.fwd.applyAxisAngle(axis, ang);
-  // Orthogonal halten
-  S.fwd.addScaledVector(S.up, -S.fwd.dot(S.up)).normalize();
+  if(moveFwd) dir.addScaledVector(S.camFwd, moveFwd);
+  if(moveStrafe) dir.addScaledVector(camRight, moveStrafe);
+  stepSphereDir(dir, dt, speed);
 }
 
 function updatePlayerTransform(){
@@ -1000,8 +1115,79 @@ function tapAt(cx, cy){
   }
 }
 
+// ---------- Live Charakter-Dialoge (Sprechblasen + klickbare Antwort-Optionen) ----------
+let activeDlg = null;
+function closeDialogue(){
+  activeDlg = null;
+  const el = $('#w3Dialogue');
+  if(el) el.hidden = true;
+}
+function renderDialogue(){
+  const el = $('#w3Dialogue');
+  if(!el || !activeDlg) return;
+  const npc = activeDlg.npc;
+  const optsList = (npc.nodes && npc.nodes[activeDlg.node]) || (npc.nodes && npc.nodes.start) || [];
+  const portraitHtml = npc.portrait
+    ? '<img class="w3DlgAv" src="' + esc(npc.portrait) + '" alt="' + esc(npc.name) + '">'
+    : '<span class="w3DlgDot" style="background:' + esc(npc.color || '#f5c451') + '">' + esc(npc.name.charAt(0)) + '</span>';
+  const bubblesHtml = activeDlg.history.map(m =>
+    '<div class="w3Bubble ' + (m.from === 'player' ? 'me' : 'npc') + '">' +
+      '<span class="w3BName">' + esc(m.speaker) + '</span>' +
+      '<p>' + esc(m.text) + '</p>' +
+    '</div>'
+  ).join('');
+  const btnsHtml = optsList.map((o, idx) =>
+    '<button type="button" class="w3DlgOpt" data-opt="' + idx + '">' + esc(o.label) + '</button>'
+  ).join('');
+  el.innerHTML =
+    '<div class="w3DlgCard">' +
+      '<div class="w3DlgHead">' +
+        portraitHtml +
+        '<div class="w3DlgMeta"><strong>' + esc(npc.name) + '</strong><span>' + esc(npc.role) + '</span></div>' +
+        '<button type="button" class="w3DlgClose" id="w3DlgClose" aria-label="Dialog schließen">×</button>' +
+      '</div>' +
+      '<div class="w3DlgFeed" id="w3DlgFeed">' + bubblesHtml + '</div>' +
+      '<div class="w3DlgOpts">' + btnsHtml + '</div>' +
+    '</div>';
+  el.hidden = false;
+  const feed = $('#w3DlgFeed');
+  if(feed) feed.scrollTop = feed.scrollHeight;
+  const cl = $('#w3DlgClose');
+  if(cl) cl.onclick = () => closeDialogue();
+  el.querySelectorAll('.w3DlgOpt').forEach(b => {
+    b.onclick = () => {
+      const choice = optsList[Number(b.dataset.opt)];
+      if(!choice) return;
+      const heroName = heroInfo(S && S.heroId).name;
+      activeDlg.history.push({ from: 'player', speaker: heroName, text: choice.label });
+      activeDlg.history.push({ from: 'npc', speaker: npc.name, text: choice.reply });
+      if(choice.triggerRap) toggleAlishaRap();
+      if(choice.triggerCamp){ closeDialogue(); openCampMenu(); return; }
+      if(choice.switchTo && S && S.dialogues){
+        const nextNpc = S.dialogues.find(d => d.id === choice.switchTo);
+        if(nextNpc){ openDialogue(nextNpc); return; }
+      }
+      activeDlg.node = choice.next || 'start';
+      renderDialogue();
+    };
+  });
+}
+function openDialogue(npc){
+  if(!npc) return;
+  activeDlg = {
+    npc,
+    node: 'start',
+    history: [{ from: 'npc', speaker: npc.name, text: npc.greeting }]
+  };
+  renderDialogue();
+}
+
 function openSt(it){
   if(!S || !it) return;
+  if(it.dialogueNpc || (it.st && it.st.dialogueNpc)){
+    openDialogue(it.dialogueNpc || it.st.dialogueNpc);
+    return;
+  }
   if(window.V73Portal && it.st && it.st.v73Portal){
     if(window.V73Portal.open(S.p, it.st)) return;
   }
@@ -1034,28 +1220,23 @@ function tick(now){
 
   let moving = false;
   if(!choiceOpen && !panelOpen() && $('#w3Pick').hidden){
-    const keyTurn = (keys['a'] || keys['arrowleft'] ? 1 : 0) - (keys['d'] || keys['arrowright'] ? 1 : 0);
+    // Direkte kamerarelative Richtungssteuerung (kein Tank-Steuern / kein Vorher-Drehen!)
     const keyFwd = (keys['w'] || keys['arrowup'] ? 1 : 0) - (keys['s'] || keys['arrowdown'] ? 1 : 0);
+    const keyStrafe = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);
     const run = keys['shift'] ? 1.55 : 1.0;
 
-    // Desktop-Drehung direkt, Mobile-D-Pad ruhig auf ~60% gedämpft
-    const turnAmt = keyTurn * 2.15 + (-dpadSmooth.x) * 1.32;
-    if(Math.abs(turnAmt) > 0.01){ turnPlayer(turnAmt * dt); S.goto = null; }
-
-    const fwdAmt = Math.max(-1, Math.min(1, keyFwd + (-dpadSmooth.y) * 0.88));
-    if(Math.abs(fwdAmt) > 0.01){
-      stepSphere(fwdAmt, 0, dt, 14.5 * run);
+    const fwdAmt = Math.max(-1, Math.min(1, keyFwd + (-dpadSmooth.y)));
+    const strafeAmt = Math.max(-1, Math.min(1, keyStrafe + dpadSmooth.x));
+    if(Math.hypot(fwdAmt, strafeAmt) > 0.02){
+      stepSphere(fwdAmt, strafeAmt, dt, 14.2 * run);
       S.goto = null;
       moving = true;
     } else if(S.goto){
       const toGoal = S.goto.normal.clone().sub(S.up);
-      if(toGoal.length() < 0.025){ S.goto = null; }
+      if(toGoal.length() < 0.022){ S.goto = null; }
       else {
-        // Richtung Ziel ausrichten & laufen
         const tang = toGoal.addScaledVector(S.up, -toGoal.dot(S.up)).normalize();
-        S.fwd.lerp(tang, Math.min(1, dt * 6)).normalize();
-        S.fwd.addScaledVector(S.up, -S.fwd.dot(S.up)).normalize();
-        stepSphere(1, 0, dt, 13.5);
+        stepSphereDir(tang, dt, 13.5);
         moving = true;
       }
     }
@@ -1080,14 +1261,23 @@ function tick(now){
 
   updatePlayerTransform();
 
-  // Third-Person-Kamera sauber an lokale Normale (up) & Blickrichtung (fwd) ausgerichtet – zeigt gekrümmten Horizont!
+  // Third-Person-Kamera (Open-World-Aussichtswinkel: Held leicht links-mittig, Alte Brücke, Neckar & Schloss komplett frei!)
+  const camRightVec = new V3().crossVectors(S.camFwd, S.up).normalize();
+  const camUpOff = S.isEarth ? 4.35 : 5.2;
+  const camBackOff = S.isEarth ? -8.6 : -11.8;
+  const camSideOff = S.isEarth ? 1.55 : 0;
   const camTargetPos = S.player.position.clone()
-    .addScaledVector(S.up, 5.2)
-    .addScaledVector(S.fwd, -11.8);
-  camera.position.lerp(camTargetPos, Math.min(1, dt * 7.5));
-  camera.up.lerp(S.up, Math.min(1, dt * 7.5)).normalize();
-  const lookAtPt = S.player.position.clone().addScaledVector(S.up, 1.8).addScaledVector(S.fwd, 12);
+    .addScaledVector(S.up, camUpOff)
+    .addScaledVector(S.camFwd, camBackOff)
+    .addScaledVector(camRightVec, camSideOff);
+  camera.position.lerp(camTargetPos, Math.min(1, dt * 8.0));
+  camera.up.lerp(S.up, Math.min(1, dt * 8.0)).normalize();
+  const lookAtPt = S.player.position.clone()
+    .addScaledVector(S.up, S.isEarth ? 0.55 : 1.8)
+    .addScaledVector(S.camFwd, S.isEarth ? 28 : 12)
+    .addScaledVector(camRightVec, S.isEarth ? 1.85 : 0);
   camera.lookAt(lookAtPt);
+  if(S.heidelbergWorld && S.heidelbergWorld.update) S.heidelbergWorld.update(now * 0.001, dt);
 
   // Stationen, Coach-Halo & Helden-Fähigkeit animieren
   const t = now * 0.001;
@@ -1107,12 +1297,15 @@ function tick(now){
     else { actBtn.hidden = true; }
   }
 
-  // Kompass / Hemisphären-Anzeige
+  // Minimalistische Kompass-Leiste oben Mitte (wie im Heidelberg-Zielbild)
   const comp = $('#w3Compass');
   if(comp){
-    const hemi = S.up.y >= 0 ? 'Nord-Hemisphäre' : 'Fernseite (Süd-Hemisphäre)';
-    const lat = Math.round(Math.asin(Math.max(-1, Math.min(1, S.up.y))) * 180 / Math.PI);
-    comp.textContent = '🧭 ' + hemi + ' · ' + Math.abs(lat) + '°' + (lat >= 0 ? 'N' : 'S') + ' · Kugelradius ' + S.R + 'm';
+    const deg = ((Math.round(Math.atan2(-S.camFwd.x, S.camFwd.z) * 180 / Math.PI) % 360) + 360) % 360;
+    const dirs = ['S','SW','W','NW','N','NO','O','SO'];
+    const dLab = dirs[Math.round(deg / 45) % 8];
+    comp.innerHTML = S.isEarth
+      ? '<span class="cTick"></span><span class="cMark">🌉 Alte Brücke</span><span class="cCenter">▾ ' + dLab + ' · Heidelberg</span><span class="cMark">🏰 Schloss</span><span class="cTick"></span>'
+      : '<span class="cTick"></span><span class="cCenter">▾ ' + dLab + ' · ' + (S.up.y >= 0 ? 'Nord' : 'Fernseite') + '</span><span class="cTick"></span>';
   }
 
   // RTS-Lager Ressourcen & animierte 3D-Helfer auf der Kugel
@@ -1191,7 +1384,7 @@ function enter(p, o){
     if(!renderer){
       renderer = new THREE.WebGLRenderer({ canvas: $('#w3dCanvas'), antialias: !LOW, powerPreference: 'high-performance' });
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
+      renderer.toneMappingExposure = 1.26;
       camera = new THREE.PerspectiveCamera(56, innerWidth / Math.max(1, innerHeight), 0.25, 1600);
     }
     if(S) disposeObj(S.scene);
@@ -1234,9 +1427,12 @@ function enter(p, o){
     active = true; last = performance.now();
     // Kamera sofort sauber positionieren
     updatePlayerTransform();
-    camera.position.copy(S.player.position).addScaledVector(S.up, 5.2).addScaledVector(S.fwd, -11.8);
+    const initR = new V3().crossVectors(S.camFwd, S.up).normalize();
+    camera.position.copy(S.player.position).addScaledVector(S.up, S.isEarth ? 4.35 : 5.2).addScaledVector(S.camFwd, S.isEarth ? -8.6 : -11.8).addScaledVector(initR, S.isEarth ? 1.55 : 0);
     camera.up.copy(S.up);
-    camera.lookAt(S.player.position.clone().addScaledVector(S.up, 1.8).addScaledVector(S.fwd, 12));
+    camera.lookAt(S.player.position.clone().addScaledVector(S.up, S.isEarth ? 0.55 : 1.8).addScaledVector(S.camFwd, S.isEarth ? 28 : 12).addScaledVector(initR, S.isEarth ? 1.85 : 0));
+    const tb = $('#w3TalkBtn');
+    if(tb) tb.hidden = !(S.dialogues && S.dialogues.length);
     const pb = $('#w3Power'); if(pb) pb.innerHTML = S.heroId === 'alisha' ? '🎤<small>Rap</small>' : '✨<small>Power</small>';
     showChoice(p);
     raf = requestAnimationFrame(tick);
@@ -1253,6 +1449,7 @@ function exit(){
   active = false; cancelAnimationFrame(raf);
   const r = $('#w3d'); if(r) r.hidden = true;
   const cp = $('#campPanel'); if(cp) cp.hidden = true;
+  closeDialogue();
   if($('#w3Pick')) closePick();
   document.body.classList.remove('walk3d');
   for(const k in keys) keys[k] = false;
@@ -1271,7 +1468,29 @@ function showChoice2D(p, o){
   return true;
 }
 
+document.addEventListener('visibilitychange', () => {
+  if(!active) return;
+  if(document.hidden){ cancelAnimationFrame(raf); raf = 0; }
+  else if(!raf){ last = performance.now(); raf = requestAnimationFrame(tick); }
+});
 window.GalaxyWalk3D = {
+  openDialogueById(id){
+    if(!S || !S.dialogues) return false;
+    const npc = id ? S.dialogues.find(d => d.id === id) : S.dialogues[0];
+    if(!npc) return false;
+    openDialogue(npc); return true;
+  },
+  getState(){
+    if(!S) return null;
+    return {
+      up: S.up.toArray(),
+      fwd: S.fwd.toArray(),
+      camFwd: S.camFwd.toArray(),
+      dpr: renderer ? renderer.getPixelRatio() : 0,
+      heroId: S.heroId,
+      isEarth: S.isEarth
+    };
+  },
   enter, exit, showChoice2D, openCampMenu, hideChoice, pickHero,
   get active(){ return active; },
   HEROES,

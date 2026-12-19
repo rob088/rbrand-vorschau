@@ -22,7 +22,7 @@ const solar = {
       color2: '#4ade80',
       isEarth: true,
       heidelberg: true,
-      globeR: 122,
+      globeR: 138,
       webUrl: 'https://rob088.github.io/universal/',
       desc: 'Unsere Heimatwelt: Universal Heidelberg-Rundgang mit 3D-Schloss, Alter Brücke, Neckar, 3D-Charakter-Animation und interaktivem RTS-Zeltlager.',
       v73Coach: {
@@ -149,7 +149,7 @@ const GAL_DEFAULTS = {
   coachings: {
     webUrl: 'https://rob088.github.io/rbrand-vorschau/',
     portal: 'coaching-live',
-    coach: { name: 'Doris', role: 'Mindset- & Business-Coach', color: '#f5c451', greeting: 'Hol dir jetzt deinen Live-Coaching-Impuls – klar, direkt umsetzbar und ohne Umwege.' }
+    coach: { name: 'Doris Mayer', role: 'Mindset- & Business-Coach', color: '#f5c451', greeting: 'Hol dir jetzt deinen Live-Coaching-Impuls – klar, direkt umsetzbar und ohne Umwege.' }
   },
   universal: {
     webUrl: 'https://rob088.github.io/universal/',

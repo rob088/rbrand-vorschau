@@ -96,10 +96,10 @@ window.GALAXIES=[
   P("Simon Cordier","#10b981","Eigener Planet direkt neben welTVision.",[
     S("Simon Cordier","Ansprechbar auf seinem Planeten neben dem welTVision-Sonnensystem."),
     S("welTVision besuchen","Nur per Tap: weltvision.org öffnen.","https://weltvision.org")]),
-  P("Lichtfee & Doris Meyer","#6ee7b7","Stationen im grünen Sonnensystem.",[
+  P("Lichtfee & Doris Mayer","#6ee7b7","Stationen im grünen Sonnensystem.",[
     S("Die Lichtfee","Begleiterin im welTVision-Sonnensystem."),
-    S("Doris Meyer","Ansprechbare Station im grünen Sonnensystem.")])]},
-{id:"doris",name:"Doris Galaxie",short:"Doris Galaxy",color:"#f0abfc",center:[-1250,-700,-3350],
+    S("Doris Mayer","Ansprechbare Station im grünen Sonnensystem.")])]},
+{id:"doris",name:"Doris Mayer Galaxie",short:"Doris Mayer",color:"#f0abfc",center:[-1250,-700,-3350],
  desc:"Vision & Flow Coaching: Räume, in denen Menschen in ihren Flow kommen.",
  planets:[
   P("Vision Planet","#f0abfc","Vision klären und sichtbar machen.",[S("Vision & Flow","Coaching, Moderation und kreative Begleitung.")]),
@@ -301,7 +301,7 @@ window.CHARACTERS=[
 {id:"eric",name:"Magic Eric",color:"#312e81",accent:"#f5c451",hair:"#2b2118",prop:"staff",ability:"Arcane Conduit · Goldstab"},
 {id:"christine",name:"Christine Fee",color:"#0f766e",accent:"#99f6e4",hair:"#3b2a1a",prop:"cape",ability:"Aether Bloom · Umhang"},
 {id:"robinhood",name:"Robin Hood",color:"#14532d",accent:"#86efac",hair:"#4a3220",prop:"wings",ability:"Gale Dash · Flügel"},
-{id:"doris",name:"Doris",color:"#57534e",accent:"#f0abfc",hair:"#6b6259",prop:"rod",ability:"Tectonic Anchor · Stab"},
+{id:"doris",name:"Doris Mayer",color:"#57534e",accent:"#f0abfc",hair:"#6b6259",prop:"rod",ability:"Tectonic Anchor · Stab"},
 {id:"simon",name:"Simon",color:"#0284c7",accent:"#bae6fd",hair:"#2b2118",prop:"bow",ability:"Harmonic Volley · Bogen"},
 {id:"siva",name:"Siva",color:"#7e22ce",accent:"#e9d5ff",hair:"#1f1630",prop:"frame",ability:"Chakra Nova · Rahmen"},
 {id:"maya",name:"Maya",color:"#f8fafc",accent:"#f5c451",hair:"#e8c877",prop:"elements",ability:"Herrin der 4 Elemente"},
