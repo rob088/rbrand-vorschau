@@ -469,6 +469,7 @@ for(const gal of GAL){const q=project(gal.center,b,cam);if(!q)continue;
 const d=dist3(ship.pos,gal.center);
 if((d>820||view===2)&&q.x>-60&&q.x<W+60&&q.y>16&&q.y<H-64)
 labelItems.push({x:q.x,y:q.y-40,text:gal.short,color:gal.color,z:q.z,gal:true,onclick:()=>flyToGalaxy(gal)});}
+if(window.V73Neural&&mode==='space')window.V73Neural.drawSpaceLinks(ctx,project,b,cam,W,H);
 drawList.sort((a,b2)=>b2.z-a.z).forEach(d=>d.fn());
 ctx.globalAlpha=1;
 labelItems.sort((a,b2)=>a.z-b2.z);
