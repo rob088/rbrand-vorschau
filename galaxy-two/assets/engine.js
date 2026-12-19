@@ -425,8 +425,8 @@ const rg=ctx.createRadialGradient(qc.x,qc.y,0,qc.x,qc.y,rGlow);
 rg.addColorStop(0,hexA(gal.color2||gal.color,gal.id==='dip'?0.5:0.36));rg.addColorStop(0.45,hexA(gal.color,0.15));rg.addColorStop(1,hexA(gal.color,0));
 ctx.globalAlpha=1;ctx.fillStyle=rg;ctx.beginPath();ctx.arc(qc.x,qc.y,rGlow,0,7);ctx.fill();
 const rSun=clamp(66*qc.scale,3.5,190);
-const sg2=ctx.createRadialGradient(qc.x-rSun*0.3,qc.y-rSun*0.35,rSun*0.1,qc.x,qc.y,rSun*1.15);
-sg2.addColorStop(0,'#ffffff');sg2.addColorStop(0.45,gal.color2||gal.color);sg2.addColorStop(1,gal.color);
+const sg2=ctx.createRadialGradient(qc.x,qc.y,rSun*0.05,qc.x,qc.y,rSun*1.25);
+sg2.addColorStop(0,'#ffffff');sg2.addColorStop(0.32,'#fff4d2');sg2.addColorStop(0.68,gal.color2||gal.color);sg2.addColorStop(1,hexA(gal.color,0.2));
 ctx.fillStyle=sg2;ctx.beginPath();ctx.arc(qc.x,qc.y,rSun,0,7);ctx.fill();
 if(gal.id==='apple'&&rSun>7){const a=rSun*0.62;ctx.save();ctx.translate(qc.x,qc.y);ctx.shadowColor='rgba(56,189,248,.95)';ctx.shadowBlur=rSun*0.55;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.moveTo(0,-a*0.62);ctx.bezierCurveTo(-a*0.28,-a*0.95,-a*1.05,-a*0.72,-a*1.02,-a*0.05);ctx.bezierCurveTo(-a*0.99,a*0.68,-a*0.42,a*1.05,-a*0.08,a*0.88);ctx.bezierCurveTo(a*0.12,a*0.78,a*0.3,a*0.88,a*0.52,a*0.78);ctx.bezierCurveTo(a*0.95,a*0.58,a*1.02,-a*0.25,a*0.72,-a*0.68);ctx.bezierCurveTo(a*0.45,-a*1.02,a*0.12,-a*0.82,0,-a*0.62);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#e0f2fe';ctx.lineWidth=Math.max(1.4,a*0.09);ctx.beginPath();ctx.moveTo(0,-a*0.66);ctx.quadraticCurveTo(a*0.06,-a*1.02,a*0.3,-a*1.14);ctx.stroke();ctx.fillStyle='#7dd3fc';ctx.beginPath();ctx.ellipse(a*0.48,-a*1.08,a*0.34,a*0.16,-0.55,0,7);ctx.fill();ctx.restore();}
 const halo=ctx.createRadialGradient(qc.x,qc.y,rSun*0.8,qc.x,qc.y,rSun*3.1);
@@ -447,16 +447,33 @@ rg.addColorStop(0,hexA(p.color,0.35));rg.addColorStop(1,hexA(p.color,0));
 ctx.fillStyle=rg;ctx.beginPath();ctx.arc(q.x,q.y,r*2.1,0,7);ctx.fill();
 if(p.ring){ctx.strokeStyle=hexA(p.color,0.75);ctx.lineWidth=Math.max(1,r*0.13);
 ctx.beginPath();ctx.ellipse(q.x,q.y,r*1.75,r*0.42,-0.32,0,7);ctx.stroke();}
-const sg=ctx.createRadialGradient(q.x-r*0.38,q.y-r*0.42,r*0.1,q.x,q.y,r*1.05);
-sg.addColorStop(0,shade(p.color,95));sg.addColorStop(0.45,p.color);sg.addColorStop(1,shade(p.color,-105));
+// Authentische Sonnensystem-Sternenbeleuchtung: Richtung zentraler Stern der Galaxie (KEINE grauen Kreise!)
+const qStar=project(p.galaxy.center,b,cam);
+let lx=-0.55,ly=-0.55;
+if(qStar){const ddx=qStar.x-q.x,ddy=qStar.y-q.y,dl=Math.hypot(ddx,ddy);if(dl>2){lx=ddx/dl;ly=ddy/dl;}}
+// 1) Planeten-Basiskörper mit sanftem Übergang von sonnenbeschienener Farbe in tiefes Schwarz
+const sg=ctx.createRadialGradient(q.x+lx*r*0.52,q.y+ly*r*0.52,r*0.06,q.x-lx*r*0.12,q.y-ly*r*0.12,r*1.28);
+sg.addColorStop(0,shade(p.color,85));
+sg.addColorStop(0.32,p.color);
+sg.addColorStop(0.72,shade(p.color,-90));
+sg.addColorStop(1,'rgba(2,3,10,0.96)');
 ctx.fillStyle=sg;ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fill();
-// Kontinente/Bänder
-if(r>14){ctx.save();ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.clip();
-ctx.globalAlpha=0.28;ctx.fillStyle=shade(p.color,-55);
-for(let i=0;i<4;i++){const yy=q.y-r*0.6+i*r*0.38+Math.sin(p.seed+i)*r*0.08;
-ctx.beginPath();ctx.ellipse(q.x+Math.cos(p.seed*2+i)*r*0.3,yy,r*0.85,r*0.14,0.12,0,7);ctx.fill();}
-ctx.globalAlpha=0.5;ctx.fillStyle='#fff';
-ctx.beginPath();ctx.ellipse(q.x,q.y-r*0.88,r*0.42,r*0.17,0,0,7);ctx.fill();ctx.restore();ctx.globalAlpha=1;}
+// 2) Sanfter warm-weißer Sonnenstrahl auf der Sternseite + nahtloser Terminator-Schatten auf der Rückseite
+ctx.save();ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.clip();
+const sunBeam=ctx.createRadialGradient(q.x+lx*r*0.72,q.y+ly*r*0.72,0,q.x+lx*r*0.45,q.y+ly*r*0.45,r*1.05);
+sunBeam.addColorStop(0,'rgba(255,248,230,0.52)');
+sunBeam.addColorStop(0.45,'rgba(255,242,210,0.14)');
+sunBeam.addColorStop(1,'rgba(255,240,200,0)');
+ctx.fillStyle=sunBeam;ctx.fillRect(q.x-r,q.y-r,r*2,r*2);
+const term=ctx.createLinearGradient(q.x+lx*r,q.y+ly*r,q.x-lx*r,q.y-ly*r);
+term.addColorStop(0,'rgba(0,0,0,0)');
+term.addColorStop(0.48,'rgba(0,0,0,0.08)');
+term.addColorStop(0.78,'rgba(0,0,0,0.68)');
+term.addColorStop(1,'rgba(0,0,0,0.92)');
+ctx.fillStyle=term;ctx.fillRect(q.x-r,q.y-r,r*2,r*2);
+ctx.restore();
+// 3) Feine leuchtende Atmosphären-Sichel auf der sonnenzugewandten Kante
+if(r>6){const ang=Math.atan2(ly,lx);ctx.save();ctx.strokeStyle='rgba(255,246,220,0.42)';ctx.lineWidth=Math.max(1,r*0.045);ctx.beginPath();ctx.arc(q.x,q.y,r*0.98,ang-1.05,ang+1.05);ctx.stroke();ctx.restore();}
 if(nearPlanet===p){ctx.strokeStyle='#ffe9b0';ctx.lineWidth=2;ctx.setLineDash([7,6]);
 ctx.beginPath();ctx.arc(q.x,q.y,r*1.28,performance.now()/500,performance.now()/500+7);ctx.stroke();ctx.setLineDash([]);}
 }});
@@ -477,7 +494,7 @@ labelItems.sort((a,b2)=>(b2.gal?1:0)-(a.gal?1:0));
 const shown=layoutLabels(labelItems.slice(0,desktop?28:20));
 setLabels(mode==='space'?shown:[]);
 // Schiff-Ansicht: eigenes Schiff von hinten
-if(view===1&&mode==='space')drawShip(W/2,H*0.72,Math.min(W,H)*0.16,ship.roll);
+if(view===1&&mode==='space'&&!(window.GalaxyShip3D&&window.GalaxyShip3D.active))drawShip(W/2,H*0.72,Math.min(W,H)*0.16,ship.roll);
 if(view===0&&mode==='space')drawNose();
 // Zielanzeige
 if(target&&mode==='space'){const q=project(target.pos,b,cam);
@@ -851,6 +868,7 @@ $('#boardBtn').onclick=openBoard;
 
 // ---------- Select your character / Intro ----------
 function charSVG(c){
+if(c&&c.id==='alisha')return `<img src="assets/alisha-portrait.jpg" alt="Alisha" class="charPortraitImg">`;
 const col=c.id==='custom'?sel.customColor:c.color,acc=c.id==='custom'?sel.customAccent:c.accent;
 const prop={
 staff:`<line x1="78" y1="18" x2="72" y2="128" stroke="${acc}" stroke-width="4" stroke-linecap="round"/><circle cx="79" cy="14" r="8" fill="${acc}"/>`,
@@ -879,15 +897,15 @@ chip.style.textShadow=`0 0 9px ${curChar().accent}`;}
 }
 let setupStep=1;
 function openSetup(step){setupStep=step||1;setupOpen=true;$('#setup').hidden=false;renderSetup();}
-function closeSetup(){setupOpen=false;$('#setup').hidden=true;saveSel();applySelection();}
+function closeSetup(){setupOpen=false;$('#setup').hidden=true;try{sessionStorage.setItem('g2PickedThisSession','1');if(sel.charId==='alisha')localStorage.setItem('rb-hero','alisha');}catch(e){}saveSel();applySelection();}
 function renderSetup(){
 const body=$('#setupBody');
 if(setupStep===1){
 body.innerHTML=`<h2>Select your character</h2><p class="sub">Deine Figur bleibt überall dieselbe – Pilot im Cockpit, auf jedem Planeten, an jeder Station.</p>
-<div class="cardGrid">${CHARS.map(c=>`<button type="button" class="selCard${sel.charId===c.id?' on':''}" data-char="${c.id}" style="color:${c.id==='custom'?sel.customAccent:c.accent}">${charSVG(c)}<b>${c.name}</b><small>${c.ability}</small></button>`).join('')}</div>
+<div class="cardGrid">${[...CHARS].sort((a,b)=>(b.id==='alisha'?1:0)-(a.id==='alisha'?1:0)).map(c=>`<button type="button" class="selCard${sel.charId===c.id?' on':''}${c.id==='alisha'?' featuredAlisha':''}" data-char="${c.id}" style="color:${c.id==='custom'?sel.customAccent:c.accent}">${charSVG(c)}<b>${c.name}</b><small>${c.ability}</small></button>`).join('')}</div>
 <div class="customRow" ${sel.charId==='custom'?'':'hidden'}><label>Hauptfarbe <input type="color" id="customColor" value="${sel.customColor}"></label>
 <label>Akzent <input type="color" id="customAccent" value="${sel.customAccent}"></label></div>
-<div class="setupBtns"><button type="button" id="setupSkip">Überspringen</button><button type="button" class="primary" id="setupNext">Weiter: kurze Erklärung</button></div>`;
+<div class="setupBtns"><button type="button" id="setupNext">Kurze Erklärung</button><button type="button" class="primary" id="setupSkip">🚀 Losfliegen</button></div>`;
 body.querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>{sel.charId=b.dataset.char;renderSetup();});
 const cc=$('#customColor'),ca=$('#customAccent');
 if(cc)cc.oninput=()=>{sel.customColor=cc.value;renderSetup();};
@@ -915,7 +933,7 @@ const fsBtn=$('#fsBtn');if(fsBtn)fsBtn.onclick=()=>{
 $('#helpBtn').onclick=()=>openSetup(2);
 $('#changeBtn').onclick=()=>openSetup(1);
 applySelection();
-if(!hadSaved)openSetup(1);
+let _sessPicked=false;try{_sessPicked=!!sessionStorage.getItem('g2PickedThisSession');}catch(e){}if(!_sessPicked)openSetup(1);
 
 // ---------- Hauptloop: Desktop bis 60 FPS, Handy/Lite ~30 FPS ----------
 let rafOn=true;

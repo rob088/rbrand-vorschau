@@ -96,7 +96,7 @@ function openHangar(){
     p.setAttribute('aria-label', 'Raumschiff-Hangar');
     p.innerHTML = '<button class="close" type="button" aria-label="Schließen">×</button><div class="body"></div>';
     document.body.appendChild(p);
-    p.querySelector('.close').onclick = () => { p.hidden = true; };
+    p.querySelector('.close').onclick = () => { p.hidden = true; if(window.GalaxyShip3D) window.GalaxyShip3D.setHangarMode(false); };
   }
   const render = () => {
     const c = window.GALAXY_SHIP_CUSTOM;
@@ -123,10 +123,11 @@ function openHangar(){
       render();
     });
     const r = $('#hgReset'); if(r) r.onclick = () => { saveShipCustom(Object.assign({}, SHIP_DEFAULTS)); render(); };
-    const d = $('#hgDone'); if(d) d.onclick = () => { p.hidden = true; };
+    const d = $('#hgDone'); if(d) d.onclick = () => { p.hidden = true; if(window.GalaxyShip3D) window.GalaxyShip3D.setHangarMode(false); };
   };
   render();
   p.hidden = false;
+  if(window.GalaxyShip3D) window.GalaxyShip3D.setHangarMode(true);
 }
 
 // ---------- 2. Bespoke Custom SVG Wordmark "LANDEN" ----------

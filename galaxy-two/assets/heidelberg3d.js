@@ -482,7 +482,7 @@ export function buildHeidelbergWorld(scene, R, topoH, LOW){
 
   // 1. Tiefer Sternenhimmel + nahtloser leuchtender Horizont + sanfter goldener Tal-Dunst
   scene.background = new THREE.Color('#040b1a');
-  scene.fog = new THREE.FogExp2('#a6b4c4', 0.0021);
+  scene.fog = new THREE.FogExp2('#6e89a8', 0.00125);
 
   const skyDome = new THREE.Mesh(
     new THREE.SphereGeometry(R * 4.8 + 180, 36, 26),
@@ -521,11 +521,11 @@ export function buildHeidelbergWorld(scene, R, topoH, LOW){
 
   // Sanfter gekrümmter Erdatmosphären-Horizontsaum (komplett ohne harte Kante!)
   const atmoLimb = new THREE.Mesh(
-    new THREE.SphereGeometry(R * 1.075, 48, 32),
+    new THREE.SphereGeometry(R * 1.062, 56, 36),
     new THREE.MeshBasicMaterial({
       map: getCurvedHorizonTex(),
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.94,
       side: THREE.BackSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -562,11 +562,11 @@ export function buildHeidelbergWorld(scene, R, topoH, LOW){
   const waterTex = getWaterTex();
   const waterMat = new THREE.MeshStandardMaterial({
     map: waterTex,
-    color: '#5ca4c9',
-    roughness: 0.14,
-    metalness: 0.36,
-    emissive: '#2c6482',
-    emissiveIntensity: 0.36
+    color: '#468eb8',
+    roughness: 0.09,
+    metalness: 0.48,
+    emissive: '#1e5273',
+    emissiveIntensity: 0.30
   });
   const segsZ = 48;
   const wPos = [], wUv = [], wIdx = [];
@@ -725,15 +725,15 @@ export function buildHeidelbergWorld(scene, R, topoH, LOW){
   // 9. Bewaldeter Königstuhl & Heiligenberg (dichte, sonnenbeschienene Laubbaum-Kronen als InstancedMesh!)
   const nTrees = LOW ? 210 : 380;
   const trunkGeo = new THREE.CylinderGeometry(0.14, 0.22, 1.35, 6);
-  const crownGeo = new THREE.DodecahedronGeometry(1.22, 1);
-  const trunkMat = new THREE.MeshStandardMaterial({ color: '#6b472b', roughness: 0.9 });
+  const crownGeo = new THREE.IcosahedronGeometry(1.05, 1);
+  const trunkMat = new THREE.MeshStandardMaterial({ color: '#5c3c24', roughness: 0.92 });
   const crownMats = [
-    new THREE.MeshStandardMaterial({ color: '#4d8234', roughness: 0.82 }),
-    new THREE.MeshStandardMaterial({ color: '#6c993b', roughness: 0.80 }),
-    new THREE.MeshStandardMaterial({ color: '#38662c', roughness: 0.86 })
+    new THREE.MeshStandardMaterial({ color: '#42732d', roughness: 0.88, flatShading: true }),
+    new THREE.MeshStandardMaterial({ color: '#6e9438', roughness: 0.84, flatShading: true }),
+    new THREE.MeshStandardMaterial({ color: '#2d5724', roughness: 0.90, flatShading: true })
   ];
   const trunkIM = new THREE.InstancedMesh(trunkGeo, trunkMat, nTrees);
-  const crownIMs = crownMats.map(m => new THREE.InstancedMesh(crownGeo, m, nTrees));
+  const crownIMs = crownMats.map(m => new THREE.InstancedMesh(crownGeo, m, nTrees * 3));
   const crownIdx = [0, 0, 0];
   const m4 = new THREE.Matrix4(), q = new Q4(), sc = new V3(), pos = new V3();
 
@@ -767,12 +767,24 @@ export function buildHeidelbergWorld(scene, R, topoH, LOW){
     m4.compose(pos, q, sc);
     trunkIM.setMatrixAt(placed, m4);
 
-    // Doppel-Laubkrone pro Baum für dichten, organischen Odenwald-Look
-    const ci = placed % 3;
-    pos.copy(n).multiplyScalar(R + h + 1.65 * s);
-    sc.set(s * (1.15 + Rnd() * 0.35), s * (0.82 + Rnd() * 0.28), s * (1.15 + Rnd() * 0.35));
-    m4.compose(pos, q, sc);
-    if(crownIdx[ci] < nTrees) crownIMs[ci].setMatrixAt(crownIdx[ci]++, m4);
+    // 3-stufige organische Laub-Cluster pro Baum für dichten, strukturierten Odenwald-Look
+    const tAxis = new V3(1, 0, 0).cross(n);
+    if(tAxis.lengthSq() < 0.01) tAxis.set(0, 0, 1).cross(n);
+    tAxis.normalize();
+    const bAxis = new V3().crossVectors(n, tAxis).normalize();
+    const clusters = [
+      [0, 0, 1.45, 1.05, 0.78, placed % 3],
+      [0.48, 0.32, 1.95, 0.76, 0.68, (placed + 1) % 3],
+      [-0.42, -0.28, 1.85, 0.72, 0.64, (placed + 2) % 3]
+    ];
+    for(const [ox, oz, oy, sx, sy, ci] of clusters){
+      pos.copy(n).multiplyScalar(R + h + oy * s)
+        .addScaledVector(tAxis, ox * s)
+        .addScaledVector(bAxis, oz * s);
+      sc.set(s * (sx + Rnd() * 0.22), s * (sy + Rnd() * 0.18), s * (sx + Rnd() * 0.22));
+      m4.compose(pos, q, sc);
+      if(crownIdx[ci] < nTrees * 3) crownIMs[ci].setMatrixAt(crownIdx[ci]++, m4);
+    }
     placed++;
   }
   trunkIM.count = placed;

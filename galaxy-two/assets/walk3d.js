@@ -353,10 +353,159 @@ function buildAlisha3D(){
   };
 }
 
+const HERO_PALETTES = {
+  alisha: { skin:'#5c3317', hair:'#111318', top:'#1e3a5f', trim:'#38bdf8', gold:'#f5c451', pants:'#1e293b', shoe:'#f8fafc', style:'alisha', scale:0.93 },
+  leo:    { skin:'#e2b48d', hair:'#b45309', top:'#d4a23a', trim:'#fef08a', gold:'#f5c451', pants:'#334155', shoe:'#451a03', style:'knight', scale:1.04 },
+  simon:  { skin:'#dfb089', hair:'#292524', top:'#0f4c5c', trim:'#7fe7ff', gold:'#38bdf8', pants:'#1e293b', shoe:'#0f172a', style:'director', scale:1.03 },
+  doris:  { skin:'#e8be9a', hair:'#d97706', top:'#f5c451', trim:'#fffbeb', gold:'#fde68a', pants:'#475569', shoe:'#78350f', style:'flowing', scale:0.98 },
+  lara:   { skin:'#e0b08a', hair:'#1c1917', top:'#be123c', trim:'#fda4af', gold:'#f5c451', pants:'#1e293b', shoe:'#0f172a', style:'ponytail', scale:0.99 },
+  tek:    { skin:'#d8a882', hair:'#1e293b', top:'#0369a1', trim:'#6fd3ff', gold:'#38bdf8', pants:'#1f2937', shoe:'#334155', style:'short', scale:1.02 },
+  mira:   { skin:'#e5ba96', hair:'#581c87', top:'#9333ea', trim:'#f0abfc', gold:'#fde68a', pants:'#312e81', shoe:'#4c1d95', style:'flowing', scale:0.98 },
+  bit:    { skin:'#94a3b8', hair:'#38bdf8', top:'#1e293b', trim:'#5fe3ff', gold:'#38bdf8', pants:'#0f172a', shoe:'#38bdf8', style:'visor', scale:0.9 }
+};
+
+function buildArticulatedHero(id){
+  const pal = HERO_PALETTES[id] || HERO_PALETTES.alisha;
+  const root = new THREE.Group();
+  const skinM = mat(pal.skin, { roughness: 0.56, metalness: 0.04 });
+  const hairM = mat(pal.hair, { roughness: 0.78, metalness: 0.06 });
+  const topM = mat(pal.top, { roughness: 0.52, metalness: 0.14 });
+  const trimM = mat(pal.trim, { roughness: 0.35, emissive: pal.trim, emissiveIntensity: 0.35 });
+  const goldM = mat(pal.gold, { metalness: 0.82, roughness: 0.22 });
+  const pantM = mat(pal.pants, { roughness: 0.68, metalness: 0.08 });
+  const shoeM = mat(pal.shoe, { roughness: 0.42, metalness: 0.12 });
+  const darkM = mat('#0f172a', { roughness: 0.25 });
+
+  // Weicher geerdeter Kontaktschatten
+  const shadow = new THREE.Mesh(
+    new THREE.CircleGeometry(0.46, 20),
+    new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.32, depthWrite: false })
+  );
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.03; root.add(shadow);
+
+  // Becken / Hüfte (Hierarchie-Wurzel)
+  const pelvis = new THREE.Group(); pelvis.position.y = 0.94; root.add(pelvis);
+  const hipMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.14, 4, 12), pantM);
+  hipMesh.rotation.z = Math.PI / 2; pelvis.add(hipMesh);
+  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.22, 0.07, 14), goldM);
+  belt.position.y = 0.06; pelvis.add(belt);
+
+  // Oberkörper (Torso mit Jacke/Hoodie, Kragen, Akzent-Streifen)
+  const torso = new THREE.Group(); torso.position.y = 0.08; pelvis.add(torso);
+  const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.19, 0.56, 14), topM);
+  chest.scale.set(1.08, 1, 0.78); chest.position.y = 0.28; torso.add(chest);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.042, 8, 18), topM);
+  collar.rotation.x = Math.PI / 2; collar.position.y = 0.56; torso.add(collar);
+  const zip = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.48, 0.04), trimM);
+  zip.position.set(0, 0.28, 0.175); torso.add(zip);
+  if(pal.style === 'alisha'){
+    const chain = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.018, 6, 18), goldM);
+    chain.position.set(0, 0.44, 0.14); chain.rotation.x = 0.4; torso.add(chain);
+    const phones = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.032, 8, 18), trimM);
+    phones.rotation.x = Math.PI / 2; phones.position.y = 0.58; torso.add(phones);
+  }
+
+  // Hals + geformter Kopf mit Augen, Brauen, Lächeln & Frisur
+  const headGrp = new THREE.Group(); headGrp.position.y = 0.62; torso.add(headGrp);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.085, 0.12, 10), skinM);
+  neck.position.y = 0.04; headGrp.add(neck);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.205, 16, 14), skinM);
+  head.scale.set(0.95, 1.04, 0.96); head.position.y = 0.24; headGrp.add(head);
+
+  // Augen + Glanzpunkt + Brauen + Lächeln
+  for(const s of [-1, 1]){
+    const eyeW = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), mat('#ffffff', { roughness: 0.15 }));
+    eyeW.position.set(s * 0.068, 0.255, 0.175); headGrp.add(eyeW);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), darkM);
+    pupil.position.set(s * 0.068, 0.255, 0.198); headGrp.add(pupil);
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.014, 0.018), hairM);
+    brow.position.set(s * 0.068, 0.305, 0.185); headGrp.add(brow);
+  }
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.009, 6, 12, Math.PI), mat('#7c2d12'));
+  smile.rotation.z = Math.PI; smile.position.set(0, 0.185, 0.188); headGrp.add(smile);
+
+  // Frisur
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.214, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), hairM);
+  cap.position.set(0, 0.26, -0.02); headGrp.add(cap);
+  if(pal.style === 'alisha'){
+    for(const s of [-1, 1]){
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(0.155, 14, 12), hairM);
+      puff.position.set(s * 0.22, 0.41, -0.03); headGrp.add(puff);
+      const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.018, 6, 14), goldM);
+      cuff.position.set(s * 0.175, 0.365, -0.03); cuff.rotation.y = Math.PI / 2; headGrp.add(cuff);
+    }
+  } else if(pal.style === 'flowing'){
+    const back = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.24, 4, 10), hairM);
+    back.position.set(0, 0.16, -0.14); headGrp.add(back);
+  } else if(pal.style === 'knight'){
+    const crest = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.28), goldM);
+    crest.position.set(0, 0.47, 0); headGrp.add(crest);
+  }
+
+  // Artikulierter linker & rechter Arm (Schulter -> Oberarm -> Ellbogen -> Unterarm -> Hand)
+  const arms = [];
+  for(const s of [-1, 1]){
+    const sh = new THREE.Group(); sh.position.set(s * 0.29, 0.5, 0); torso.add(sh);
+    const uArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.068, 0.22, 4, 10), topM);
+    uArm.position.y = -0.14; sh.add(uArm);
+    const elbow = new THREE.Group(); elbow.position.y = -0.28; sh.add(elbow);
+    const fArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.058, 0.2, 4, 10), topM);
+    fArm.position.y = -0.12; elbow.add(fArm);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.056, 10, 8), skinM);
+    hand.position.y = -0.26; elbow.add(hand);
+    if(s === 1 && pal.style === 'alisha'){
+      const mic = new THREE.Group();
+      const mh = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.018, 0.2, 8), darkM);
+      const mHead = new THREE.Mesh(new THREE.SphereGeometry(0.046, 10, 8), mat('#e2e8f0', { metalness: 0.85, emissive: '#38bdf8', emissiveIntensity: 0.45 }));
+      mHead.position.y = 0.11; mic.add(mh, mHead);
+      mic.position.set(0, -0.26, 0.09); mic.rotation.x = Math.PI / 2.3; elbow.add(mic);
+    }
+    arms.push({ sh, elbow });
+  }
+
+  // Artikuliertes linkes & rechtes Bein (Hüfte -> Oberschenkel -> Knie -> Schienbein -> geformter Sneaker/Stiefel)
+  const legs = [];
+  for(const s of [-1, 1]){
+    const hip = new THREE.Group(); hip.position.set(s * 0.12, -0.02, 0); pelvis.add(hip);
+    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.088, 0.3, 4, 10), pantM);
+    thigh.position.y = -0.2; hip.add(thigh);
+    const knee = new THREE.Group(); knee.position.y = -0.42; hip.add(knee);
+    const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.3, 4, 10), pantM);
+    shin.position.y = -0.2; knee.add(shin);
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.11, 0.29), shoeM);
+    foot.position.set(0, -0.42, 0.06); knee.add(foot);
+    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.038, 0.3), trimM);
+    sole.position.set(0, -0.465, 0.06); knee.add(sole);
+    legs.push({ hip, knee });
+  }
+
+  root.scale.setScalar(pal.scale);
+  return {
+    root,
+    animate(mode, phase){
+      const isRap = rapOn && id === 'alisha';
+      const walk = mode === 'walk';
+      const s = Math.sin(phase), c = Math.cos(phase);
+      // Natürlicher Hüft-Bob & Oberkörper-Gegendrehung
+      pelvis.position.y = 0.94 + (isRap ? Math.abs(Math.sin(phase * 1.4)) * 0.12 : walk ? Math.abs(s) * 0.075 : Math.sin(phase) * 0.018);
+      torso.rotation.y = walk ? s * 0.12 : Math.sin(phase * 0.7) * 0.03;
+      torso.rotation.x = walk ? 0.08 : (isRap ? 0.1 : 0);
+      headGrp.rotation.x = isRap ? Math.sin(phase * 2.2) * 0.14 : Math.sin(phase * 0.8) * 0.03;
+      // Echte Knie- & Ellbogenbeugung beim Gehen
+      legs[0].hip.rotation.x = walk ? s * 0.62 : 0;
+      legs[1].hip.rotation.x = walk ? -s * 0.62 : 0;
+      legs[0].knee.rotation.x = walk ? Math.max(0, -c * 0.78) : 0.04;
+      legs[1].knee.rotation.x = walk ? Math.max(0, c * 0.78) : 0.04;
+      arms[0].sh.rotation.x = isRap ? -0.85 + Math.sin(phase * 2.2) * 0.45 : walk ? -s * 0.52 : 0.05;
+      arms[1].sh.rotation.x = isRap ? -1.35 + Math.sin(phase * 1.6) * 0.22 : walk ? s * 0.52 : -0.05;
+      arms[0].elbow.rotation.x = isRap ? -0.75 : walk ? -0.35 - Math.max(0, s * 0.38) : -0.18;
+      arms[1].elbow.rotation.x = isRap ? -0.95 : walk ? -0.35 - Math.max(0, -s * 0.38) : -0.18;
+    }
+  };
+}
+
 function makeHeroModel(id){
-  if(id === 'alisha') return buildAlisha3D();
-  const b = buildHero(id);
-  return { root: b.root || b, animate: b.animate || null };
+  return buildArticulatedHero(id);
 }
 
 // ---------- Prozeduraler Web-Audio Boom-Bap Hip-Hop Beat + Freestyle-Bars für Alisha ----------
@@ -1263,9 +1412,9 @@ function tick(now){
 
   // Third-Person-Kamera (Open-World-Aussichtswinkel: Held leicht links-mittig, Alte Brücke, Neckar & Schloss komplett frei!)
   const camRightVec = new V3().crossVectors(S.camFwd, S.up).normalize();
-  const camUpOff = S.isEarth ? 4.35 : 5.2;
-  const camBackOff = S.isEarth ? -8.6 : -11.8;
-  const camSideOff = S.isEarth ? 1.55 : 0;
+  const camUpOff = S.isEarth ? 3.85 : 5.2;
+  const camBackOff = S.isEarth ? -7.6 : -11.8;
+  const camSideOff = S.isEarth ? 2.65 : 0;
   const camTargetPos = S.player.position.clone()
     .addScaledVector(S.up, camUpOff)
     .addScaledVector(S.camFwd, camBackOff)
@@ -1275,7 +1424,7 @@ function tick(now){
   const lookAtPt = S.player.position.clone()
     .addScaledVector(S.up, S.isEarth ? 0.55 : 1.8)
     .addScaledVector(S.camFwd, S.isEarth ? 28 : 12)
-    .addScaledVector(camRightVec, S.isEarth ? 1.85 : 0);
+    .addScaledVector(camRightVec, S.isEarth ? 2.95 : 0);
   camera.lookAt(lookAtPt);
   if(S.heidelbergWorld && S.heidelbergWorld.update) S.heidelbergWorld.update(now * 0.001, dt);
 
@@ -1428,9 +1577,9 @@ function enter(p, o){
     // Kamera sofort sauber positionieren
     updatePlayerTransform();
     const initR = new V3().crossVectors(S.camFwd, S.up).normalize();
-    camera.position.copy(S.player.position).addScaledVector(S.up, S.isEarth ? 4.35 : 5.2).addScaledVector(S.camFwd, S.isEarth ? -8.6 : -11.8).addScaledVector(initR, S.isEarth ? 1.55 : 0);
+    camera.position.copy(S.player.position).addScaledVector(S.up, S.isEarth ? 3.85 : 5.2).addScaledVector(S.camFwd, S.isEarth ? -7.6 : -11.8).addScaledVector(initR, S.isEarth ? 2.65 : 0);
     camera.up.copy(S.up);
-    camera.lookAt(S.player.position.clone().addScaledVector(S.up, S.isEarth ? 0.55 : 1.8).addScaledVector(S.camFwd, S.isEarth ? 28 : 12).addScaledVector(initR, S.isEarth ? 1.85 : 0));
+    camera.lookAt(S.player.position.clone().addScaledVector(S.up, S.isEarth ? 0.55 : 1.8).addScaledVector(S.camFwd, S.isEarth ? 28 : 12).addScaledVector(initR, S.isEarth ? 2.95 : 0));
     const tb = $('#w3TalkBtn');
     if(tb) tb.hidden = !(S.dialogues && S.dialogues.length);
     const pb = $('#w3Power'); if(pb) pb.innerHTML = S.heroId === 'alisha' ? '🎤<small>Rap</small>' : '✨<small>Power</small>';
@@ -1493,6 +1642,7 @@ window.GalaxyWalk3D = {
   },
   enter, exit, showChoice2D, openCampMenu, hideChoice, pickHero,
   get active(){ return active; },
+  openCoachDialogue(){ if(S.dialogues && S.dialogues.length){ openDialogue(S.dialogues[0]); } },
   HEROES,
   get state(){
     return S ? {
