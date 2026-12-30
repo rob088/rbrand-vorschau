@@ -480,3 +480,15 @@ try {
     });
   }
 } catch(e){}
+
+// Dezenter Buch-Planet im Start-Sonnensystem: öffnet nur auf Antippen das bestehende Info-Panel.
+(function(){
+const home=(window.GALAXIES||[]).find(g=>g.id==='sonnensystem');
+if(!home||home.planets.some(p=>p.infoOnly))return;
+const desc='WORK 2030 – Vom Cockpit in die Freiheit. Finde deinen Engpass mit dem kostenlosen Engpass-Scanner und hol dir das Buch.';
+home.planets.push({
+ name:'Work 2030',color:'#f5c451',color2:'#ffe9b0',desc,infoOnly:true,
+ initialAngle:1.4,initialY:160,
+ stations:[{title:'Work 2030',text:desc,link:'https://rob088.github.io/engpass-scanner/'}]
+});
+})();

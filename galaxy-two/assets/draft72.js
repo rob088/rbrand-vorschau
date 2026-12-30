@@ -10,6 +10,7 @@ function toast(t){const el=$('#toast');if(!el)return;el.textContent=t;el.style.o
 // ---------- Doppelklick-Schnellflug ----------
 function warpTo(kind,ref){
  const g=G();if(!g)return;
+ if(kind==='planet'&&ref.infoOnly){g.flyToPlanet(ref);return;}
  if(kind==='planet'){g.flyToPlanet(ref);}else{g.flyToGalaxy(ref);}
  if(reduce){
   // reduzierte Bewegung: ohne schnellen Flug direkt ans Ziel setzen
@@ -34,6 +35,7 @@ function nearestLabel(x,y,maxD){
 let locked=null;
 function rawTarget(e){
  let el=e.target&&e.target.closest&&e.target.closest('.plabel');
+ if(!el&&e.target&&e.target.id==='sky'){const hit=G().planets.find(p=>p.infoOnly&&p.screen&&Math.hypot(e.clientX-p.screen.x,e.clientY-p.screen.y)<=Math.max(22,p.screen.r*1.3));if(hit)return {kind:'planet',ref:hit};}
  if(!el&&e.target&&e.target.id==='sky')el=nearestLabel(e.clientX,e.clientY,170);
  return labelTarget(el);
 }
@@ -50,6 +52,7 @@ document.addEventListener('dblclick',e=>{
  const g=G();if(!g||g.mode!=='space'||g.setupOpen)return;
  if(e.target.closest&&e.target.closest('.panel,#setup,#seekBar,#aiChat,#gdomPanel,button:not(.plabel),nav,header,input'))return;
  let el=e.target.closest&&e.target.closest('.plabel');
+ if(!el&&e.target.id==='sky'){const hit=g.planets.find(p=>p.infoOnly&&p.screen&&Math.hypot(e.clientX-p.screen.x,e.clientY-p.screen.y)<=Math.max(22,p.screen.r*1.3));if(hit){e.preventDefault();g.flyToPlanet(hit);return;}}
  if(!el&&e.target.id==='sky')el=nearestLabel(e.clientX,e.clientY,170);
  let t=labelTarget(el);
  if(locked&&performance.now()-locked.t<900){t=locked.target;if(locked.second){locked=null;return;}locked=null;} // gesperrtes Ziel vom ersten Klick (schon beim zweiten pointerdown ausgeführt)
@@ -66,6 +69,7 @@ const sky=$('#sky');
 if(sky)sky.addEventListener('pointerup',e=>{
  if(e.pointerType!=='touch')return;const now=performance.now();
  if(now-lastTap<340&&Math.hypot(e.clientX-lastX,e.clientY-lastY)<30){lastTap=0;const g=G();if(!g||g.mode!=='space')return;
+  const hit=g.planets.find(p=>p.infoOnly&&p.screen&&Math.hypot(e.clientX-p.screen.x,e.clientY-p.screen.y)<=Math.max(22,p.screen.r*1.3));if(hit){g.flyToPlanet(hit);return;}
   const el=nearestLabel(e.clientX,e.clientY,170)||nearestLabel(e.clientX,e.clientY,1e9);const t=labelTarget(el);if(t)warpTo(t.kind,t.ref);return;}
  lastTap=now;lastX=e.clientX;lastY=e.clientY;});
 

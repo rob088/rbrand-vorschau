@@ -43,6 +43,7 @@ function go(it){
  pendingStation=it.kind==='station'?{planet:it.planet,i:it.station}:null;
  if(g.mode==='surface'&&g.currentPlanet===it.planet){if(pendingStation)applyPending();return;}
  g.flyToPlanet(it.planet);
+ if(it.kind==='planet'&&it.planet.infoOnly){pendingStation=null;return;}
  toast((it.kind==='galaxy'?'Autopilot zur Galaxie '+it.label:'Autopilot: '+it.planet.name)+' – Landung folgt automatisch');
 }
 function applyPending(){
