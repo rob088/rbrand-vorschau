@@ -270,9 +270,9 @@ export function createVoyage(canvas, options = {}){
     mode = id === "earth" ? "descent" : (id === "flight" ? "flight" : (id === "roads" || id === "l5" || id === "venus" ? "view" : "play"));
     flightT = 0;
     phaseStart = performance.now();
-    if(id === "home"){ player.x = 0; player.z = 2; yaw = Math.PI; }
+    if(id === "home"){ player.x = 0; player.z = 0.4; yaw = 0; cam.set(0, 3.2, -3.6); look.set(0, 1.3, 0.4); }
     if(id === "city"){ player.x = 0; player.z = 42; yaw = Math.PI; cam.set(0, 8, 52); look.set(0, 1.5, 36); }
-    if(id === "moon"){ player.x = 0; player.z = -112; yaw = Math.PI; moonStep = Math.max(moonStep, 1); }
+    if(id === "moon"){ player.x = 2.4; player.z = -108; yaw = Math.PI; moonStep = 3; cam.set(6, 5.2, -100); look.set(0, 1.6, -118); }
     if(id === "roads"){ cam.set(8, 6, -142); look.set(0, 1.5, -162); }
     if(id === "l5"){ cam.set(12, 6, -188); look.set(0, 2, -200); }
     if(id === "venus"){ cam.set(8, 10, -220); look.set(0, 3, -240); }
@@ -362,8 +362,13 @@ export function createVoyage(canvas, options = {}){
     limbs.legL.rotation.x = -swing;
     limbs.legR.rotation.x = swing;
     const narrow = innerWidth < 700;
-    const back = (MISSIONS[mission] === "city" ? 7 : 4.2) + (narrow ? 2.2 : 0);
-    const goal = new THREE.Vector3(player.x - Math.sin(yaw) * back, (MISSIONS[mission] === "city" ? 4.2 : 2.8) + (narrow ? 1.2 : 0), player.z - Math.cos(yaw) * back);
+    const back = (MISSIONS[mission] === "city" ? 7 : 3.4) + (narrow ? 1.4 : 0);
+    const goal = new THREE.Vector3(player.x - Math.sin(yaw) * back, (MISSIONS[mission] === "city" ? 4.2 : 2.6) + (narrow ? 0.8 : 0), player.z - Math.cos(yaw) * back);
+    if(MISSIONS[mission] === "home"){
+      goal.x = Math.max(-5.6, Math.min(5.6, goal.x));
+      goal.z = Math.max(-5.1, Math.min(5.1, goal.z));
+      goal.y = Math.min(goal.y, 3.4);
+    }
     const aim = new THREE.Vector3(player.x, 1.3, player.z);
     cam.lerp(goal, 0.08);
     look.lerp(aim, 0.12);
