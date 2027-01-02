@@ -2,7 +2,7 @@
 // Steuerung wie Free Flight: WASD/Pfeile, Joystick, E landen/reden, T abheben, V Ansicht.
 'use strict';
 const REDUCED_W=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BUILD='Build 2026-12-19 · Galaxy Two v7.3 · Sonnensystem & Erde';
+const BUILD='Build 2027-01-02 · Galaxy Two v7.4 · VR/AR';
 const $=s=>document.querySelector(s);
 const canvas=$('#sky'),ctx=canvas.getContext('2d');
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -969,7 +969,8 @@ body.innerHTML=`<h2>So geht Galaxy Two</h2>
 <li><b>Landen:</b> Planet antippen oder nah heranfliegen, dann E oder LAND. Du kannst auf jedem Planeten landen.</li>
 <li><b>Rumlaufen:</b> Auf der Oberfläche laufen, rennen (Shift), springen (Space), Fähigkeit (Q), Charakter wechseln (H), abheben (T). Du läufst frei in alle Richtungen über den Planeten, die Kamera folgt dir.</li>
 <li><b>Entdecken:</b> Jeder Planet hat sechs Stationen – hingehen, antippen oder E drücken: Tools, Coachings, Formate und Angebote entdecken und Anfrage kopieren.</li>
-<li><b>Internet-Galaxien:</b> Neu dabei sind YouTube (rot), Wikipedia (weiß-schwarz), Alphabet/Google (bunt), Apple (weiß-neonblau mit Apfel-Sonne), Hüter des Lichts, GitHub, Spotify, Instagram, Amazon und Netflix. Auf Pages- und Docs-Planeten kannst du lokal Dokumente erstellen, echte Dienste öffnen sich nur per Tap.</li></ol>
+<li><b>Internet-Galaxien:</b> Neu dabei sind YouTube (rot), Wikipedia (weiß-schwarz), Alphabet/Google (bunt), Apple (weiß-neonblau mit Apfel-Sonne), Hüter des Lichts, GitHub, Spotify, Instagram, Amazon und Netflix. Auf Pages- und Docs-Planeten kannst du lokal Dokumente erstellen, echte Dienste öffnen sich nur per Tap.</li>
+<li><b>VR/AR:</b> Wenn dein Gerät WebXR kann, erscheint „In VR/AR ansehen“. In VR stehst du als Charakter in der Galaxie und fliegst das Schiff. In AR stellst du eine Miniatur in den Raum. Auf dem iPhone ohne WebXR-AR gibt es „Im Raum umsehen“.</li></ol>
 <p class="sub">${curChar().name} startet ins Raumschiff. Musik gibt es oben über 🎵 oder Taste M, deine Crew wartet an Bord (⌂) und bleibt im Schiff.</p>
 <div class="setupBtns"><button type="button" id="setupBack">Zurück</button><button type="button" class="primary" id="setupStart">Start ins Raumschiff</button></div>`;
 $('#setupBack').onclick=()=>{setupStep=1;renderSetup();};
@@ -993,6 +994,9 @@ if(document.hidden){rafOn=false;return;}
 requestAnimationFrame(frame);rafOn=true;
 acc+=now-last;last=now;
 const frameMs=lite?33:16;if(acc<frameMs)return;const dt=Math.min(acc/1000,0.09);acc=0;
+if(window.GalaxyXR&&window.GalaxyXR.active){
+for(const p of planets){p.angle+=p.orbitSpeed*dt;placePlanet(p);}
+return;}
 let nearDist=Infinity;
 if(mode==='space'){nearDist=updateSpace(dt);drawSpace();if(autoLand&&nearPlanet===autoLand&&!setupOpen){const ap=autoLand;autoLand=null;startLanding(ap);}}
 else if(mode==='landing'){

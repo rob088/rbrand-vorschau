@@ -197,6 +197,11 @@ function resize(){
 function tick(now){
   raf = requestAnimationFrame(tick);
   if(document.hidden) return;
+  if(window.GalaxyXR && window.GalaxyXR.active){
+    const hide = $('#ship3dCanvas');
+    if(hide) hide.style.display = 'none';
+    return;
+  }
   const gApi = window.__GALAXY;
   const cv = $('#ship3dCanvas');
   if(!gApi || !cv || !renderer) return;
