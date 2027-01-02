@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
+  <title id="t">Venus X Earth Living</title>
+  <desc id="d">Illustration: Wolkenstadt über der Venus, mit schwebender Plattform und Ballon.</desc>
+  <defs>
+    <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2414"/><stop offset="1" stop-color="#c4783a"/></linearGradient>
+  </defs>
+  <rect width="960" height="420" fill="url(#v)"/>
+  <ellipse cx="200" cy="150" rx="160" ry="36" fill="#e0c07a" opacity=".35"/>
+  <ellipse cx="700" cy="120" rx="190" ry="40" fill="#f0d7a2" opacity=".28"/>
+  <ellipse cx="480" cy="250" rx="220" ry="28" fill="#f4f0e6"/>
+  <rect x="470" y="248" width="220" height="8" fill="#d4b36a"/>
+  <path d="M560 248 a48 48 0 0 1 96 0 Z" fill="#fff6dc" opacity=".9"/>
+  <ellipse cx="300" cy="168" rx="54" ry="70" fill="#f4f0e6" opacity=".9"/>
+  <path d="M300 238 L300 250" stroke="#d4b36a" stroke-width="3"/>
+  <circle cx="300" cy="168" r="16" fill="none" stroke="#d4b36a" stroke-width="3"/>
+  <text x="48" y="64" fill="#fff1c9" font-family="Palatino, serif" font-size="32">Venus X Earth Living</text>
+  <text x="48" y="98" fill="#fff1c9" font-family="Palatino, serif" font-size="18">Wolkenstadt · Fernziel</text>
+</svg>

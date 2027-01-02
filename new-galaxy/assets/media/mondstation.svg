@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
+  <title id="t">Mondstation am Südpol</title>
+  <desc id="d">Illustration: sonniger Kraterrand, dunkler Krater mit Eis, Kuppel und Solarflächen.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b14"/><stop offset="1" stop-color="#1a2438"/></linearGradient>
+    <radialGradient id="sun" cx="78%" cy="22%" r="28%"><stop offset="0" stop-color="#fff1c9"/><stop offset="1" stop-color="#fff1c9" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="960" height="420" fill="url(#sky)"/>
+  <rect width="960" height="420" fill="url(#sun)"/>
+  <circle cx="760" cy="78" r="28" fill="#fff6dc"/>
+  <path d="M0 250 C160 210 280 280 430 240 C590 196 740 250 960 220 L960 420 L0 420 Z" fill="#8d8680"/>
+  <path d="M0 300 C180 270 320 330 500 290 C680 250 800 310 960 280 L960 420 L0 420 Z" fill="#5c5854"/>
+  <ellipse cx="250" cy="318" rx="150" ry="42" fill="#1a1c22"/>
+  <ellipse cx="250" cy="322" rx="90" ry="18" fill="#d7eef6" opacity=".85"/>
+  <rect x="470" y="214" width="86" height="10" rx="2" fill="#d4b36a"/>
+  <rect x="568" y="214" width="86" height="10" rx="2" fill="#d4b36a"/>
+  <path d="M620 250 a54 54 0 0 1 108 0 Z" fill="#f4f0e6" opacity=".92"/>
+  <rect x="612" y="248" width="124" height="10" rx="3" fill="#d4b36a"/>
+  <text x="48" y="64" fill="#fff1c9" font-family="Palatino, serif" font-size="32">Mondstation</text>
+  <text x="48" y="98" fill="#e4c98a" font-family="Palatino, serif" font-size="18">Südpol · Kraterrand im Licht · Eis im Schatten</text>
+</svg>

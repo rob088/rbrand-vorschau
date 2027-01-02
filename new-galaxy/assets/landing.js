@@ -54,9 +54,7 @@ const COPY = {
     issues: "GitHub Issues",
     discussions: "GitHub Discussions",
     contrib: "CONTRIBUTING.md",
-    draft: "Entwurf. Nicht veröffentlicht, bis Robin Brandt es freigibt.",
     ai: "KI-generiert",
-    slot: "Bild folgt",
     video: "Video abspielen"
   },
   en: {
@@ -112,9 +110,7 @@ const COPY = {
     issues: "GitHub Issues",
     discussions: "GitHub Discussions",
     contrib: "CONTRIBUTING.md",
-    draft: "Draft. Not published until Robin Brandt releases it.",
     ai: "AI-generated",
-    slot: "Image pending",
     video: "Play video"
   }
 };
@@ -308,32 +304,15 @@ function renderBuild(){
 function bindMedia(){
   document.querySelectorAll("[data-media]").forEach(fig => {
     const file = fig.dataset.media;
-    const slot = fig.querySelector(".slot");
-    if(file.endsWith(".mp4")){
-      const video = fig.querySelector("video");
-      const btn = fig.querySelector("button");
-      if(fig.dataset.poster) video.poster = "assets/media/" + fig.dataset.poster;
-      fetch("assets/media/" + file, { method: "HEAD" }).then(r => {
-        if(!r.ok) return;
-        slot.hidden = true;
-        btn.hidden = false;
-        if(fig.dataset.poster){
-          video.hidden = false;
-        }
-      }).catch(() => {});
-      btn.addEventListener("click", () => {
-        video.hidden = false;
-        video.muted = true;
-        video.src = "assets/media/" + file;
-        video.play();
-        btn.hidden = true;
-      });
-      return;
-    }
-    const img = fig.querySelector("img");
-    img.addEventListener("load", () => { img.hidden = false; slot.hidden = true; });
-    img.addEventListener("error", () => { img.hidden = true; slot.hidden = false; });
-    img.src = "assets/media/" + file;
+    if(!file.endsWith(".mp4")) return;
+    const video = fig.querySelector("video");
+    const btn = fig.querySelector("button");
+    btn.addEventListener("click", () => {
+      video.muted = true;
+      video.src = "assets/media/" + file;
+      video.play();
+      btn.hidden = true;
+    });
   });
 }
 
