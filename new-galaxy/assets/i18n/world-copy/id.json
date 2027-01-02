@@ -1,0 +1,786 @@
+{
+  "content.DISTRICTS.0": {
+    "name": "Agora Kubah",
+    "kicker": "Pusat",
+    "title": "Hak dasar dan kedudukan setara",
+    "body": "Di Agora Kubah semua orang bertemu sebagai setara. Hak dasar berlaku tanpa pengecualian: martabat, kebebasan, dan partisipasi. Tidak ada yang berdiri di atas yang lain, dan tidak ada yang tetap tak terlihat. Di sinilah Dunia Baru dimulai sebagai kehidupan publik bersama. Ruang itu terang, terbuka, dan dimaksudkan untuk setiap orang."
+  },
+  "content.DISTRICTS.1": {
+    "name": "Sumber Cahaya",
+    "kicker": "Pendapatan dasar",
+    "title": "Bagaimana pendapatan dasar mengalir",
+    "body": "Pendapatan dasar mengalir melalui kota seperti cahaya: dari sumber bersama kepada setiap orang, tanpa permohonan untuk martabat. Ia menopang hidup agar kerja dapat lahir dari kegembiraan. Aliran di sini adalah gambaran, bukan jalur pembayaran. Bagaimana landasan bersama itu nanti ditanggung tetap menjadi percakapan dan visi."
+  },
+  "content.DISTRICTS.2": {
+    "name": "Pod Hutan",
+    "kicker": "Kerja & penciptaan",
+    "title": "Kerja sukarela",
+    "body": "Di pod kaca di antara pepohonan, orang bekerja karena ingin mencipta. Riset, kerajinan, seni, dan perawatan tetap hidup. Siapa yang beristirahat tidak bernilai lebih rendah. Siapa yang bertindak, bertindak dengan bebas. Di dapur terbuka berdiri medan pendingin yang tenang: pendinginan elektrokalorik, ditandai dengan jelas sebagai visi dan teknologi masa depan."
+  },
+  "content.DISTRICTS.3": {
+    "name": "Halaman Energi",
+    "kicker": "Energi",
+    "title": "Pasokan bersih",
+    "body": "Di tepi kota, reaktor modular kecil menyediakan beban dasar yang tidak bergantung pada cuaca, terpisah dari rumah-rumah. Angin, surya di atap dan agri-PV, penyimpanan, serta mikrogrid di setiap kawasan bergabung, dikoordinasikan oleh kecerdasan pengarah. Energi dapat diakses secara bebas. Angka untuk kota contoh hanya akan berupa perkiraan."
+  },
+  "content.DISTRICTS.4": {
+    "name": "Teras Air",
+    "kicker": "Alam & air",
+    "title": "Kanal, taman, perahu layang",
+    "body": "Kanal membawa perahu layang putih melalui taman dan di bawah lengkung kaca. Air mendinginkan kota, pepohonan menaungi jalan, taman gantung menghubungkan teras. Alam bukan pinggiran; ia adalah pusat kehidupan. Berjalan di sini, Anda mendengar luncuran tenang perahu dan melihat cahaya pirus di dalam air."
+  },
+  "content.DISTRICTS.5": {
+    "name": "Lounge pengisian cepat",
+    "kicker": "Dunia nirkabel",
+    "title": "Parkir sebentar, mobil mengisi daya",
+    "body": "Di jalan jarak jauh terletak zona pengisian cepat nirkabel. Orang parkir beberapa menit di atas alas yang bercahaya, duduk di lounge dengan kursi, tanaman, dan layar, dan mobil mengisi daya tanpa dicolokkan. Energi dapat diakses secara bebas. Di pulau pengisian, ponsel dengan cincin magnet melayang beberapa sentimeter di atas permukaan; kemiringannya dapat diatur."
+  },
+  "content.DISTRICTS.6": {
+    "name": "Produk kami",
+    "kicker": "Langkah pertama",
+    "title": "Di mana pembangunan ulang dimulai",
+    "body": "Dunia Baru dimulai dengan produk My Galaxy: dok pengisian melayang untuk ponsel dan laptop, pendinginan elektrokalorik tanpa gas refrigeran, dan zona pengisian cepat nirkabel untuk mobil. Cable Free Living menempatkan alas pengisian di bawah mesin cuci, peralatan dapur, dan My Fridge. Setiap benda berdiri di sini sebagai objek 3D dengan teks singkat. Tidak ada harga dan tidak ada ajakan untuk membeli."
+  },
+  "content.MANIFEST": {
+    "title": "New Galaxy – Manifesto",
+    "lead": "Pertama dunia ini dibangun ulang: Tahap 1 disebut Dunia Baru. New Galaxy tetap nama keseluruhan. Sebuah visi, bukan undang-undang yang sudah jadi.",
+    "items": [
+      "Semua orang berdiri setara. Martabat berlaku tanpa pengecualian.",
+      "Setiap orang menerima pendapatan dasar tanpa syarat yang menopang hidup.",
+      "Kerja bersifat sukarela. Siapa yang bertindak, bertindak dari kegembiraan, makna, dan tanggung jawab.",
+      "Istirahat, perawatan, dan belajar bernilai, bahkan ketika tidak memiliki harga pasar.",
+      "Kota menyatu dengan alam. Air, taman, dan batu termasuk dalam arsitektur.",
+      "Energi bersih, dekat, dan dapat diakses secara bebas oleh semua orang.",
+      "Di Dunia Baru tidak ada kabel. Tidak ada yang perlu dicolokkan.",
+      "Zona pengisian cepat mengisi kendaraan dalam beberapa menit tanpa kabel. Perangkat melayang di atas dok pengisian.",
+      "Pembangunan ulang dimulai dengan produk kami sendiri: dok pengisian, pendinginan tanpa gas refrigeran, zona pengisian cepat.",
+      "Pendidikan dan penciptaan tetap terbuka bagi setiap orang, sepanjang seluruh hidup.",
+      "Setelah Bumi, New Galaxy membuka pandangan: kota bawah air, planet lain, peta bintang."
+    ]
+  },
+  "content.OCEAN_DISTRICTS.0": {
+    "name": "Kubah kaca",
+    "kicker": "Bawah air",
+    "title": "Kota di dasar laut",
+    "body": "Di bawah laut berdiri kubah kaca berwarna putih dan emas. Cahaya jatuh melalui air; jalan tetap kering dan terang. Kota bawah air adalah Tahap 2: pandangan setelah Bumi dibangun ulang."
+  },
+  "content.OCEAN_DISTRICTS.1": {
+    "name": "Tabung kaca",
+    "kicker": "Hubungan",
+    "title": "Jalan di antara kubah",
+    "body": "Tabung kaca menghubungkan kubah. Kapsul layang meluncur di dalamnya. Orang berjalan terlindungi, melihat karang dan cahaya pirus dari arus."
+  },
+  "content.OCEAN_DISTRICTS.2": {
+    "name": "Taman karang",
+    "kicker": "Kehidupan",
+    "title": "Karang dan alga",
+    "body": "Taman karang dan alga terletak di sekeliling kota. Mereka termasuk arsitektur, bukan pinggiran. Air tetap menjadi habitat."
+  },
+  "content.OCEAN_DISTRICTS.3": {
+    "name": "Pembangkit arus",
+    "kicker": "Energi",
+    "title": "Arus dan panas",
+    "body": "Energi berasal dari arus laut dan panas di dasar. Turbin berputar dengan tenang; sumber panas naik sebagai cahaya. Pasokan dirancang secara nirkabel."
+  },
+  "content.PLANET_DISTRICTS.0": {
+    "name": "Kubah tekanan",
+    "kicker": "Planet lain",
+    "title": "Kota di bawah kaca",
+    "body": "Di planet yang mirip Mars, kota berdiri di bawah kubah tekanan yang besar. Putih, emas, kaca, dan hijau menjaga bahasa visual yang sama seperti di Bumi. Ini adalah pandangan, bukan lokasi pembangunan yang dekat."
+  },
+  "content.PLANET_DISTRICTS.1": {
+    "name": "Landasan pendaratan",
+    "kicker": "Kedatangan",
+    "title": "Wahana antariksa generik",
+    "body": "Landasan pendaratan menerima wahana antariksa generik. Tidak ada merek asing, tidak ada tanda asing. Kedatangan tetap tenang dan publik."
+  },
+  "content.PLANET_DISTRICTS.2": {
+    "name": "Medan perisai",
+    "kicker": "Atmosfer",
+    "title": "Medan energi di atas kubah",
+    "body": "Perisai holografik terhampar di atas kubah tekanan. Ia menahan atmosfer yang dibayangkan dan menunjukkan batas antara kota dan planet."
+  },
+  "content.PRODUCTS.0": {
+    "name": "My Galaxy · Dok pengisian melayang",
+    "text": "Pertama ponsel: ia dipegang dengan tenang di atas pulau magnet dan melayang beberapa sentimeter ke atas sementara cincin cahaya menunjukkan pengisian. Kemiringan yang dapat diatur dan versi laptop adalah langkah berikutnya. Tanpa colokan, tanpa kabel."
+  },
+  "content.PRODUCTS.1": {
+    "name": "Pendinginan elektrokalorik",
+    "text": "Pendinginan keadaan padat tanpa kompresor klasik dan tanpa gas refrigeran. Lapisan tipis mengubah suhu dalam medan listrik dan meneruskan panas. Produk ini dimaksudkan sebagai pengembangan pertama kami sendiri dan tetap ditandai dengan jelas sebagai riset dan visi, bukan sebagai peralatan harian yang sudah jadi."
+  },
+  "content.PRODUCTS.2": {
+    "name": "My Galaxy · Zona pengisian cepat nirkabel",
+    "text": "Di jalan yang lebih besar, mobil parkir beberapa menit di atas alas yang bercahaya dan mengisi daya dengan daya tinggi tanpa kabel. Di sampingnya ada lounge: kursi, tanaman, layar. Pengisian daya tinggi nirkabel telah ditunjukkan di laboratorium; penggunaan sehari-hari diperkirakan dalam 5–10 tahun. Waktu pengisian dibatasi terutama oleh baterai."
+  },
+  "content.ROADMAP": {
+    "title": "Peta jalan",
+    "lead": "Dari Dunia Baru hari ini menuju New Galaxy. Pertama Bumi ini dibangun ulang. Galaksi datang kemudian.",
+    "steps": [
+      {
+        "when": "Dunia Baru hari ini",
+        "title": "Produk pertama",
+        "text": "Dok pengisian melayang, pendinginan elektrokalorik, dan zona pengisian cepat nirkabel. Di sinilah pembangunan ulang menjadi terlihat."
+      },
+      {
+        "when": "Tahun-tahun mendatang",
+        "title": "Tempat-tempat Dunia Baru",
+        "text": "Zona pengisian, pulau pengisian, dan layar interaktif muncul di kota-kota. Energi tetap dapat diakses secara bebas, tanpa kabel dalam kehidupan sehari-hari."
+      },
+      {
+        "when": "Pembangunan ulang Bumi",
+        "title": "Tahap 1 · Dunia Baru",
+        "text": "Kedudukan setara, pendapatan dasar, kerja bebas, energi bersih, dan kota nirkabel. Inilah inti dan pintu masuk."
+      },
+      {
+        "when": "Pandangan",
+        "title": "Kota bawah air",
+        "text": "Kubah kaca di dasar laut, tabung, taman, energi dari arus dan panas."
+      },
+      {
+        "when": "Pandangan",
+        "title": "Kota di planet lain",
+        "text": "Kubah tekanan, medan perisai, dan landasan pendaratan generik."
+      },
+      {
+        "when": "New Galaxy",
+        "title": "Peta bintang",
+        "text": "Beberapa dunia, satu galaksi. Nama keseluruhan tetap New Galaxy. Tahap 2 membuka pandangan melampaui Bumi."
+      }
+    ]
+  },
+  "content.UI": {
+    "skip": "Lewati intro",
+    "enter": "Masuk ke Dunia Baru",
+    "manifesto": "Manifesto",
+    "roadmap": "Peta jalan",
+    "outlook": "Pandangan",
+    "earth": "Dunia Baru",
+    "soundOn": "Suara",
+    "soundOff": "Senyap",
+    "lang": "DE",
+    "quality": "Kualitas",
+    "hintDesk": "WASD berjalan · seret untuk melihat · klik pulau pengisian untuk menempatkan perangkat · seret perangkat untuk memutarnya",
+    "hintTouch": "Joystick berjalan · seret untuk melihat · ketuk pulau untuk menempatkan · seret perangkat untuk memutarnya",
+    "hintMap": "Klik sebuah dunia · komunitas adalah simpul pucat · penggeser waktu mengatur planet",
+    "placePhone": "Tempatkan ponsel",
+    "placeLaptop": "Tempatkan laptop",
+    "close": "Tutup",
+    "loading": "Dunia Baru sedang bangun …",
+    "introLine": "Zaman baru dimulai",
+    "introSub": "New Galaxy · Tahap 1 Dunia Baru",
+    "introPhase": "Pertama dunia ini dibangun ulang",
+    "fallback": "Dunia ini membutuhkan WebGL. Manifesto, peta jalan, dan kawasan tersedia sebagai teks di bawah.",
+    "high": "Tinggi",
+    "mid": "Sedang",
+    "low": "Rendah",
+    "phase1": "Tahap 1 · Dunia Baru",
+    "phase2": "Tahap 2 · New Galaxy",
+    "mapEarth": "Bumi · Dunia Baru",
+    "mapOcean": "Kota bawah air",
+    "mapPlanet": "Planet lain",
+    "mapTitle": "Peta bintang",
+    "mapLead": "Tahap 2 adalah pandangan. Bumi tetap menjadi awal.",
+    "buildMoon": "Bangun stasiun Bulan",
+    "buildPlanet": "Bangun planet",
+    "buildOcean": "Bangun kota bawah air",
+    "travel": "Perjalanan",
+    "resources": "Sumber daya",
+    "space": "Energi di ruang angkasa",
+    "next": "Lanjut",
+    "prev": "Kembali",
+    "grow": "Tampilkan tahap",
+    "page": "Ke halaman"
+  },
+  "galaxy.AMPEL": {
+    "today": "hari ini",
+    "soon": "dalam 10–30 tahun",
+    "vision": "Visi"
+  },
+  "galaxy.BUILD_MOON": {
+    "title": "Bagaimana kami membangun stasiun Bulan",
+    "lead": "Kutub selatan, tepi kawah dalam cahaya, kawah gelap dengan es. New Galaxy adalah visi dan mitra, bukan badan antariksa."
+  },
+  "galaxy.BUILD_MOON.steps.0": {
+    "name": "Pos terdepan robotik",
+    "text": "Robot mendarat, memetakan tepi kawah dan kawah gelap, serta menyiapkan lokasi. Pendaratan robotik di Bulan sudah ada. Pos terdepan yang bertahan di kutub selatan adalah langkah berikutnya, belum kehidupan sehari-hari."
+  },
+  "galaxy.BUILD_MOON.steps.1": {
+    "name": "Energi dan penambangan es",
+    "text": "Surya di tepi kawah, ditambah reaktor kecil. NASA Fission Surface Power menargetkan kelas 40 kW; pertumbuhan bersifat modular. Panas buangan mencairkan es. Perkiraan kasar: pencairan dari sekitar −230 °C membutuhkan sekitar 0.2 kWh per kg air. Elektrolisis menjadi hidrogen dan oksigen membutuhkan kira-kira 5 kWh per kg air. Sistem elektrokalorik tetap menjadi opsi masa depan untuk habitat, bukan untuk pencairan."
+  },
+  "galaxy.BUILD_MOON.steps.2": {
+    "name": "Habitat kru pertama",
+    "text": "Kubah dengan pelindung regolit, dicetak dari debu Bulan, ditambah rumah kaca. Kru pertama dapat hidup terlindungi dengan cara ini. Ini dapat dibayangkan dalam 10–30 tahun, bukan stasiun hari ini."
+  },
+  "galaxy.BUILD_MOON.steps.3": {
+    "name": "Stasiun tetap dan relai",
+    "text": "Stasiun tetap berawak, mengisi kapal dengan hidrogen, dan menjadi relai pertama dalam jaringan energi Bumi–Bulan. Stasiun New Galaxy yang tetap adalah visi. Artemis, ESA, dan ILRS Tiongkok dan Rusia merencanakan stasiun mereka sendiri pada 2030-an."
+  },
+  "galaxy.BUILD_OCEAN": {
+    "title": "Bagaimana kami membangun kota bawah air",
+    "lead": "Kota di dasar laut juga tumbuh secara bertahap. Tekanan, oksigen, dan energi mengikuti fisika air."
+  },
+  "galaxy.BUILD_OCEAN.steps.0": {
+    "name": "Pemilihan lokasi",
+    "text": "Kedalaman, arus, dasar laut, gempa bumi, dan jarak ke pantai diukur. Pemetaan dasar laut mungkin hari ini. Lokasi kota juga membutuhkan hukum, ekologi, dan pasokan yang aman."
+  },
+  "galaxy.BUILD_OCEAN.steps.1": {
+    "name": "Modul tekanan",
+    "text": "Modul tertutup menahan tekanan air. Habitat bawah air kecil dan kapal selam ada hari ini. Modul hunian besar di dasar untuk banyak orang dapat dibayangkan dalam 10–30 tahun; seluruh kota tetap visi."
+  },
+  "galaxy.BUILD_OCEAN.steps.2": {
+    "name": "Energi dari arus dan panas",
+    "text": "Arus laut dapat menggerakkan turbin; perbedaan suhu dapat menambah pasokan. Pembangkit arus ada hari ini sebagai percontohan dan lokasi pesisir. Memberi daya ke kota hanya dari arus dan panas setempat adalah tujuan untuk 10–30 tahun, bukan kehidupan sehari-hari yang sudah jadi."
+  },
+  "galaxy.BUILD_OCEAN.steps.3": {
+    "name": "Oksigen dan air",
+    "text": "Udara pernapasan berasal dari cadangan, elektrolisis, atau lingkaran. Air minum harus didesalinasi atau dibawa dari darat. Untuk habitat kecil ini sudah terpecahkan hari ini. Sebuah kota membutuhkan lingkaran tertutup yang dapat dirawat."
+  },
+  "galaxy.BUILD_OCEAN.steps.4": {
+    "name": "Taman",
+    "text": "Alga dan karang termasuk tempat itu. Tanaman pangan tumbuh di bawah cahaya buatan di dalam modul, karena terlalu sedikit matahari yang mencapai dasar yang dalam. Sistem kecil mungkin hari ini. Taman bawah air besar untuk sebuah kota dapat dibayangkan dalam 10–30 tahun."
+  },
+  "galaxy.BUILD_OCEAN.steps.5": {
+    "name": "Hubungan ke permukaan",
+    "text": "Kapsul, poros, dan kapal menghubungkan dasar dan pantai. Hubungan kecil ada hari ini. Hubungan rutin dan aman untuk banyak orang dapat dibayangkan dalam 10–30 tahun."
+  },
+  "galaxy.BUILD_OCEAN.steps.6": {
+    "name": "Kota",
+    "text": "Kubah, tabung, taman, dan alun-alun publik membentuk kota bawah air. Ini adalah visi. Pertama Bumi dibangun ulang di darat."
+  },
+  "galaxy.BUILD_PLANET": {
+    "title": "Bagaimana kami membangun planet",
+    "lead": "Langkah demi langkah. Fisika nyata tetap menjadi ukuran. Apa yang hari ini fiksi ilmiah ditandai sebagai visi."
+  },
+  "galaxy.BUILD_PLANET.steps.0": {
+    "name": "Eksplorasi",
+    "text": "Wahana dan teleskop memetakan tanah, es, radiasi, dan lokasi pendaratan. Ini terjadi hari ini untuk Bulan dan Mars. Tidak ada pembangunan yang dimulai tanpa peta itu."
+  },
+  "galaxy.BUILD_PLANET.steps.1": {
+    "name": "Pendaratan dan pangkalan",
+    "text": "Sebuah kapal mendarat; pangkalan kecil dengan ruang kedap udara dan tempat perlindungan radiasi muncul. Pendaratan robotik ada hari ini. Pangkalan yang dihuni secara tetap di Bulan atau Mars terletak dalam 10–30 tahun, jika peluncuran, pendaratan, dan pasokan bertahan."
+  },
+  "galaxy.BUILD_PLANET.steps.2": {
+    "name": "Energi",
+    "text": "Pertama tenaga surya, lalu penyimpanan. Untuk malam Bulan dan musim dingin Mars yang berdebu, pangkalan membutuhkan sumber yang tidak bergantung pada cuaca, seperti reaktor kecil. Reaktor permukaan kecil sedang dikembangkan, belum penggunaan sehari-hari."
+  },
+  "galaxy.BUILD_PLANET.steps.3": {
+    "name": "Kubah tekanan dan habitat",
+    "text": "Orang hidup dalam modul tertutup dengan tekanan udara sendiri. Kubah kaca besar di atas seluruh kota adalah visi. Habitat kecil yang sudah diuji datang lebih dulu."
+  },
+  "galaxy.BUILD_PLANET.steps.4": {
+    "name": "Air",
+    "text": "Es air di kutub dan di dalam tanah dapat ditambang, dibersihkan, dan dipecah. Es sudah dikonfirmasi hari ini. Ekonomi air setempat yang andal dapat dibayangkan dalam 10–30 tahun."
+  },
+  "galaxy.BUILD_PLANET.steps.5": {
+    "name": "Atmosfer dan taman",
+    "text": "Taman tumbuh pertama di dalam habitat, dengan cahaya, air, dan lingkaran tertutup. Mengubah seluruh atmosfer planet, terraforming, adalah visi dan bukan langkah dekat dengan fisika hari ini. Mars memiliki massa terlalu kecil dan medan magnet terlalu lemah untuk udara padat yang bertahan tanpa pengisian ulang terus-menerus."
+  },
+  "galaxy.BUILD_PLANET.steps.6": {
+    "name": "Kota",
+    "text": "Pangkalan menjadi kota dengan rumah, bengkel, taman, dan landasan pendaratan. Kota semacam itu di planet lain adalah visi. Dunia Baru di Bumi datang lebih dulu."
+  },
+  "galaxy.BUILD_PLANET.steps.7": {
+    "name": "Jaringan",
+    "text": "Radio, relai, dan data yang tertunda menghubungkan pangkalan, orbit, dan Bumi. Cahaya membutuhkan sekitar 3 hingga 22 menit ke Mars tergantung jarak. Tidak ada percakapan waktu nyata melintasi celah itu. Jaringan padat di antara banyak dunia adalah visi."
+  },
+  "galaxy.COLONY_DISTRICTS.0": {
+    "name": "Masuk",
+    "kicker": "Koloni L5",
+    "title": "Ke dalam silinder",
+    "body": "Koloni di L5 adalah silinder berputar dan tetap menjadi stasiun antara. Putaran menghasilkan sekitar 1 g. Gravitasi berasal dari massa, bukan dari tempat. Nama Bumi Kedua kini milik Venus X Earth Living."
+  },
+  "galaxy.COLONY_DISTRICTS.1": {
+    "name": "Ladang",
+    "kicker": "Lanskap",
+    "title": "Ladang di dinding dalam",
+    "body": "Di dalam terletak lanskap dan ladang. Mereka mengikuti lengkung silinder. Seseorang yang berdiri di sana merasakan putaran sebagai berat."
+  },
+  "galaxy.COLONY_DISTRICTS.2": {
+    "name": "Air",
+    "kicker": "Lingkaran",
+    "title": "Air di dalam silinder",
+    "body": "Air berjalan dalam lingkaran tertutup, dialiri oleh jalur air. Ia adalah air minum, oksigen, pelindung, dan propelan."
+  },
+  "galaxy.COLONY_DISTRICTS.3": {
+    "name": "Kota",
+    "kicker": "New Galaxy",
+    "title": "Kota di atas lengkung",
+    "body": "Kota mengikuti gaya putih, emas, kaca, dan hijau. Pertama koloni berdiri di titik Lagrange Bumi–Bulan L5. Kemudian lebih banyak menyusul di jalan menuju Mars. Penilaian kuning hingga merah: dipahami secara teknis, tetapi usaha konstruksi yang sangat besar, hanya layak dengan sumber daya dari Bulan atau asteroid."
+  },
+  "galaxy.DRIVES.0": {
+    "name": "Kimia",
+    "text": "Roket hari ini. Dorongan tinggi, banyak propelan. Bumi–Bulan sekitar 3 hari. Bumi–Mars pada lintasan hemat sekitar 7 hingga 9 bulan, hanya dalam jendela peluncuran."
+  },
+  "galaxy.DRIVES.1": {
+    "name": "Nuklir-listrik",
+    "text": "Reaktor memberi daya ke pendorong ion atau plasma. Sangat efisien, dorongan rendah. Wahana sudah terbang dengan cara ini. Kapal berawak yang berat membutuhkan daya jauh lebih besar. Waktu tempuh sering berbulan-bulan, bukan berhari-hari. Tidak ada yang lebih cepat dari cahaya."
+  },
+  "galaxy.DRIVES.2": {
+    "name": "Fusi",
+    "text": "Pendorong fusi dapat menggabungkan dorongan tinggi dan efisiensi tinggi. Ia belum dibangun. Setiap waktu tempuh yang disebut akan berupa visi, bukan pengukuran. Fisika tidak mengizinkan penerbangan lebih cepat dari cahaya."
+  },
+  "galaxy.DRIVES.3": {
+    "name": "Layar cahaya",
+    "text": "Cahaya mendorong layar yang besar dan ringan. Layar surya kecil sudah diuji. Layar laser yang kuat untuk perjalanan jauh yang cepat adalah visi. Di dalam tata surya perjalanan tetap lama karena dorongannya kecil."
+  },
+  "galaxy.ENERGY_NET": {
+    "title": "Jalur energi di tata surya",
+    "also": "Jaringan energi surya",
+    "lead": "Setiap planet dan bulan memasok energi yang paling baik dapat disediakannya. Relai orbital meneruskannya dengan laser atau gelombang mikro. Pertama di sistem Bumi–Bulan, lalu langkah demi langkah ke luar. Ini antarplanet. Antargalaksi tetap visi yang jauh.",
+    "honest": "Pada jarak antarplanet setiap berkas menyebar lebar. Itu membutuhkan penerima yang sangat besar dan banyak relai, dan kerugiannya tinggi. Laser lebih cocok untuk jarak jauh daripada gelombang mikro, karena panjang gelombang yang lebih pendek menjaga berkas tetap lebih rapat. Selain itu, energi dapat berjalan sebagai propelan tersimpan: hidrogen atau metana dari es atau CO₂, dengan kapal kargo.",
+    "hint": "Klik sebuah stasiun untuk penjelasan dan penilaian.",
+    "sources": "Difraksi berkas dan sumbernya ada di KONZEPT.md."
+  },
+  "galaxy.ENERGY_NET.stations.0": {
+    "label": "dalam 10–30 tahun",
+    "name": "Bumi–Bulan",
+    "text": "Jaringan dimulai di sini. Bumi dan Bulan cukup dekat sehingga relai dan penerima tetap dapat dibayangkan. Transfer nirkabel kecil sudah ditunjukkan. Jaringan yang memasok pangkalan adalah langkah pembangunan pertama, bukan kehidupan sehari-hari hari ini."
+  },
+  "galaxy.ENERGY_NET.stations.1": {
+    "label": "dalam 10–30 tahun",
+    "name": "Orbit dekat Matahari",
+    "text": "Lebih dekat ke Matahari, iradiasi surya lebih kuat, tanpa malam dan tanpa atmosfer. Stasiun ini memberi makan jaringan dari tenaga surya dan dapat mengisi ulang di perjalanan. Pemanenan adalah fisika hari ini. Meneruskan daya melintasi jarak planet adalah bagian yang sulit."
+  },
+  "galaxy.ENERGY_NET.stations.2": {
+    "label": "Visi",
+    "name": "Venus",
+    "text": "Venus memasok angin. Di lapisan awan, angin bertiup sekitar 100 m/s, dapat dibayangkan untuk turbin balon yang mengambang. Mengirim daya itu ke Bumi adalah visi: berkas menyebar, dan penerima serta relai harus sangat besar."
+  },
+  "galaxy.ENERGY_NET.stations.3": {
+    "label": "Visi",
+    "name": "Relai Venus–Bumi",
+    "text": "Stasiun orbital antara Venus dan Bumi/Bulan. Ia menerima berkas, mengisi ulang dari sumber setempat, dan mengirim lebih jauh. Pada jarak ini kerugiannya tinggi. Laser lebih cocok untuk ini daripada gelombang mikro. Banyak relai semacam itu akan dibutuhkan."
+  },
+  "galaxy.ENERGY_NET.stations.4": {
+    "label": "Visi",
+    "name": "Mars",
+    "text": "Mars juga memasok tenaga surya di permukaan, lebih lemah daripada di Bumi dan dikurangi oleh debu. Hubungan dari Bumi/Bulan ke Mars bersifat antarplanet dan karena itu visi. Secara lokal stasiun dapat mengisi ulang."
+  },
+  "galaxy.ENERGY_NET.stations.5": {
+    "label": "Visi",
+    "name": "Bulan-bulan luar",
+    "text": "Jauh di luar, tenaga surya melemah. Bulan-bulan luar memasok daya reaktor atau daya dari tambatan medan magnet, misalnya di sekitar Jupiter. Membawa daya sejauh itu membutuhkan lebih banyak relai lagi dan tetap visi."
+  },
+  "galaxy.ENERGY_NET.stations.6": {
+    "label": "dalam 10–30 tahun",
+    "name": "Kapal kargo propelan",
+    "text": "Tidak semua energi harus berjalan sebagai berkas. Hidrogen atau metana dari es atau CO₂ menyimpan energi dan dapat dibawa dengan kapal kargo. Ini melengkapi jaringan, terutama di tempat berkas menyebar terlalu lebar."
+  },
+  "galaxy.GALACTIC": {
+    "title": "Galactic Living",
+    "motto": "Kita hidup di seluruh tata surya — ada tempat untuk semua orang.",
+    "lead": "Komunitas bebas di tata surya disebut Galactic Living. Venus X Earth Living tetap nama Bumi kedua dan merupakan salah satu komunitas ini. Orang hidup di sana, membesarkan keluarga, dan berpindah dari stasiun ke stasiun.",
+    "choice": "Siapa yang tidak lagi merasa betah di Mars atau Bulan pindah ke komunitas yang cocok. Setiap komunitas menjalankan penyimpanan energinya sendiri dan menyumbang pada jaringan energi dan air. Nilai inti yang sama berlaku: hak setara, pendapatan dasar, kerja bebas.",
+    "standard": "Di tempat ada sedikit gravitasi, setiap stasiun mencakup kolam galaksi dengan air terjun di bawah kubah kaca. Air datang dari jalur air, berjalan dalam lingkaran tertutup, dan dalam gravitasi rendah jatuh perlahan dalam lengkung lebar. Energi setempat dan komunitas termasuk di dalamnya.",
+    "example": "Nama contoh, bukan permukiman yang sudah diputuskan",
+    "enter": "Masuk ke kolam galaksi"
+  },
+  "galaxy.GALACTIC.nodes.0": {
+    "name": "Bulan Bumi",
+    "example": "Nama contoh: Tepi Kawah",
+    "vibe": "Tenang, dekat Bumi, pandangan panjang ke dunia biru.",
+    "energy": "Surya di tepi kawah, reaktor kecil untuk malam Bulan.",
+    "water": "Es air di kawah kutub yang gelap.",
+    "label": "hijau",
+    "text": "Rumah pertama Galactic Living. Gravitasi sekitar seperenam Bumi, sehingga air kolam jatuh perlahan. Hijau sebagai langkah berikutnya, bukan sebagai kota yang sudah jadi."
+  },
+  "galaxy.GALACTIC.nodes.1": {
+    "name": "Phobos",
+    "example": "Nama contoh: Stickney",
+    "vibe": "Stasiun kecil, Mars memenuhi langit.",
+    "energy": "Surya, kemudian penyimpanan kecil.",
+    "water": "Air pertama datang dari Mars atau sebagai kargo es. Es setempat belum dikonfirmasi.",
+    "label": "kuning",
+    "text": "Studi NASA memperlakukan Phobos sebagai batu loncatan sebelum pendaratan di Mars. Gravitasi sangat rendah, sekitar seperdua ratus Bumi. Kolam di sana hampir tidak masuk akal. Kuning."
+  },
+  "galaxy.GALACTIC.nodes.2": {
+    "name": "Mars",
+    "example": "Nama contoh: Taman Kubah",
+    "vibe": "Tanah merah yang luas, kerja di dalam kubah.",
+    "energy": "Surya dan reaktor kecil, karena debu mengambil Matahari.",
+    "water": "Es di dalam tanah dan di kutub.",
+    "label": "kuning",
+    "text": "Komunitas di bawah kubah tekanan. Siapa yang ingin tinggal, tinggal. Siapa yang pindah mengambil rute ke stasiun berikutnya. Kuning, setelah Bulan."
+  },
+  "galaxy.GALACTIC.nodes.3": {
+    "name": "Venus X Earth Living",
+    "example": "Bumi Kedua",
+    "vibe": "Keluarga, cahaya awan, gravitasi dekat dengan Bumi.",
+    "energy": "Turbin angin balon di awan.",
+    "water": "Air melalui jalur air. Venus sendiri kering.",
+    "label": "merah",
+    "text": "Bumi kedua dan komunitas Galactic Living. Tahap 1 adalah kota awan. Keluarga dan perpindahan adalah visi. Merah, tujuan jauh."
+  },
+  "galaxy.GALACTIC.nodes.4": {
+    "name": "Callisto",
+    "example": "Nama contoh: Pelabuhan Es",
+    "vibe": "Es, kawah, Jupiter cukup jauh.",
+    "energy": "Reaktor kecil, karena sinar matahari lemah.",
+    "water": "Es di kerak.",
+    "label": "kuning",
+    "text": "Ia terletak di luar radiasi terkuat Jupiter dan memiliki es. Studi NASA HOPE memilih Callisto sebagai tujuan eksplorasi berawak di luar Mars, peluncuran 2045 atau lebih lambat. Kuning."
+  },
+  "galaxy.GALACTIC.nodes.5": {
+    "name": "Ganymede",
+    "example": "Nama contoh: Aurora",
+    "vibe": "Bulan besar, medan magnet sendiri, aurora.",
+    "energy": "Reaktor kecil.",
+    "water": "Es dan samudra yang diduga di bawah kerak.",
+    "label": "kuning hingga merah",
+    "text": "Satu-satunya bulan yang diketahui memiliki medan magnet sendiri. Radiasi lebih rendah daripada di Europa, tetapi lebih tinggi daripada di Callisto. Kuning hingga merah."
+  },
+  "galaxy.GALACTIC.nodes.6": {
+    "name": "Europa",
+    "example": "Nama contoh: Di Bawah Es",
+    "vibe": "Keheningan di atas samudra yang tersembunyi.",
+    "energy": "Reaktor, sangat terlindungi.",
+    "water": "Samudra di bawah es.",
+    "label": "merah",
+    "text": "Radiasi kuat dalam medan Jupiter. Komunitas permukaan berwarna merah. Riset ya; rumah hanya dengan pelindung yang berat."
+  },
+  "galaxy.GALACTIC.nodes.7": {
+    "name": "Titan",
+    "example": "Nama contoh: Tepi Bukit Pasir",
+    "vibe": "Kabut emas, udara padat, danau yang asing.",
+    "energy": "Angin di atmosfer yang padat, ditambah reaktor.",
+    "water": "Es air sebagai batu. Danau adalah metana dan etana, bukan air minum.",
+    "label": "kuning hingga merah",
+    "text": "Atmosfer yang padat melindungi. Permukaan sangat dingin, sekitar −179 °C. Kuning hingga merah."
+  },
+  "galaxy.GALACTIC.nodes.8": {
+    "name": "Enceladus",
+    "example": "Nama contoh: Semprotan",
+    "vibe": "Kecil, terang, air mancur es.",
+    "energy": "Reaktor.",
+    "water": "Samudra di bawah es, air mancur di kutub selatan.",
+    "label": "merah",
+    "text": "Kecil, sekitar 500 km melintang, dan jauh. Merah sebagai rumah. Airnya berharga secara ilmiah."
+  },
+  "galaxy.MOON_DISTRICTS.0": {
+    "name": "Tepi kawah",
+    "kicker": "Stasiun Bulan",
+    "title": "Cahaya di kutub selatan",
+    "body": "Stasiun berdiri di tepi kawah yang selalu gelap. Di tepi itu cahaya berlangsung hampir terus-menerus, karena Matahari hampir tidak terbenam di sana. Ini adalah wilayah sasaran Artemis. New Galaxy menampilkan stasiun sebagai visi, bukan sebagai badan antariksa sendiri."
+  },
+  "galaxy.MOON_DISTRICTS.1": {
+    "name": "Kawah es",
+    "kicker": "Air",
+    "title": "Es di kawah gelap",
+    "body": "Kawah yang selalu gelap menyimpan es air. Ia menjadi air minum, oksigen, dan hidrogen sebagai propelan. Jumlah dan kedalaman belum diukur di mana-mana. Dengan cara ini stasiun menjadi perhentian pengisian pertama di jalan menuju Mars."
+  },
+  "galaxy.MOON_DISTRICTS.2": {
+    "name": "Energi",
+    "kicker": "Matahari dan reaktor",
+    "title": "Cahaya, reaktor, es",
+    "body": "Energi berasal dari reaktor dan dari susunan surya di tepi kawah. Aliran dalam adegan menunjukkan: reaktor ke listrik dan panas buangan, panas buangan mencairkan es, air menuju elektrolisis, yang menghasilkan propelan dan oksigen. Pencairan adalah perkiraan kecil, sekitar 0.2 kWh per kg. Elektrolisis adalah pos besar, kira-kira 5 kWh per kg air. Keduanya adalah perkiraan. Sistem elektrokalorik, yang dalam proyek ini terkait dengan Flaircon, adalah opsi masa depan untuk pompa panas habitat, bukan untuk mencairkan es."
+  },
+  "galaxy.MOON_DISTRICTS.3": {
+    "name": "Habitat",
+    "kicker": "Konstruksi",
+    "title": "Kubah, debu, taman",
+    "body": "Habitat membawa pelindung regolit dan dicetak dari debu Bulan. Di sampingnya berdiri rumah kaca dengan tanaman. Putih, emas, kaca, dan hijau tetap menjadi gaya, bahkan di tanah Bulan yang kelabu."
+  },
+  "galaxy.MOON_DISTRICTS.4": {
+    "name": "Landasan pendaratan",
+    "kicker": "Kedatangan",
+    "title": "Landasan di tepi kawah",
+    "body": "Kapal mendarat di landasan yang terang. Dari sini jalan berlanjut menuju Mars, setelah air dan propelan dibuat di tempat. Pendaratan itu sendiri adalah teknologi hari ini. Perhentian pengisian adalah langkah berikutnya."
+  },
+  "galaxy.MOON_DISTRICTS.5": {
+    "name": "Relai",
+    "kicker": "Jaringan energi",
+    "title": "Stasiun Bumi–Bulan pertama",
+    "body": "Stasiun Bulan kemudian dimaksudkan untuk meneruskan energi dalam jaringan Bumi–Bulan. Pada jarak pendek ini, itu adalah langkah pertama. Jalur antarplanet tetap visi setelah itu."
+  },
+  "galaxy.PHASE2_PLAN": {
+    "title": "Bulan sebagai batu loncatan",
+    "lead": "Rantai dimulai di Bulan. Roket yang dapat digunakan ulang seperti Starship menurunkan biaya angkut dari Bumi ke orbit secara tajam. SpaceX adalah mitra angkut yang wajar untuk itu. New Galaxy tetap visi dan mitra, bukan badan antariksa."
+  },
+  "galaxy.PHASE2_PLAN.steps.0": {
+    "label": "dalam 10–30 tahun",
+    "name": "Energi",
+    "text": "Reaktor dan surya. Reaktor kecil lebih dulu, diperluas dalam modul, ditambah susunan surya di tepi kawah."
+  },
+  "galaxy.PHASE2_PLAN.steps.1": {
+    "label": "dalam 10–30 tahun",
+    "name": "Sumber daya setempat",
+    "text": "Dari tanah Bulan, asteroid, dan meteorit: logam, oksigen, dan air. Ini adalah pemanfaatan sumber daya in-situ. Sampel ada hari ini; penambangan menyusul."
+  },
+  "galaxy.PHASE2_PLAN.steps.2": {
+    "label": "sebagian kuning, penuh merah",
+    "name": "Robot membangun robot",
+    "text": "Manufaktur setempat dengan pencetakan 3D dari debu Bulan. Replikasi diri sebagian dapat dibayangkan dalam 10–30 tahun. Replikasi diri penuh adalah riset dan visi."
+  },
+  "galaxy.PHASE2_PLAN.steps.3": {
+    "label": "dalam 10–30 tahun",
+    "name": "Pasokan di orbit Bulan",
+    "text": "Stasiun antariksa di orbit Bulan dengan rumah kaca dan pertanian pangan. Kuning: dapat dibayangkan, belum dibangun."
+  },
+  "galaxy.PHASE2_PLAN.steps.4": {
+    "label": "Visi",
+    "name": "Galangan kapal dan pelabuhan antariksa",
+    "text": "Kembangkan Bulan dan bangun galangan kapal atau pelabuhan antariksa. Peluncuran dari Bulan membutuhkan lebih sedikit energi daripada dari Bumi: gravitasi sekitar seperenam, dan tidak ada atmosfer yang berarti. Bulan tetap harus dicapai dari Bumi lebih dulu."
+  },
+  "galaxy.PHASE2_PLAN.steps.5": {
+    "label": "Visi",
+    "name": "Lanjut ke Mars",
+    "text": "Dari Bulan ke Mars, lalu ke dunia berikutnya. Relai berkas energi dibangun di sepanjang rute. Setiap stasiun tetap menjadi rumah, penyimpanan energi, dan simpul perlindungan."
+  },
+  "galaxy.POOL_DISTRICTS.0": {
+    "name": "Kolam galaksi",
+    "kicker": "Galactic Living",
+    "title": "Air di bawah kubah kaca",
+    "body": "Kolam adalah bagian standar stasiun yang memiliki gravitasi. Putih, emas, kaca, hijau, dan kayu. Planet berdiri di luar. Air datang dari jalur air."
+  },
+  "galaxy.POOL_DISTRICTS.1": {
+    "name": "Air terjun",
+    "kicker": "Gravitasi",
+    "title": "Perlahan, dalam lengkung lebar",
+    "body": "Di Bulan, percepatan gravitasi sekitar 1.62 m/s²; di Bumi sekitar 9.81 m/s². Jatuhan yang sama membutuhkan sekitar 2,5 kali lebih lama di Bulan. Gambar menunjukkan gerak lambat itu. Ia adalah penggambaran, bukan pengukuran setempat."
+  },
+  "galaxy.POOL_DISTRICTS.2": {
+    "name": "Lingkaran",
+    "kicker": "Jalur air",
+    "title": "Aliran tertutup",
+    "body": "Air jatuh ke kolam dan dipompa kembali ke sumber. Tidak ada yang mengalir terbuka. Di ISS sekitar 98% air dipulihkan. Kolam menunjukkan lingkaran itu."
+  },
+  "galaxy.POOL_DISTRICTS.3": {
+    "name": "Pemandangan",
+    "kicker": "Komunitas",
+    "title": "Planet di balik kaca",
+    "body": "Setiap komunitas memiliki suasana sendiri. Siapa yang ingin tinggal, tinggal. Siapa yang ingin pindah menemukan stasiun lain. Hak setara, pendapatan dasar, dan kerja bebas berlaku di mana-mana."
+  },
+  "galaxy.RESOURCES.0": {
+    "name": "Es air",
+    "where": "Kutub Bulan, tanah Mars",
+    "text": "Es sudah dikonfirmasi. Ia dapat menghasilkan air, oksigen, dan propelan. Penambangan setempat dapat dibayangkan dalam 10–30 tahun."
+  },
+  "galaxy.RESOURCES.1": {
+    "name": "Helium-3",
+    "where": "Regolit Bulan",
+    "text": "Helium-3 berada dalam jumlah sangat kecil di debu Bulan, ditanamkan oleh angin matahari. Menambangnya sebagai bahan bakar dan menggunakannya di pembangkit fusi adalah visi. Tidak ada pembangkit semacam itu."
+  },
+  "galaxy.RESOURCES.2": {
+    "name": "Uranium dan torium",
+    "where": "Bumi hari ini; Bulan dan Mars hanya jejak atau belum dikonfirmasi",
+    "text": "Reaktor fisi menggunakan uranium; torium adalah bahan bakar yang mungkin. Di Bumi ini adalah teknologi hari ini. Endapan yang dapat ditambang di Bulan dan Mars belum dikonfirmasi. Reaktor di sana pertama-tama akan membutuhkan bahan bakar dari Bumi."
+  },
+  "galaxy.RESOURCES.3": {
+    "name": "Energi surya",
+    "where": "Bumi, Bulan, Mars, orbit",
+    "text": "Fotovoltaik bekerja di ruang angkasa hari ini. Di Bulan malam berlangsung sekitar 14 hari Bumi. Di Mars cahaya lebih lemah dan debu memotong keluaran. Penyimpanan atau sumber kedua tetap diperlukan."
+  },
+  "galaxy.SHIELD": {
+    "title": "Perisai Bumi",
+    "lead": "Pertahanan planet berarti melihat lebih dulu, lalu membelokkan. New Galaxy memilih pembelokan daripada peledakan."
+  },
+  "galaxy.SHIELD.items.0": {
+    "label": "hari ini",
+    "name": "Peringatan dini",
+    "text": "Jaringan teleskop mencari asteroid dan meteorit. ESA Flyeye mendapat cahaya pertama pada 2025 dan dimaksudkan menjadi bagian dari jaringan. NASA NEO Surveyor adalah teleskop inframerah, peluncuran paling cepat September 2027."
+  },
+  "galaxy.SHIELD.items.1": {
+    "label": "hari ini",
+    "name": "Penumbuk kinetik",
+    "text": "Membelokkan daripada menghancurkan. NASA DART menunjukkan ini pada 2022 di asteroid Dimorphos dan memperpendek orbitnya. ESA Hera tiba pada 2026 dan sedang mempelajari tumbukan itu."
+  },
+  "galaxy.SHIELD.items.2": {
+    "label": "dalam 10–30 tahun",
+    "name": "Ablasi laser",
+    "text": "Laser menguapkan material. Rekoil perlahan membelokkan batu. Ini sudah dipelajari, tetapi belum menjadi misi pertahanan yang terbukti."
+  },
+  "galaxy.SHIELD.items.3": {
+    "label": "dalam 10–30 tahun",
+    "name": "Traktor gravitasi",
+    "text": "Wahana antariksa yang berat perlahan menarik asteroid ke samping dengan gravitasinya. Prinsipnya diketahui; pembelokan semacam itu belum diterbangkan."
+  },
+  "galaxy.SHIELD.items.4": {
+    "label": "hanya studi",
+    "name": "Pembelokan nuklir",
+    "text": "Hanya studi. Perjanjian Antariksa Luar tahun 1967 melarang menempatkan senjata nuklir di ruang angkasa. Menghancurkan sebuah benda dapat menciptakan puing yang berbahaya. Karena itu membelokkan daripada meledakkan."
+  },
+  "galaxy.SPACE_POWER": {
+    "title": "Energi di ruang angkasa",
+    "lead": "Tahap 2 membutuhkan energi jauh dari Bumi. Penilaian mengikuti urutan yang sama seperti perjalanan: hari ini, dalam 10–30 tahun atau jangka panjang, dan visi. Tidak ada angka daya yang dikarang.",
+    "windTitle": "Angin",
+    "wind": "Di ruang kosong tidak ada angin yang dapat memutar bilah rotor. Mars memiliki angin, tetapi atmosfernya sangat tipis dan menghasilkan sedikit. Venus dan Titan adalah kasus yang berbeda dan muncul dalam daftar di bawah.",
+    "gridTitle": "Distribusi",
+    "grid": "Distribusi dirancang melalui satelit relai energi dan jaringan setempat di setiap kota kubah, tanpa kabel dalam kehidupan sehari-hari. Transfer nirkabel kecil sudah ditunjukkan. Jaringan yang memasok kota adalah visi.",
+    "mapAlt": "Peta: sumber energi di tata surya, dari Matahari hingga Titan",
+    "sources": "Sumber dan catatan tentang jarak ada di KONZEPT.md."
+  },
+  "galaxy.SPACE_POWER.items.0": {
+    "label": "hari ini",
+    "name": "Surya antariksa",
+    "text": "Di ruang bebas, di luar bayangan planet, tidak ada malam dan tidak ada atmosfer. Iradiasi surya dekat Bumi sekitar 1.361 W/m² dan lebih kuat lebih dekat ke Matahari. Transfer dengan gelombang mikro atau laser ke stasiun penerima telah didemonstrasikan: Caltech SSPD-1/MAPLE di orbit pada 2023, dan riset JAXA. Pembangkit yang memasok kota belum dibangun."
+  },
+  "galaxy.SPACE_POWER.items.1": {
+    "label": "hari ini / dalam 10–30 tahun",
+    "name": "Reaktor nuklir kecil",
+    "text": "Untuk Bulan, Mars, dan tata surya luar, karena tenaga surya melemah di sana atau malam yang panjang harus dijembatani. NASA Kilopower/KRUSTY menunjukkan di darat pada 2018 bahwa reaktor fisi kecil dapat menghasilkan listrik. Reaktor yang terbang ke Bulan atau Mars adalah langkah berikutnya, bukan penggunaan sehari-hari."
+  },
+  "galaxy.SPACE_POWER.items.2": {
+    "label": "hari ini / dalam 10–30 tahun",
+    "name": "Asteroid dan meteorit sebagai sumber daya",
+    "text": "Asteroid dan meteorit adalah sumber daya, bukan sumber energi. Mereka dapat menghasilkan logam dan es air, dari mana hidrogen dapat dibuat sebagai propelan. Pengembalian sampel ada hari ini. Penambangan dan ekonomi propelan di ruang angkasa terletak dalam 10–30 tahun."
+  },
+  "galaxy.SPACE_POWER.items.3": {
+    "label": "jangka panjang",
+    "name": "Fusi dengan Helium-3 dari Bulan",
+    "text": "Helium-3 berada di debu Bulan hanya dalam jumlah sangat kecil. Tidak ada pembangkit fusi yang memasok kota dengannya. Ini tetap jalur jangka panjang, bukan langkah dekat."
+  },
+  "galaxy.SPACE_POWER.items.4": {
+    "label": "dalam 10–30 tahun",
+    "name": "Tambatan elektrodinamik",
+    "text": "Tambatan penghantar yang bergerak melalui medan magnet dapat menghasilkan tegangan. Prinsipnya ditunjukkan di orbit Bumi pada 1996 oleh TSS-1R. Di sekitar Jupiter medan magnet adalah tempat yang dapat dibayangkan. Tambatan yang memasok daya di sana secara terus-menerus belum dibangun."
+  },
+  "galaxy.SPACE_POWER.items.5": {
+    "label": "dalam 10–30 tahun",
+    "name": "Angin di dunia lain",
+    "text": "Di Venus, angin di lapisan awan bertiup sekitar 100 m/s. Turbin balon yang mengambang dapat memanfaatkannya. Di bulan Saturnus Titan, atmosfer lebih padat daripada Bumi, sehingga bahkan angin lemah dapat menggerakkan turbin. Keduanya adalah konsep, bukan pembangkit yang beroperasi."
+  },
+  "galaxy.SPACE_POWER.items.6": {
+    "label": "tujuan jauh",
+    "name": "Kawanan Dyson",
+    "text": "Kawanan pengumpul surya di sekitar Matahari secara teoretis dapat dibayangkan. Ia belum dibangun dan tetap tujuan jauh."
+  },
+  "galaxy.SPACE_POWER.items.7": {
+    "label": "tujuan jauh",
+    "name": "Energi dari lubang hitam",
+    "text": "Proses Penrose dan mekanisme Blandford-Znajek menjelaskan bagaimana energi mungkin diambil dari lubang hitam yang berputar. Ini adalah teori. Gaia BH1 terletak sekitar 1.560 tahun cahaya. Analisis Gaia kemudian menamai kandidat yang lebih dekat, termasuk Gaia BH21 pada sekitar 650 tahun cahaya. Sebuah pracetak menamai Gaia BH27 pada sekitar 420 tahun cahaya, belum ditinjau jurnal. Bahkan objek yang lebih dekat tetap tak terjangkau sebagai pembangkit listrik."
+  },
+  "galaxy.SPACE_POWER.items.8": {
+    "label": "tidak cocok",
+    "name": "Sinar kosmik",
+    "text": "Fluks energinya sangat kecil, beberapa orde magnitudo lebih kecil daripada sinar matahari. Mereka tidak cocok untuk pembangkitan daya."
+  },
+  "galaxy.SPACE_POWER.items.9": {
+    "label": "tidak cocok",
+    "name": "Meteorit sebagai sumber energi",
+    "text": "Energi kinetiknya dilepaskan hanya pada tumbukan, dan saat itu bersifat merusak. Mereka bukan sumber energi yang dapat digunakan."
+  },
+  "galaxy.SPACE_POWER.items.10": {
+    "label": "tujuan jauh",
+    "name": "Angin matahari dengan satelit Dyson-Harrop",
+    "text": "Mengumpulkan angin matahari dengan satelit semacam itu adalah konsep yang murni spekulatif. Ia belum dibangun."
+  },
+  "galaxy.SPACE_POWER.items.11": {
+    "label": "tidak cocok",
+    "name": "Turbin angin di ruang kosong",
+    "text": "Angin matahari terlalu tipis, dekat Bumi hanya beberapa partikel per cm³, biasanya sekitar 5. Ia tidak dapat memutar bilah rotor."
+  },
+  "galaxy.SYSTEMS.0": {
+    "name": "Tata Surya",
+    "note": "Stasiun Bulan, koloni di L5, lalu Venus X Earth Living dan Mars."
+  },
+  "galaxy.SYSTEMS.0.bodies.0": "Stasiun Bulan",
+  "galaxy.SYSTEMS.0.bodies.1": "Bumi · Dunia Baru",
+  "galaxy.SYSTEMS.0.bodies.2": "Kota bawah air",
+  "galaxy.SYSTEMS.0.bodies.3": "Koloni L5",
+  "galaxy.SYSTEMS.0.bodies.4": "Venus X Earth Living",
+  "galaxy.SYSTEMS.0.bodies.5": "Mars",
+  "galaxy.SYSTEMS.1": {
+    "name": "Sistem Lyra",
+    "note": "Sistem tetangga fiksi. Hanya pandangan."
+  },
+  "galaxy.SYSTEMS.1.bodies.0": "Haven",
+  "galaxy.SYSTEMS.1.bodies.1": "Bulan Nima",
+  "galaxy.SYSTEMS.2": {
+    "name": "Sistem Orun",
+    "note": "Sistem jauh fiksi. Perjalanan ke sana adalah visi."
+  },
+  "galaxy.SYSTEMS.2.bodies.0": "Orun",
+  "galaxy.VENUS_DISTRICTS.0": {
+    "name": "Kota awan",
+    "kicker": "Venus X Earth Living",
+    "title": "Kota pada 50 km",
+    "body": "Tahap 1 Venus X Earth Living. Pada sekitar 50 km, tekanan dan gravitasi dekat dengan Bumi, sekitar 0.9 g. Suhu di sana sekitar 75 °C, lebih hangat daripada di Bumi. Studi HAVOC NASA menggambarkan stasiun mengambang pada ketinggian ini. Penilaian merah, tujuan jauh."
+  },
+  "galaxy.VENUS_DISTRICTS.1": {
+    "name": "Angin balon",
+    "kicker": "Energi",
+    "title": "Turbin angin di atas balon",
+    "body": "Angin kencang bertiup di lapisan awan. Turbin balon dapat memanfaatkannya. Ini adalah konsep, bukan pembangkit yang beroperasi."
+  },
+  "galaxy.VENUS_DISTRICTS.2": {
+    "name": "Asam dan panas",
+    "kicker": "Jujur",
+    "title": "Awan asam sulfat",
+    "body": "Awan mengandung asam sulfat. Permukaan sangat panas, sekitar 460 °C, dan tekanan di sana sangat besar. Karena itu kota mengambang alih-alih mendarat."
+  },
+  "galaxy.VENUS_DISTRICTS.3": {
+    "name": "Terraforming",
+    "kicker": "Tahap 2",
+    "title": "Tujuan jauh selama berabad-abad",
+    "body": "Tahap 2 adalah terraforming. Pelindung matahari di titik Lagrange L1 dimaksudkan untuk mendinginkan planet, CO₂ diikat, dan air tiba melalui jalur air. Ini tetap merah, pada skala waktu berabad-abad."
+  },
+  "galaxy.VISTA.haven": {
+    "name": "Haven",
+    "kicker": "Sistem Lyra · fiksi",
+    "title": "Pendekatan ke dunia lain",
+    "body": "Haven adalah planet fiksi di sistem Lyra. Orang dapat terbang ke sana dan melihat cangkang pendaratan. Perjalanan nyata ke bintang lain, dengan fisika hari ini, adalah urusan puluhan tahun hingga milenium dan di sini jelas visi."
+  },
+  "galaxy.VISTA.nima": {
+    "name": "Nima",
+    "kicker": "Bulan · fiksi",
+    "title": "Bulan kecil di atas Haven",
+    "body": "Nima adalah bulan fiksi. Adegan menunjukkan es, batu, dan stasiun kecil. Ia adalah pandangan, bukan peta tempat yang diketahui."
+  },
+  "galaxy.VISTA.orun": {
+    "name": "Orun",
+    "kicker": "Sistem Orun · fiksi",
+    "title": "Cahaya yang jauh",
+    "body": "Orun terletak di sistem Orun yang fiksi. Pendekatan menunjukkan dunia di bawah cahaya asing. Kota antarbintang dan perjalanan tetap visi."
+  },
+  "galaxy.WATER_NET": {
+    "title": "Jalur air di tata surya",
+    "lead": "Air dimaksudkan mengalir di stasiun antariksa. Ia datang dari sumber air, sebagai es dalam kapal tangki, bukan dalam pipa.",
+    "loop": "Di stasiun, air berjalan dalam lingkaran tertutup dengan daur ulang. Di ISS, sekitar 98% dipulihkan. Air sekaligus air minum, oksigen, pelindung radiasi, dan propelan.",
+    "hint": "Klik simpul pirus di peta bintang."
+  },
+  "galaxy.WATER_NET.nodes.0": {
+    "label": "dapat dijangkau hari ini",
+    "name": "Kutub Bulan",
+    "text": "Es di kawah yang selalu gelap. Simpul pertama jalur air. Es sudah dikonfirmasi; jumlah dan kedalaman belum diukur di mana-mana."
+  },
+  "galaxy.WATER_NET.nodes.1": {
+    "label": "dalam 10–30 tahun",
+    "name": "Depot L5",
+    "text": "Depot air, perhentian pengisian, dan relai energi di koloni L5. Jalur air tumbuh dari Bulan hingga ke sini."
+  },
+  "galaxy.WATER_NET.nodes.2": {
+    "label": "tujuan jauh",
+    "name": "Venus X Earth Living",
+    "text": "Kota awan adalah tahap 1. Air tiba melalui jalur air. Setiap stasiun adalah depot, perhentian pengisian, dan relai energi."
+  },
+  "galaxy.WATER_NET.nodes.3": {
+    "label": "sulit dijangkau",
+    "name": "Kutub Merkurius",
+    "text": "Es di kawah yang teduh, dikonfirmasi oleh MESSENGER. Begitu dekat dengan Matahari, tempat itu sulit dijangkau. Merah."
+  },
+  "galaxy.WATER_NET.nodes.4": {
+    "label": "dalam 10–30 tahun",
+    "name": "Mars",
+    "text": "Tudung kutub dan es di bawah permukaan. Kuning: dapat dijangkau setelah Bulan, belum menjadi jalur air."
+  },
+  "galaxy.WATER_NET.nodes.5": {
+    "label": "dalam 10–30 tahun",
+    "name": "Ceres",
+    "text": "Planet katai kaya es di sabuk asteroid. Diperlakukan sebagai perhentian pengisian. Kuning."
+  },
+  "galaxy.WATER_NET.nodes.6": {
+    "label": "dalam 10–30 tahun",
+    "name": "Asteroid tipe C dan komet",
+    "text": "Asteroid kaya karbon dan komet membawa air. Kuning: sampel dan lintasan dekat hari ini, penambangan kemudian."
+  },
+  "galaxy.WATER_NET.nodes.7": {
+    "label": "tujuan jauh",
+    "name": "Bulan-bulan Jupiter dan Saturnus",
+    "text": "Europa, Ganymede, dan Callisto, ditambah Enceladus dan Titan: air di bawah es. Untuk Titan bagian dalamnya masih dinilai ulang. Merah, tujuan jauh."
+  },
+  "galaxy.WATER_NET.stages.0": "Tahap 1 · Bulan",
+  "galaxy.WATER_NET.stages.1": "Tahap 2 · Orbit Bulan dan L5",
+  "galaxy.WATER_NET.stages.2": "Tahap 3 · Mars dan Ceres",
+  "galaxy.WATER_NET.stages.3": "Tahap 4 · Venus X Earth Living"
+}
