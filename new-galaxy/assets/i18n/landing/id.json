@@ -129,5 +129,240 @@
     "Prototipe (dok pengisian My Galaxy V0)",
     "Pilot",
     "Skala"
-  ]
+  ],
+  "voyage": {
+    "vision": {
+      "title": "Visi",
+      "steps": [
+        [
+          "Kedudukan setara",
+          "Semua orang berdiri setara. Tidak ada yang harus mencari martabat."
+        ],
+        [
+          "Pendapatan dasar",
+          "Pendapatan dasar tanpa syarat menopang hidup. Kerja tetap dipilih dengan bebas."
+        ],
+        [
+          "Dunia ini dulu",
+          "Pertama kita membangun ulang Bumi. New Galaxy tetap nama untuk seluruh jalan."
+        ]
+      ]
+    },
+    "phase1": {
+      "title": "Dunia Baru",
+      "steps": [
+        [
+          "Kubah kaca",
+          "Perjalanan dimulai di luar kubah kaca yang besar. Putih, emas, dan hijau saling menyatu."
+        ],
+        [
+          "Masuk ke agora",
+          "Kamera meluncur ke dalam kubah. Di agora semua orang bertemu sebagai setara, di sekeliling pohon dan air pirus."
+        ],
+        [
+          "Kanal dan taman",
+          "Kanal pirus, taman gantung, dan perahu layang putih menghubungkan kawasan."
+        ],
+        [
+          "Rumah dan kerja",
+          "Rumah bersama, kantor, dan pod kerja kaca berada di kota. Kerja tetap sukarela."
+        ]
+      ]
+    },
+    "cablefree": {
+      "title": "Cable Free Living",
+      "steps": [
+        [
+          "Masuk ke rumah",
+          "Dari pemandangan melalui jendela, kamera meluncur ke apartemen terang di bawah kubah."
+        ],
+        [
+          "Ponsel melayang",
+          "Ponsel diam dengan tenang di atas pulau pengisian dan mengisi tanpa kabel. My Galaxy adalah namanya."
+        ],
+        [
+          "Peralatan tanpa kabel",
+          "Mesin cuci, dapur, dan My Fridge berdiri di atas alas pengisian. Tidak ada kabel yang menggantung dari peralatan."
+        ],
+        [
+          "Dengan jujur",
+          "Peralatan pemanas membutuhkan posisi tetap dan dekat. Sambungan jaringan gedung tetap berupa kabel."
+        ]
+      ]
+    },
+    "phase2": {
+      "title": "Stasiun Bulan",
+      "steps": [
+        [
+          "Mengapa Bulan",
+          "Setelah Bumi dibangun ulang, datanglah pandangan ke depan. Pertama Bulan, di tepi kawah yang tersinari."
+        ],
+        [
+          "Energi dan es",
+          "Tenaga surya dan reaktor kecil memberi daya ke stasiun. Panas buangan membantu mengubah es menjadi air."
+        ],
+        [
+          "Yang menyusul",
+          "Dari Bulan, energi, air, dan kemudian galangan kapal berlanjut ke stasiun berikutnya."
+        ]
+      ]
+    },
+    "reise": {
+      "title": "Perjalanan galaksi",
+      "steps": [
+        [
+          "Bumi dan Bulan",
+          "Jalan ke antariksa dimulai dengan relai antara Bumi dan Bulan."
+        ],
+        [
+          "L5 dan Mars",
+          "L5 adalah stasiun antara. Di Mars, komunitas hidup di bawah kubah."
+        ],
+        [
+          "Lebih jauh",
+          "Ceres, bulan-bulan Jupiter, dan bulan-bulan Saturnus menyusul sebagai tempat sumber daya dan hunian, dinilai dengan jujur."
+        ],
+        [
+          "Venus X Earth Living",
+          "Bumi kedua adalah Venus X Earth Living. Kota awan adalah langkah pertama; terraforming tetap jauh."
+        ]
+      ]
+    },
+    "galactic": {
+      "title": "Galactic Living",
+      "steps": [
+        [
+          "Tempat untuk semua",
+          "Kita hidup di seluruh tata surya. Ada tempat untuk semua orang."
+        ],
+        [
+          "Komunitas bebas",
+          "Siapa yang tidak lagi cocok di suatu tempat pindah ke komunitas yang cocok."
+        ],
+        [
+          "Kolam galaksi",
+          "Di bawah kubah kaca, air jatuh perlahan dalam gravitasi rendah. Lingkarannya tetap tertutup."
+        ]
+      ]
+    },
+    "fahrplan": {
+      "title": "Jadwal misi",
+      "steps": [
+        [
+          "Dua jalur",
+          "Sprint visi dan jalur realistis keduanya berdiri. Tidak ada jalur yang disembunyikan."
+        ],
+        [
+          "Jendela peluncuran",
+          "Jendela di halaman ini adalah perkiraan, bukan rancangan misi."
+        ],
+        [
+          "Bulan, Mars, lanjut",
+          "Pertama Bulan, lalu Mars, lalu stasiun di orbit matahari, lalu Venus X Earth Living."
+        ]
+      ]
+    },
+    "energie-all": {
+      "title": "Energi di ruang angkasa",
+      "steps": [
+        [
+          "Matahari di ruang bebas",
+          "Di luar bayangan planet, Matahari bersinar tanpa malam. Pembangkit kota di ruang angkasa belum dibangun."
+        ],
+        [
+          "Yang tidak menopang",
+          "Ruang kosong tidak punya angin. Radiasi kosmik dan meteorit bukan sumber energi."
+        ],
+        [
+          "Yang membantu secara lokal",
+          "Reaktor kecil dan jaringan lokal adalah langkah jujur berikutnya. Berkas panjang tetap sulit."
+        ]
+      ]
+    },
+    "energienetz": {
+      "title": "Jalur energi",
+      "steps": [
+        [
+          "Jalur emas",
+          "Jalur cahaya emas adalah jalur energi. Percikan menunjukkan aliran yang dibayangkan."
+        ],
+        [
+          "Yang dekat dulu",
+          "Antara Bumi dan Bulan adalah langkah pertama. Pada jarak jauh setiap berkas menyebar."
+        ],
+        [
+          "Relai",
+          "Banyak relai dan penerima besar termasuk di dalamnya. Jaringan tumbuh stasiun demi stasiun."
+        ]
+      ]
+    },
+    "wasser": {
+      "title": "Jalur air",
+      "steps": [
+        [
+          "Jalur pirus",
+          "Jalur pirus adalah jalur air. Air berjalan sebagai es dan menjadi air di tempat."
+        ],
+        [
+          "Keluar dari Bulan",
+          "Jalur air dimulai di Bulan dan tumbuh stasiun demi stasiun."
+        ],
+        [
+          "Lingkaran tertutup",
+          "Di stasiun, air berjalan dalam lingkaran. Tidak satu pun dari ini dibangun hari ini."
+        ]
+      ]
+    },
+    "schutzschild": {
+      "title": "Perisai Bumi",
+      "steps": [
+        [
+          "Deteksi dini",
+          "Asteroid sebaiknya dideteksi sejak dini."
+        ],
+        [
+          "Membelokkan",
+          "Jalannya adalah membelokkan, bukan menghancurkan. Perlindungan itu untuk seluruh Bumi."
+        ],
+        [
+          "Bersama",
+          "Tidak ada negara yang melindungi Bumi sendirian."
+        ]
+      ]
+    },
+    "stand": {
+      "title": "Di mana kami berdiri",
+      "steps": [
+        [
+          "Konsep",
+          "Kami berada di awal. Konsepnya ada di sini."
+        ],
+        [
+          "Berikutnya",
+          "Berikutnya datang penelitian, kelayakan, dan prototipe pertama, dok pengisian My Galaxy V0."
+        ],
+        [
+          "Cara membantu",
+          "Siapa yang ikut berpikir, membangun, atau menerjemahkan menemukan jalan masuk di Ikut."
+        ]
+      ]
+    },
+    "join": {
+      "title": "Ikut",
+      "steps": [
+        [
+          "Diundang",
+          "Dari negara mana pun: siapa yang ingin ikut membangun diundang."
+        ],
+        [
+          "Publik",
+          "Catatan itu melalui formulir GitHub publik. Jangan memasukkan data pribadi."
+        ],
+        [
+          "Bersama",
+          "Kerja sama lintas batas adalah jalannya."
+        ]
+      ]
+    }
+  }
 }

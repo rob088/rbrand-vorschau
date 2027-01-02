@@ -129,5 +129,240 @@
     "Prototype (station de charge My Galaxy V0)",
     "Pilote",
     "Passage à l'échelle"
-  ]
+  ],
+  "voyage": {
+    "vision": {
+      "title": "La vision",
+      "steps": [
+        [
+          "Égalité",
+          "Toutes les personnes se tiennent égales. Personne n'a à mériter sa dignité."
+        ],
+        [
+          "Revenu de base",
+          "Un revenu de base inconditionnel porte la vie. Le travail reste librement choisi."
+        ],
+        [
+          "D'abord ce monde",
+          "D'abord nous reconstruisons la Terre. New Galaxy reste le nom de tout le chemin."
+        ]
+      ]
+    },
+    "phase1": {
+      "title": "Nouveau Monde",
+      "steps": [
+        [
+          "Le dôme de verre",
+          "Le voyage commence à l'extérieur du grand dôme de verre. Le blanc, l'or et le vert vont ensemble."
+        ],
+        [
+          "Vers l'agora",
+          "La caméra glisse dans le dôme. Dans l'agora, tous se rencontrent en égaux, autour de l'arbre et de l'eau turquoise."
+        ],
+        [
+          "Canaux et jardins",
+          "Des canaux turquoise, des jardins suspendus et des bateaux blancs en lévitation relient les quartiers."
+        ],
+        [
+          "Habiter et travailler",
+          "Des logements partagés, des bureaux et des capsules de travail en verre se trouvent dans la ville. Le travail reste volontaire."
+        ]
+      ]
+    },
+    "cablefree": {
+      "title": "Cable Free Living",
+      "steps": [
+        [
+          "Dans le logement",
+          "Depuis la vue par la fenêtre, la caméra glisse dans un appartement lumineux sous le dôme."
+        ],
+        [
+          "Le téléphone flotte",
+          "Le téléphone repose calmement au-dessus de l'île de charge et se charge sans câble. My Galaxy est le nom de cela."
+        ],
+        [
+          "Appareils sans câbles",
+          "La machine à laver, la cuisine et My Fridge reposent sur des plaques de charge. Aucun câble ne pend de l'appareil."
+        ],
+        [
+          "Honnêtement",
+          "Les appareils de chauffage ont besoin d'une position fixe et proche. Le raccordement au réseau du bâtiment reste un câble."
+        ]
+      ]
+    },
+    "phase2": {
+      "title": "Station lunaire",
+      "steps": [
+        [
+          "Pourquoi la Lune",
+          "Après la reconstruction de la Terre vient la perspective. D'abord la Lune, sur le rebord de cratère ensoleillé."
+        ],
+        [
+          "Énergie et glace",
+          "L'énergie solaire et un petit réacteur alimentent la station. La chaleur perdue aide à transformer la glace en eau."
+        ],
+        [
+          "Ce qui suit",
+          "Depuis la Lune, l'énergie, l'eau et plus tard un chantier naval continuent vers les stations suivantes."
+        ]
+      ]
+    },
+    "reise": {
+      "title": "Voyage galactique",
+      "steps": [
+        [
+          "Terre et Lune",
+          "Les routes vers l'espace commencent par des relais entre la Terre et la Lune."
+        ],
+        [
+          "L5 et Mars",
+          "L5 est une station intermédiaire. Sur Mars, des communautés vivent sous des dômes."
+        ],
+        [
+          "Plus loin",
+          "Cérès, les lunes de Jupiter et les lunes de Saturne suivent comme lieux de ressources et d'habitat, évalués honnêtement."
+        ],
+        [
+          "Venus X Earth Living",
+          "La seconde Terre est Venus X Earth Living. La cité des nuages est le premier pas ; la terraformation reste lointaine."
+        ]
+      ]
+    },
+    "galactic": {
+      "title": "Galactic Living",
+      "steps": [
+        [
+          "De la place pour tous",
+          "Nous vivons dans tout un système solaire. Il y a de la place pour tous."
+        ],
+        [
+          "Communautés libres",
+          "Qui ne convient plus à un lieu rejoint une communauté qui lui convient."
+        ],
+        [
+          "La piscine galactique",
+          "Sous le dôme de verre, l'eau tombe lentement en faible gravité. La boucle reste fermée."
+        ]
+      ]
+    },
+    "fahrplan": {
+      "title": "Calendrier de mission",
+      "steps": [
+        [
+          "Deux voies",
+          "Le sprint de vision et la voie réaliste sont tous deux présents. Aucune voie n'est cachée."
+        ],
+        [
+          "Fenêtres de lancement",
+          "Les fenêtres de cette page sont une approximation, pas une conception de mission."
+        ],
+        [
+          "Lune, Mars, ensuite",
+          "D'abord la Lune, puis Mars, puis une station en orbite solaire, puis Venus X Earth Living."
+        ]
+      ]
+    },
+    "energie-all": {
+      "title": "Énergie dans l'espace",
+      "steps": [
+        [
+          "Le Soleil dans l'espace libre",
+          "Hors de l'ombre d'une planète, le Soleil brille sans nuit. Une centrale urbaine dans l'espace n'est pas encore construite."
+        ],
+        [
+          "Ce qui ne porte pas",
+          "L'espace vide n'a pas de vent. Le rayonnement cosmique et les météorites ne sont pas une source d'énergie."
+        ],
+        [
+          "Ce qui aide localement",
+          "Les petits réacteurs et les réseaux locaux sont la prochaine étape honnête. Les faisceaux longs restent difficiles."
+        ]
+      ]
+    },
+    "energienetz": {
+      "title": "Routes d'énergie",
+      "steps": [
+        [
+          "Chemins dorés",
+          "Les chemins de lumière dorée sont les routes d'énergie. Les étincelles montrent le flux imaginé."
+        ],
+        [
+          "D'abord le proche",
+          "Entre la Terre et la Lune se trouve le premier pas. Sur de longues distances, chaque faisceau se disperse."
+        ],
+        [
+          "Relais",
+          "De nombreux relais et de grands récepteurs en font partie. Le réseau grandit station après station."
+        ]
+      ]
+    },
+    "wasser": {
+      "title": "Routes de l'eau",
+      "steps": [
+        [
+          "Chemins turquoise",
+          "Les chemins turquoise sont les routes de l'eau. L'eau voyage sous forme de glace et devient de l'eau sur place."
+        ],
+        [
+          "Depuis la Lune",
+          "La route de l'eau commence à la Lune et grandit station après station."
+        ],
+        [
+          "Boucle fermée",
+          "Dans les stations, l'eau circule en boucle. Rien de tout cela n'est construit aujourd'hui."
+        ]
+      ]
+    },
+    "schutzschild": {
+      "title": "Bouclier terrestre",
+      "steps": [
+        [
+          "Détecter tôt",
+          "Les astéroïdes doivent être détectés tôt."
+        ],
+        [
+          "Dévier",
+          "Le chemin est de dévier, non de détruire. La protection concerne toute la Terre."
+        ],
+        [
+          "Ensemble",
+          "Aucun pays ne protège la Terre seul."
+        ]
+      ]
+    },
+    "stand": {
+      "title": "Où nous en sommes",
+      "steps": [
+        [
+          "Concept",
+          "Nous sommes au commencement. Le concept est ici."
+        ],
+        [
+          "Ensuite",
+          "Viennent ensuite la recherche, la faisabilité et le premier prototype, la station de charge My Galaxy V0."
+        ],
+        [
+          "Comment aider",
+          "Qui réfléchit, construit ou traduit trouve l'entrée à Participer."
+        ]
+      ]
+    },
+    "join": {
+      "title": "Participer",
+      "steps": [
+        [
+          "Invités",
+          "De n'importe quel pays : qui veut construire est invité."
+        ],
+        [
+          "Public",
+          "La note passe par un formulaire GitHub public. Ne saisissez pas de données privées."
+        ],
+        [
+          "Ensemble",
+          "La coopération au-delà des frontières est le chemin."
+        ]
+      ]
+    }
+  }
 }

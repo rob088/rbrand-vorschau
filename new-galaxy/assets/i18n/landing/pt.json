@@ -129,5 +129,240 @@
     "Protótipo (base de carga My Galaxy V0)",
     "Piloto",
     "Escala"
-  ]
+  ],
+  "voyage": {
+    "vision": {
+      "title": "Visão",
+      "steps": [
+        [
+          "Igualdade",
+          "Todas as pessoas estão em pé de igualdade. Ninguém precisa merecer dignidade."
+        ],
+        [
+          "Rendimento básico",
+          "Um rendimento básico incondicional sustenta a vida. O trabalho continua livremente escolhido."
+        ],
+        [
+          "Primeiro este mundo",
+          "Primeiro reconstruímos a Terra. New Galaxy continua o nome de todo o caminho."
+        ]
+      ]
+    },
+    "phase1": {
+      "title": "Novo Mundo",
+      "steps": [
+        [
+          "A cúpula de vidro",
+          "A viagem começa fora da grande cúpula de vidro. O branco, o ouro e o verde pertencem juntos."
+        ],
+        [
+          "Para a ágora",
+          "A câmara desliza para dentro da cúpula. Na ágora todos se encontram como iguais, em volta da árvore e da água turquesa."
+        ],
+        [
+          "Canais e jardins",
+          "Canais turquesa, jardins suspensos e barcos brancos flutuantes ligam os bairros."
+        ],
+        [
+          "Casas e trabalho",
+          "Casas partilhadas, escritórios e cápsulas de trabalho de vidro ficam na cidade. O trabalho continua voluntário."
+        ]
+      ]
+    },
+    "cablefree": {
+      "title": "Cable Free Living",
+      "steps": [
+        [
+          "Para a casa",
+          "Da vista pela janela, a câmara desliza para um apartamento claro sob a cúpula."
+        ],
+        [
+          "O telemóvel flutua",
+          "O telemóvel repousa com calma acima da ilha de carga e carrega sem cabo. My Galaxy é o nome disto."
+        ],
+        [
+          "Aparelhos sem cabos",
+          "A máquina de lavar, a cozinha e My Fridge estão sobre bases de carga. Nenhum cabo pende do aparelho."
+        ],
+        [
+          "Com honestidade",
+          "Os aparelhos de aquecimento precisam de uma posição fixa e próxima. A ligação à rede do edifício continua a ser um cabo."
+        ]
+      ]
+    },
+    "phase2": {
+      "title": "Estação lunar",
+      "steps": [
+        [
+          "Porque a Lua",
+          "Depois de reconstruir a Terra vem o olhar adiante. Primeiro a Lua, no rebordo da cratera iluminada."
+        ],
+        [
+          "Energia e gelo",
+          "A energia solar e um pequeno reator alimentam a estação. O calor residual ajuda a transformar o gelo em água."
+        ],
+        [
+          "O que se segue",
+          "Da Lua, a energia, a água e mais tarde um estaleiro seguem para as estações seguintes."
+        ]
+      ]
+    },
+    "reise": {
+      "title": "Viagem galáctica",
+      "steps": [
+        [
+          "Terra e Lua",
+          "Os caminhos para o espaço começam com relés entre a Terra e a Lua."
+        ],
+        [
+          "L5 e Marte",
+          "L5 é uma estação intermédia. Em Marte, as comunidades vivem sob cúpulas."
+        ],
+        [
+          "Mais longe",
+          "Ceres, as luas de Júpiter e as luas de Saturno seguem como lugares de recursos e de vida, avaliados com honestidade."
+        ],
+        [
+          "Venus X Earth Living",
+          "A segunda Terra é Venus X Earth Living. A cidade das nuvens é o primeiro passo; a terraformação fica longe."
+        ]
+      ]
+    },
+    "galactic": {
+      "title": "Galactic Living",
+      "steps": [
+        [
+          "Lugar para todos",
+          "Vivemos num sistema solar inteiro. Há lugar para todos."
+        ],
+        [
+          "Comunidades livres",
+          "Quem já não cabe num lugar muda-se para uma comunidade que cabe."
+        ],
+        [
+          "A piscina galáctica",
+          "Sob a cúpula de vidro, a água cai devagar em baixa gravidade. O circuito permanece fechado."
+        ]
+      ]
+    },
+    "fahrplan": {
+      "title": "Calendário da missão",
+      "steps": [
+        [
+          "Duas vias",
+          "O sprint da visão e a via realista estão ambos. Nenhuma via fica escondida."
+        ],
+        [
+          "Janelas de lançamento",
+          "As janelas desta página são uma aproximação, não um desenho de missão."
+        ],
+        [
+          "Lua, Marte, adiante",
+          "Primeiro a Lua, depois Marte, depois uma estação em órbita solar, depois Venus X Earth Living."
+        ]
+      ]
+    },
+    "energie-all": {
+      "title": "Energia no espaço",
+      "steps": [
+        [
+          "O Sol no espaço livre",
+          "Fora da sombra de um planeta o Sol brilha sem noite. Uma central urbana no espaço ainda não está construída."
+        ],
+        [
+          "O que não sustenta",
+          "O espaço vazio não tem vento. A radiação cósmica e os meteoritos não são uma fonte de energia."
+        ],
+        [
+          "O que ajuda localmente",
+          "Os reatores pequenos e as redes locais são o próximo passo honesto. Os feixes longos continuam difíceis."
+        ]
+      ]
+    },
+    "energienetz": {
+      "title": "Rotas de energia",
+      "steps": [
+        [
+          "Caminhos dourados",
+          "Os caminhos de luz dourada são as rotas de energia. As faíscas mostram o fluxo imaginado."
+        ],
+        [
+          "Primeiro o perto",
+          "Entre a Terra e a Lua está o primeiro passo. Em longas distâncias cada feixe espalha-se."
+        ],
+        [
+          "Relés",
+          "Muitos relés e grandes recetores fazem parte disto. A rede cresce estação a estação."
+        ]
+      ]
+    },
+    "wasser": {
+      "title": "Rotas de água",
+      "steps": [
+        [
+          "Caminhos turquesa",
+          "Os caminhos turquesa são as rotas de água. A água viaja como gelo e torna-se água no local."
+        ],
+        [
+          "A partir da Lua",
+          "A rota de água começa na Lua e cresce estação a estação."
+        ],
+        [
+          "Circuito fechado",
+          "Nas estações, a água corre em circuito. Nada disto está construído hoje."
+        ]
+      ]
+    },
+    "schutzschild": {
+      "title": "Escudo da Terra",
+      "steps": [
+        [
+          "Detetar cedo",
+          "Os asteroides devem ser detetados cedo."
+        ],
+        [
+          "Desviar",
+          "O caminho é desviar, não destruir. A proteção é para toda a Terra."
+        ],
+        [
+          "Juntos",
+          "Nenhum país protege a Terra sozinho."
+        ]
+      ]
+    },
+    "stand": {
+      "title": "Onde estamos",
+      "steps": [
+        [
+          "Conceito",
+          "Estamos no começo. O conceito está aqui."
+        ],
+        [
+          "Seguinte",
+          "A seguir vêm a investigação, a viabilidade e o primeiro protótipo, a base de carga My Galaxy V0."
+        ],
+        [
+          "Como ajudar",
+          "Quem pensa, constrói ou traduz encontra a entrada em Participar."
+        ]
+      ]
+    },
+    "join": {
+      "title": "Participar",
+      "steps": [
+        [
+          "Convidados",
+          "De qualquer país: quem quiser construir é convidado."
+        ],
+        [
+          "Público",
+          "O registo passa por um formulário público do GitHub. Não introduza dados privados."
+        ],
+        [
+          "Juntos",
+          "A cooperação além das fronteiras é o caminho."
+        ]
+      ]
+    }
+  }
 }
