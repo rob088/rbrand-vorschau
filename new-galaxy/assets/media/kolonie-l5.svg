@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
+  <title id="t">Kolonie L5</title>
+  <desc id="d">Illustration: rotierender Zylinder mit Landschaft, Wasser und Stadt im Inneren.</desc>
+  <rect width="960" height="420" fill="#070b14"/>
+  <circle cx="120" cy="70" r="2" fill="#fff1c9"/>
+  <circle cx="820" cy="90" r="1.6" fill="#fff1c9"/>
+  <circle cx="700" cy="40" r="1.4" fill="#fff1c9"/>
+  <ellipse cx="480" cy="220" rx="310" ry="128" fill="#102033" stroke="#e4c98a" stroke-width="3"/>
+  <ellipse cx="480" cy="220" rx="250" ry="92" fill="#1d4a3a"/>
+  <path d="M250 230 C340 190 420 250 520 210 C600 180 680 230 720 214" fill="none" stroke="#3ec8d8" stroke-width="16" stroke-linecap="round"/>
+  <rect x="430" y="188" width="18" height="46" fill="#f4f0e6"/>
+  <rect x="456" y="176" width="16" height="58" fill="#f4f0e6"/>
+  <rect x="480" y="194" width="14" height="40" fill="#f4f0e6"/>
+  <circle cx="480" cy="220" r="10" fill="#fff1c9"/>
+  <text x="48" y="64" fill="#fff1c9" font-family="Palatino, serif" font-size="32">Kolonie L5</text>
+  <text x="48" y="98" fill="#e4c98a" font-family="Palatino, serif" font-size="18">Rotation erzeugt etwa 1 g · Zwischenstation</text>
+</svg>

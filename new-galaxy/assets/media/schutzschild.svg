@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
+  <title id="t">Schutzschild Erde</title>
+  <desc id="d">Illustration: Erde mit einem Bogen zur Früherkennung und Ablenkung eines Brockens.</desc>
+  <rect width="960" height="420" fill="#070b14"/>
+  <circle cx="430" cy="230" r="92" fill="#6ec8a0"/>
+  <circle cx="404" cy="206" r="28" fill="#3d8f78"/>
+  <path d="M300 230 a130 130 0 0 1 260 0" fill="none" stroke="#7ef0e0" stroke-width="4" opacity=".8"/>
+  <circle cx="760" cy="120" r="16" fill="#c9c0ad"/>
+  <path d="M742 132 C680 160 620 150 560 176" fill="none" stroke="#e4c98a" stroke-width="3" stroke-dasharray="8 8"/>
+  <text x="48" y="64" fill="#fff1c9" font-family="Palatino, serif" font-size="32">Schutzschild Erde</text>
+  <text x="48" y="98" fill="#e4c98a" font-family="Palatino, serif" font-size="18">Früherkennung · ablenken statt sprengen</text>
+</svg>
