@@ -125,7 +125,55 @@ footer{padding:36px 0 48px;color:var(--mute);border-top:1px solid var(--line)}
   nav a,nav .btn{flex:0 0 auto;white-space:nowrap}
   section{scroll-margin-top:132px}
 }
+.crawl{position:fixed;inset:0;z-index:40;background:#000;color:#f0c14a;overflow:hidden}
+.crawl[hidden]{display:none}
+.crawl-stars{position:absolute;inset:0;background:
+  radial-gradient(1px 1px at 12% 18%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 28% 72%,#cfe4ff,transparent),
+  radial-gradient(1px 1px at 63% 33%,#ffe6b0,transparent),
+  radial-gradient(2px 2px at 81% 61%,#fff6dc,transparent),
+  radial-gradient(1px 1px at 46% 12%,#d7e7ff,transparent),
+  #000}
+.crawl-stage{position:absolute;left:50%;bottom:-10%;width:min(720px,86vw);transform:translateX(-50%) perspective(420px) rotateX(58deg);transform-origin:50% 100%;animation:crawlUp 26s linear forwards;text-align:center}
+.crawl-stage.static{animation:none;bottom:auto;top:18%;transform:translateX(-50%);color:#f0c14a}
+.crawl-kicker{letter-spacing:.28em;text-transform:uppercase}
+.crawl h2{color:#f6d36a;font-weight:400;font-size:clamp(28px,5vw,52px)}
+.crawl-text p{font-size:clamp(18px,2.4vw,28px);line-height:1.45;margin:0 0 1.1em}
+.crawl-actions{position:absolute;right:16px;bottom:16px;z-index:2}
+.crawl-replay{position:fixed;right:16px;bottom:16px;z-index:25}
+.crawl-replay[hidden]{display:none}
+@keyframes crawlUp{from{bottom:-20%}to{bottom:120%}}
+#voyage{padding:0;border:0;position:relative}
+#voyageStage{position:sticky;top:0;height:100vh;overflow:hidden;background:#02040a}
+#voyageCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#voyageTrack{height:0}
+.mission-bar{display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}
+.mission-bar span{border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:12px;background:rgba(7,11,20,.65);color:var(--mute)}
+.mission-bar span.on{color:#1a1408;background:linear-gradient(90deg,#fff1c9,#e4c98a);border-color:transparent}
+.voyage-act{position:absolute;right:16px;bottom:28px;z-index:4}
+.voyage-hint{position:absolute;left:12px;bottom:12px;z-index:3;margin:0;color:var(--mute);font-size:14px}
+#voyageStick{display:none;position:absolute;left:18px;bottom:48px;width:112px;height:112px;border-radius:50%;border:1px solid var(--line);background:rgba(7,11,20,.45);z-index:4}
+#voyageStick i{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:rgba(255,241,201,.85)}
+@media (pointer:coarse){#voyageStick{display:block}.voyage-hint{display:none}}
+.voyage-hud{position:absolute;left:12px;right:12px;top:118px;z-index:3;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;pointer-events:none}
+.voyage-hud button,.voyage-dots{pointer-events:auto}
+.voyage-dots{display:flex;gap:6px;flex-wrap:wrap;max-width:70%}
+.voyage-dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--line);background:rgba(7,11,20,.6);padding:0}
+.voyage-dots button.on{background:var(--gold-b);box-shadow:0 0 10px rgba(255,241,201,.8)}
+.voyage-access{display:flex;gap:6px}
+.voyage-access .btn{opacity:.72;padding:6px 10px;font-size:14px}
+#voyageCard{position:absolute;left:12px;bottom:96px;z-index:3;max-height:26vh;overflow:auto}
+body.voyage-on .text-world,body.voyage-on section.text-world{display:none}
+body.voyage-on .hero,body.voyage-on #vision,body.voyage-on #phase1,body.voyage-on #energie,body.voyage-on #kabellos,body.voyage-on #ladezonen,body.voyage-on #produkte,body.voyage-on #cablefree,body.voyage-on #phase2,body.voyage-on #reise,body.voyage-on #warum,body.voyage-on #zusammen,body.voyage-on #galactic,body.voyage-on #fahrplan,body.voyage-on #energie-all,body.voyage-on #energienetz,body.voyage-on #wasser,body.voyage-on #schutzschild,body.voyage-on #aufbau,body.voyage-on #roadmap,body.voyage-on #manifest,body.voyage-on #stand,body.voyage-on #join{display:none}
+body.voyage-lite #voyageTrack{height:0}
+body.voyage-lite #voyageStage{position:relative;height:auto;min-height:40vh}
+body.voyage-lite #voyageCanvas{display:none}
+@media (max-width:860px){
+  .voyage-hud{top:132px}
+  #voyageTrack{height:1600vh}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
+  .crawl-stage{animation:none;transform:translateX(-50%);bottom:auto;top:16%}
 }

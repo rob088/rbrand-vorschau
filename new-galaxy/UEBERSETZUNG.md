@@ -17,6 +17,6 @@ Ein Muttersprachler sollte gegenlesen:
 - Koreanisch
 - Indonesisch
 
-Längere Texte der 3D-Welt, die noch nicht in der jeweiligen Sprache vorliegen, fallen auf Englisch zurück. Markennamen bleiben unverändert: New Galaxy, Galactic Living, Venus X Earth Living, My Galaxy.
+Die längeren Texte der 3D-Welt liegen in `assets/i18n/world-copy/` für alle zwölf Sprachen. Markennamen bleiben unverändert: New Galaxy, Galactic Living, Venus X Earth Living, My Galaxy.
 
 Die Spracherkennung nutzt nur `navigator.languages` und die gespeicherte Wahl in `localStorage`. Es gibt keine IP-Ortung und keinen externen Übersetzungsdienst.

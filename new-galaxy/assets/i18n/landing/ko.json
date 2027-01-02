@@ -3,12 +3,12 @@
   "ui": {
     "lang": "언어",
     "enter": "3D 세계로 들어가기",
-    "heroKicker": "New Galaxy · Phase 1 Neue Welt",
+    "heroKicker": "New Galaxy · Phase 1 새로운 세계",
     "heroTitle": "새로운 시대가 시작됩니다",
-    "heroLead": "먼저 이 세계를 다시 세웁니다. Neue Welt가 중심입니다. New Galaxy는 전체 이름과 전망으로 남습니다.",
+    "heroLead": "먼저 이 세계를 다시 세웁니다. 새로운 세계가 중심입니다. New Galaxy는 전체 이름과 전망으로 남습니다.",
     "visionT": "비전",
     "vision": "모든 사람은 평등합니다. 조건 없는 기본소득이 삶을 받칩니다. 일은 자발적입니다. 도시는 자연과 깨끗한 에너지와 이어집니다. 이 비전은 어느 나라에도 매이지 않습니다.",
-    "p1T": "1단계 · Neue Welt",
+    "p1T": "1단계 · 새로운 세계",
     "p1": "The Earth city is the entry: dome agora, basic income, free work, energy, nature, the wireless world and the first products of our own.",
     "p2T": "2단계 · New Galaxy",
     "p2": "Then the outlook. First the Moon station at the south pole, then the underwater city, Mars, the star map, energy in space and energy roads. Science fiction stays marked as vision.",
@@ -75,7 +75,12 @@
     "joinNav": "참여",
     "joinPublic": "이 기록은 공개됩니다. 개인 정보는 적지 마세요.",
     "joinJourney": "은하 여행으로",
-    "joinApply": "참여"
+    "joinApply": "참여",
+    "voyagePrev": "뒤로",
+    "voyageNext": "다음",
+    "voyageSkip": "다음 정거장으로",
+    "voyageAct": "상호작용",
+    "voyageHint": "WASD 또는 방향키로 걷습니다. E 또는 버튼으로 상호작용합니다."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -364,5 +369,54 @@
         ]
       ]
     }
+  },
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "새로운 시대가 시작됩니다",
+    "skip": "건너뛰기",
+    "replay": "소개 다시 보기",
+    "lines": [
+      "모든 사람은 평등합니다.",
+      "무조건적 기본소득이 삶을 받칩니다. 일은 자유롭게 선택합니다.",
+      "먼저 이 세계를 다시 세웁니다. 새로운 세계가 시작입니다.",
+      "그다음 태양계에 Galactic Living이 열립니다. 모두를 위한 자리가 있습니다.",
+      "왜 지금인가: 에너지, 지구 보호, 우주에 대한 공정한 접근이 오늘 결정되고 있습니다.",
+      "함께 짓고 싶은 사람을 초대합니다. 우리는 함께 짓습니다.",
+      "그다음 시야가 더 열립니다. 별들 사이의 삶, 지구에서 먼 세계까지."
+    ]
+  },
+  "missions": {
+    "earth": [
+      "지구",
+      "카메라가 지구와 새로운 세계로 내려갑니다."
+    ],
+    "home": [
+      "집",
+      "당신은 캐릭터입니다. 충전 섬으로 걸어가 휴대전화를 내려놓으세요. 주방과 세탁기는 케이블 없이 충전됩니다. 문은 도시로 이어집니다."
+    ],
+    "city": [
+      "새로운 세계",
+      "운하, 유리 돔, 광장. 발사대에서 우주선에 탑니다."
+    ],
+    "flight": [
+      "비행",
+      "우주선이 달로 날아갑니다."
+    ],
+    "moon": [
+      "달",
+      "기지는 한 걸음씩 자랍니다. 먼저 땅, 그다음 원자로와 태양광, 그다음 돔과 수영장."
+    ],
+    "roads": [
+      "길",
+      "금빛 에너지 길과 청록 물길이 중계기를 지납니다."
+    ],
+    "l5": [
+      "L5",
+      "L5 식민지는 중간 기지입니다."
+    ],
+    "venus": [
+      "Venus X Earth Living",
+      "두 번째 지구는 구름 도시에서 시작합니다."
+    ]
   }
 }

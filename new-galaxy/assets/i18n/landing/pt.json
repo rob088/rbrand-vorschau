@@ -3,12 +3,12 @@
   "ui": {
     "lang": "Idioma",
     "enter": "Entrar no mundo 3D",
-    "heroKicker": "New Galaxy · Phase 1 Neue Welt",
+    "heroKicker": "New Galaxy · Phase 1 Novo Mundo",
     "heroTitle": "Uma nova era começa",
-    "heroLead": "Primeiro este mundo é reconstruído. Neue Welt é o núcleo. New Galaxy continua o nome geral e o olhar adiante.",
+    "heroLead": "Primeiro este mundo é reconstruído. Novo Mundo é o núcleo. New Galaxy continua o nome geral e o olhar adiante.",
     "visionT": "Visão",
     "vision": "Todas as pessoas são iguais. Uma renda básica incondicional sustenta a vida. O trabalho é voluntário. As cidades se unem à natureza e à energia limpa. A visão não pertence a nenhum país.",
-    "p1T": "Fase 1 · Neue Welt",
+    "p1T": "Fase 1 · Novo Mundo",
     "p1": "The Earth city is the entry: dome agora, basic income, free work, energy, nature, the wireless world and the first products of our own.",
     "p2T": "Fase 2 · New Galaxy",
     "p2": "Then the outlook. First the Moon station at the south pole, then the underwater city, Mars, the star map, energy in space and energy roads. Science fiction stays marked as vision.",
@@ -75,7 +75,12 @@
     "joinNav": "Participar",
     "joinPublic": "O registo fica visível ao público. Por favor não introduza dados privados.",
     "joinJourney": "Ir para a viagem galáctica",
-    "joinApply": "Participar"
+    "joinApply": "Participar",
+    "voyagePrev": "Voltar",
+    "voyageNext": "Seguinte",
+    "voyageSkip": "Saltar para a próxima estação",
+    "voyageAct": "Interagir",
+    "voyageHint": "WASD ou as setas andam. E ou o botão interage."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -364,5 +369,54 @@
         ]
       ]
     }
+  },
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "Começa uma nova era",
+    "skip": "Saltar",
+    "replay": "Repetir intro",
+    "lines": [
+      "Todas as pessoas são iguais.",
+      "Um rendimento básico incondicional sustenta a vida. O trabalho continua livremente escolhido.",
+      "Primeiro reconstruímos este mundo. O Novo Mundo é o começo.",
+      "Depois abre-se Galactic Living no sistema solar. Há lugar para todos.",
+      "Porquê agora: energia, proteção da Terra e acesso justo ao espaço estão a ser decididos hoje.",
+      "Quem quiser construir é convidado. Construímos isto juntos.",
+      "Depois o olhar abre-se: vida entre as estrelas, da Terra a mundos distantes."
+    ]
+  },
+  "missions": {
+    "earth": [
+      "Terra",
+      "A câmara desce até à Terra e ao Novo Mundo."
+    ],
+    "home": [
+      "Casa",
+      "És o Charakter. Caminha até à ilha de carga e pousa o telemóvel. Cozinha e máquina de lavar carregam sem cabo. A porta leva à cidade."
+    ],
+    "city": [
+      "Novo Mundo",
+      "Canais, cúpula de vidro e ágora. Na plataforma entras na nave."
+    ],
+    "flight": [
+      "Voo",
+      "A nave voa até à Lua."
+    ],
+    "moon": [
+      "Lua",
+      "A estação cresce passo a passo: primeiro o chão, depois reator e solar, depois cúpula e piscina."
+    ],
+    "roads": [
+      "Caminhos",
+      "Os caminhos dourados de energia e os turquesa de água passam por relés."
+    ],
+    "l5": [
+      "L5",
+      "A colónia em L5 é a estação intermédia."
+    ],
+    "venus": [
+      "Venus X Earth Living",
+      "A segunda Terra começa como cidade nas nuvens."
+    ]
   }
 }

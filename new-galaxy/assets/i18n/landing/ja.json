@@ -3,12 +3,12 @@
   "ui": {
     "lang": "言語",
     "enter": "3D世界に入る",
-    "heroKicker": "New Galaxy · Phase 1 Neue Welt",
+    "heroKicker": "New Galaxy · Phase 1 新しい世界",
     "heroTitle": "新しい時代が始まる",
-    "heroLead": "まずこの世界を作り変えます。Neue Welt が中心です。New Galaxy は全体の名前と展望のままです。",
+    "heroLead": "まずこの世界を作り変えます。新しい世界 が中心です。New Galaxy は全体の名前と展望のままです。",
     "visionT": "ビジョン",
     "vision": "すべての人は平等です。無条件のベーシックインカムが生活を支えます。仕事は自由意志です。都市は自然とクリーンエネルギーに溶け合います。このビジョンはどの国にも属しません。",
-    "p1T": "第1段階 · Neue Welt",
+    "p1T": "第1段階 · 新しい世界",
     "p1": "The Earth city is the entry: dome agora, basic income, free work, energy, nature, the wireless world and the first products of our own.",
     "p2T": "第2段階 · New Galaxy",
     "p2": "Then the outlook. First the Moon station at the south pole, then the underwater city, Mars, the star map, energy in space and energy roads. Science fiction stays marked as vision.",
@@ -75,7 +75,12 @@
     "joinNav": "参加",
     "joinPublic": "この記入は公開されます。個人情報は書かないでください。",
     "joinJourney": "銀河の旅へ",
-    "joinApply": "参加"
+    "joinApply": "参加",
+    "voyagePrev": "戻る",
+    "voyageNext": "次へ",
+    "voyageSkip": "次のステーションへ",
+    "voyageAct": "調べる",
+    "voyageHint": "WASDか矢印で歩きます。Eかボタンで調べます。"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -364,5 +369,54 @@
         ]
       ]
     }
+  },
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "新しい時代が始まる",
+    "skip": "スキップ",
+    "replay": "導入をもう一度",
+    "lines": [
+      "すべての人は平等です。",
+      "無条件のベーシックインカムが生活を支えます。仕事は自由に選べます。",
+      "まずこの世界を作り変えます。新しい世界が出発点です。",
+      "そのあと太陽系に Galactic Living が開きます。すべての人に場所があります。",
+      "なぜ今か。エネルギー、地球の守り、宇宙への公正な入り口が、今日決められています。",
+      "一緒に作りたい人を招きます。私たちは共に作ります。",
+      "そのあと視界はさらに開きます。星々のあいだの暮らし、地球から遠い世界まで。"
+    ]
+  },
+  "missions": {
+    "earth": [
+      "地球",
+      "カメラは地球へ降り、新しい世界へ入ります。"
+    ],
+    "home": [
+      "住まい",
+      "あなたがキャラクターです。充電の島へ歩き、電話を置きます。台所と洗濯機はケーブルなしで充電します。扉は街へ続きます。"
+    ],
+    "city": [
+      "新しい世界",
+      "運河、ガラスのドーム、広場。発射台で船に乗ります。"
+    ],
+    "flight": [
+      "飛行",
+      "船は月へ飛びます。"
+    ],
+    "moon": [
+      "月",
+      "基地は一歩ずつ育ちます。まず地面、次に炉と太陽光、それからドームと池。"
+    ],
+    "roads": [
+      "道",
+      "金色のエネルギーの道と青緑の水の道が中継を通ります。"
+    ],
+    "l5": [
+      "L5",
+      "L5のコロニーは途中の基地です。"
+    ],
+    "venus": [
+      "Venus X Earth Living",
+      "第二の地球は雲の街から始まります。"
+    ]
   }
 }

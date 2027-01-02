@@ -3,12 +3,12 @@
   "ui": {
     "lang": "Bahasa",
     "enter": "Masuk ke dunia 3D",
-    "heroKicker": "New Galaxy · Phase 1 Neue Welt",
+    "heroKicker": "New Galaxy · Phase 1 Dunia Baru",
     "heroTitle": "Zaman baru dimulai",
-    "heroLead": "Pertama dunia ini dibangun ulang. Neue Welt adalah intinya. New Galaxy tetap nama keseluruhan dan pandangan ke depan.",
+    "heroLead": "Pertama dunia ini dibangun ulang. Dunia Baru adalah intinya. New Galaxy tetap nama keseluruhan dan pandangan ke depan.",
     "visionT": "Visi",
     "vision": "Semua orang setara. Pendapatan dasar tanpa syarat menopang hidup. Kerja bersifat sukarela. Kota menyatu dengan alam dan energi bersih. Visi ini tidak terikat pada negara mana pun.",
-    "p1T": "Tahap 1 · Neue Welt",
+    "p1T": "Tahap 1 · Dunia Baru",
     "p1": "The Earth city is the entry: dome agora, basic income, free work, energy, nature, the wireless world and the first products of our own.",
     "p2T": "Tahap 2 · New Galaxy",
     "p2": "Then the outlook. First the Moon station at the south pole, then the underwater city, Mars, the star map, energy in space and energy roads. Science fiction stays marked as vision.",
@@ -75,7 +75,12 @@
     "joinNav": "Ikut",
     "joinPublic": "Catatan ini terlihat publik. Mohon jangan menulis data pribadi.",
     "joinJourney": "Ke perjalanan galaksi",
-    "joinApply": "Ikut"
+    "joinApply": "Ikut",
+    "voyagePrev": "Kembali",
+    "voyageNext": "Lanjut",
+    "voyageSkip": "Ke stasiun berikutnya",
+    "voyageAct": "Berinteraksi",
+    "voyageHint": "WASD atau panah untuk berjalan. E atau tombol untuk berinteraksi."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -364,5 +369,54 @@
         ]
       ]
     }
+  },
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "Zaman baru dimulai",
+    "skip": "Lewati",
+    "replay": "Putar intro lagi",
+    "lines": [
+      "Semua orang setara.",
+      "Pendapatan dasar tanpa syarat menopang hidup. Kerja tetap dipilih dengan bebas.",
+      "Pertama kita membangun ulang dunia ini. Dunia Baru adalah awalnya.",
+      "Lalu Galactic Living terbuka di tata surya. Ada tempat untuk semua orang.",
+      "Mengapa sekarang: energi, perlindungan Bumi, dan akses adil ke antariksa sedang diputuskan hari ini.",
+      "Siapa pun yang ingin ikut membangun diundang. Kita membangun ini bersama.",
+      "Lalu pandangan terbuka lebih jauh: hidup di antara bintang, dari Bumi ke dunia yang jauh."
+    ]
+  },
+  "missions": {
+    "earth": [
+      "Bumi",
+      "Kamera turun ke Bumi dan ke Dunia Baru."
+    ],
+    "home": [
+      "Rumah",
+      "Anda adalah Charakter. Berjalan ke pulau pengisian dan letakkan ponsel. Dapur dan mesin cuci mengisi daya tanpa kabel. Pintu menuju kota."
+    ],
+    "city": [
+      "Dunia Baru",
+      "Kanal, kubah kaca, dan agora. Di landasan Anda naik ke kapal."
+    ],
+    "flight": [
+      "Penerbangan",
+      "Kapal terbang ke Bulan."
+    ],
+    "moon": [
+      "Bulan",
+      "Stasiun tumbuh selangkah demi selangkah: mula-mula tanah, lalu reaktor dan surya, lalu kubah dan kolam."
+    ],
+    "roads": [
+      "Jalan",
+      "Jalur energi emas dan jalur air pirus melewati relai."
+    ],
+    "l5": [
+      "L5",
+      "Koloni di L5 adalah stasiun antara."
+    ],
+    "venus": [
+      "Venus X Earth Living",
+      "Bumi kedua dimulai sebagai kota awan."
+    ]
   }
 }

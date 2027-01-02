@@ -3,12 +3,12 @@
   "ui": {
     "lang": "Idioma",
     "enter": "Entrar al mundo 3D",
-    "heroKicker": "New Galaxy · Phase 1 Neue Welt",
+    "heroKicker": "New Galaxy · Phase 1 Nuevo Mundo",
     "heroTitle": "Comienza una nueva era",
-    "heroLead": "Primero se reconstruye este mundo. Neue Welt es el núcleo. New Galaxy sigue siendo el nombre general y la mirada hacia adelante.",
+    "heroLead": "Primero se reconstruye este mundo. Nuevo Mundo es el núcleo. New Galaxy sigue siendo el nombre general y la mirada hacia adelante.",
     "visionT": "Visión",
     "vision": "Todas las personas son iguales. Una renta básica incondicional sostiene la vida. El trabajo es voluntario. Las ciudades se unen con la naturaleza y la energía limpia. La visión no pertenece a ningún país.",
-    "p1T": "Fase 1 · Neue Welt",
+    "p1T": "Fase 1 · Nuevo Mundo",
     "p1": "La ciudad terrestre es la entrada: agora bajo cúpula, renta básica, trabajo libre, energía, naturaleza, mundo inalámbrico y los primeros productos propios.",
     "p2T": "Fase 2 · New Galaxy",
     "p2": "Then the outlook. First the Moon station at the south pole, then the underwater city, Mars, the star map, energy in space and energy roads. Science fiction stays marked as vision.",
@@ -75,7 +75,12 @@
     "joinNav": "Participar",
     "joinPublic": "La entrada es pública. Por favor no escribas datos privados.",
     "joinJourney": "Ir al viaje galáctico",
-    "joinApply": "Participar"
+    "joinApply": "Participar",
+    "voyagePrev": "Atrás",
+    "voyageNext": "Siguiente",
+    "voyageSkip": "Saltar a la siguiente estación",
+    "voyageAct": "Interactuar",
+    "voyageHint": "WASD o las flechas caminan. E o el botón interactúa."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -364,5 +369,54 @@
         ]
       ]
     }
+  },
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "Comienza una nueva era",
+    "skip": "Saltar",
+    "replay": "Repetir intro",
+    "lines": [
+      "Todas las personas son iguales.",
+      "Una renta básica incondicional sostiene la vida. El trabajo sigue siendo libre.",
+      "Primero reconstruimos este mundo. El Nuevo Mundo es el comienzo.",
+      "Después se abre Galactic Living en el sistema solar. Hay sitio para todos.",
+      "Por qué ahora: la energía, la protección de la Tierra y el acceso justo al espacio se deciden hoy.",
+      "Quien quiera construir está invitado. Lo construimos juntos.",
+      "Después la mirada se abre: vida entre las estrellas, de la Tierra a mundos lejanos."
+    ]
+  },
+  "missions": {
+    "earth": [
+      "Tierra",
+      "La cámara desciende a la Tierra y al Nuevo Mundo."
+    ],
+    "home": [
+      "Casa",
+      "Eres el Charakter. Camina a la isla de carga y deja el teléfono. La cocina y la lavadora cargan sin cable. La puerta lleva a la ciudad."
+    ],
+    "city": [
+      "Nuevo Mundo",
+      "Canales, cúpula de vidrio y ágora. En la plataforma subes a la nave."
+    ],
+    "flight": [
+      "Vuelo",
+      "La nave vuela a la Luna."
+    ],
+    "moon": [
+      "Luna",
+      "La estación crece paso a paso: primero el suelo, luego reactor y sol, luego cúpula y piscina."
+    ],
+    "roads": [
+      "Caminos",
+      "Los caminos dorados de energía y los turquesa de agua pasan por relés."
+    ],
+    "l5": [
+      "L5",
+      "La colonia en L5 es la estación intermedia."
+    ],
+    "venus": [
+      "Venus X Earth Living",
+      "La segunda Tierra empieza como ciudad en las nubes."
+    ]
   }
 }

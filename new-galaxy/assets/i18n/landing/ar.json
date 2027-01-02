@@ -3,20 +3,20 @@
   "ui": {
     "lang": "اللغة",
     "enter": "ادخل إلى العالم ثلاثي الأبعاد",
-    "heroKicker": "New Galaxy · Phase 1 Neue Welt",
+    "heroKicker": "New Galaxy · Phase 1 العالم الجديد",
     "heroTitle": "عصر جديد يبدأ",
-    "heroLead": "أولاً يُعاد بناء هذا العالم. Neue Welt هي القلب. ويبقى New Galaxy الاسم الجامع والنظرة إلى الأمام.",
+    "heroLead": "أولاً يُعاد بناء هذا العالم. العالم الجديد هي القلب. ويبقى New Galaxy الاسم الجامع والنظرة إلى الأمام.",
     "visionT": "الرؤية",
     "vision": "كل الناس متساوون. دخل أساسي غير مشروط يحمل الحياة. العمل طوعي. تمتزج المدن بالطبيعة والطاقة النظيفة. هذه الرؤية لا ترتبط بأي بلد.",
-    "p1T": "المرحلة 1 · Neue Welt",
-    "p1": "The Earth city is the entry: dome agora, basic income, free work, energy, nature, the wireless world and the first products of our own.",
+    "p1T": "المرحلة 1 · العالم الجديد",
+    "p1": "مدينة الأرض هي المدخل: ساحة القبة، والدخل الأساسي، والعمل الحر، والطاقة، والطبيعة، والعالم بلا كابلات، وأولى المنتجات الخاصة.",
     "p2T": "المرحلة 2 · New Galaxy",
-    "p2": "Then the outlook. First the Moon station at the south pole, then the underwater city, Mars, the star map, energy in space and energy roads. Science fiction stays marked as vision.",
+    "p2": "ثم النظرة إلى الأمام. أولاً محطة القمر عند القطب الجنوبي، ثم المدينة تحت الماء، والمريخ، وخريطة النجوم، والطاقة في الفضاء، وطرق الطاقة. يبقى الخيال العلمي معلّماً كرؤية.",
     "moonT": "محطة القمر",
-    "moon": "At the south pole, on the sunlit crater rim beside dark craters with water ice. Power from a reactor, 40 kW class, plus solar. Waste heat melts the ice. Estimate: about 0.2 kWh per kg to thaw, roughly 5 kWh per kg for electrolysis. New Galaxy is vision and partner, not a space agency.",
+    "moon": "عند القطب الجنوبي، على حافة فوهة مضاءة بجانب فوهات مظلمة فيها جليد مائي. الطاقة من مفاعل بفئة نحو 40 كيلوواط، ومعه الطاقة الشمسية. الحرارة المهدرة تذيب الجليد. تقدير: نحو 0.2 كيلوواط ساعة لكل كيلوغرام للإذابة، ونحو 5 كيلوواط ساعة لكل كيلوغرام للتحليل الكهربائي. New Galaxy رؤية وشريك، وليست وكالة فضاء.",
     "moonEnter": "ادخل إلى محطة القمر",
     "colonyT": "مستعمرة L5",
-    "colony": "Intermediate station at the Earth–Moon Lagrange point L5. A rotating cylinder produces about 1 g. Inside lie landscape, water, fields and a city. The name Second Earth now belongs to Venus X Earth Living.",
+    "colony": "محطة وسطى عند نقطة لاغرانج L5 بين الأرض والقمر. أسطوانة دوّارة تنتج نحو 1 g. في الداخل منظر وماء وحقول ومدينة. اسم الأرض الثانية يخص الآن Venus X Earth Living.",
     "colonyAmp": "yellow to red",
     "colonyEnter": "ادخل إلى المستعمرة",
     "planT": "القمر نقطة انطلاق",
@@ -25,7 +25,7 @@
     "galNav": "Galactic Living",
     "planNav": "الجدول",
     "fahrT": "جدول المهمة",
-    "fahrMap": "Star map with time slider",
+    "fahrMap": "خريطة النجوم مع شريط الزمن",
     "shieldNav": "درع الأرض",
     "shieldT": "درع الأرض",
     "spaceNav": "الطاقة في الفضاء",
@@ -35,13 +35,13 @@
     "netAlso": "Solar energy network",
     "illus": "رسم توضيحي",
     "energyT": "الطاقة",
-    "energy": "Small modular reactors at the city edge as baseload, with wind, agri-PV, storage and microgrids. Figures for an example city would be estimates. Electrocaloric cooling is future technology.",
+    "energy": "مفاعلات صغيرة معيارية عند طرف المدينة كحمل أساسي، ومعها الرياح والطاقة الشمسية والتخزين والشبكات الصغيرة. أرقام مدينة مثالية تبقى تقديرات. التبريد الكهروحراري تقنية مستقبلية.",
     "wireT": "عالم بلا كابلات",
-    "wire": "Nothing needs to be plugged in. Energy is freely accessible. Devices float above charging islands. A city without any cable at all remains vision.",
+    "wire": "لا شيء يحتاج إلى قابس. الطاقة متاحة بحرية. الأجهزة تعلو فوق جزر الشحن. مدينة بلا أي كابل تبقى رؤية.",
     "chargeT": "مناطق الشحن",
-    "charge": "On long-distance roads one parks for a few minutes on a glowing pad. The car charges without a cable; the lounge invites rest. Wireless high-power charging has been shown in the lab, everyday use in 5–10 years. The battery limits the time.",
+    "charge": "على الطرق البعيدة يتوقف المرء دقائق على سطح مضيء. السيارة تشحن بلا كابل، والردهة تدعو إلى الراحة. الشحن اللاسلكي عالي القدرة ظهر في المختبر، والاستخدام اليومي خلال 5–10 سنوات. البطارية تحدّ الوقت.",
     "prodT": "منتجاتنا",
-    "prod": "The rebuild begins with My Galaxy products: floating charge dock, electrocaloric cooling without refrigerant gas, wireless fast-charge zone. No prices, no invitation to buy.",
+    "prod": "يبدأ إعادة البناء بمنتجات My Galaxy: قاعدة شحن معلّقة، وتبريد كهروحراري بلا غاز تبريد، ومنطقة شحن سريع لاسلكية. لا أسعار ولا دعوة للشراء.",
     "journeyNav": "الرحلة",
     "journeyKicker": "رحلة مجرية",
     "journeyLite": "عرض خفيف: تبقى الرحلة مقروءة كنص.",
@@ -51,11 +51,11 @@
     "cableNav": "Cable Free Living",
     "cableT": "Cable Free Living",
     "prodDockN": "My Galaxy · قاعدة شحن",
-    "prodDockT": "The phone floats a few centimeters above the island and charges without a cable. Laptop and free tilt follow.",
+    "prodDockT": "يعلو الهاتف سنتيمترات قليلة فوق الجزيرة ويشحن بلا كابل. الحاسوب والميل الحر يأتيان بعد ذلك.",
     "prodCoolN": "Electrocaloric cooling",
-    "prodCoolT": "Cooling without refrigerant gas, clearly marked as research and vision.",
+    "prodCoolT": "تبريد بلا غاز تبريد، معلَّم بوضوح كبحث ورؤية.",
     "prodZoneN": "My Galaxy · منطقة شحن سريع",
-    "prodZoneT": "Park briefly, rest, the car charges without being plugged in.",
+    "prodZoneT": "توقّف قليلاً، استرح، والسيارة تشحن بلا قابس.",
     "buildT": "مسارات البناء",
     "planetBtn": "ابنِ كوكباً",
     "oceanBtn": "ابنِ المدينة تحت الماء",
@@ -75,7 +75,12 @@
     "joinNav": "شارك",
     "joinPublic": "هذا التسجيل ظاهر للعموم. يرجى عدم إدخال بيانات خاصة.",
     "joinJourney": "إلى الرحلة المجرية",
-    "joinApply": "شارك"
+    "joinApply": "شارك",
+    "voyagePrev": "رجوع",
+    "voyageNext": "التالي",
+    "voyageSkip": "إلى المحطة التالية",
+    "voyageAct": "تفاعل",
+    "voyageHint": "تحرّك بـ WASD أو الأسهم. E أو الزر للتفاعل."
   },
   "text": {
     "whyLead": "الوقت الآن. ليس كتهديد، بل لأن الطاقة والحماية والوصول العادل إلى الفضاء تُحسم اليوم.",
@@ -364,5 +369,54 @@
         ]
       ]
     }
+  },
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "عصر جديد يبدأ",
+    "skip": "تخطٍ",
+    "replay": "إعادة المقدمة",
+    "lines": [
+      "كل الناس متساوون.",
+      "دخل أساسي غير مشروط يحمل الحياة. ويبقى العمل اختياراً حراً.",
+      "أولاً نعيد بناء هذا العالم. العالم الجديد هو البداية.",
+      "ثم ينفتح Galactic Living في النظام الشمسي. هناك مكان للجميع.",
+      "لماذا الآن: الطاقة وحماية الأرض والوصول العادل إلى الفضاء تُحسم اليوم.",
+      "من يريد أن يبني معنا فهو مدعو. نبني هذا معاً.",
+      "ثم يتسع النظر: حياة بين النجوم، من الأرض إلى عوالم بعيدة."
+    ]
+  },
+  "missions": {
+    "earth": [
+      "الأرض",
+      "تهبط الكاميرا إلى الأرض وإلى العالم الجديد."
+    ],
+    "home": [
+      "المسكن",
+      "أنت الشخصية. امشِ إلى جزيرة الشحن وضع الهاتف. المطبخ والغسالة يشحنان بلا كابل. الباب يؤدي إلى المدينة."
+    ],
+    "city": [
+      "العالم الجديد",
+      "قنوات وقبة زجاجية وساحة. عند منصة الإطلاق تصعد إلى السفينة."
+    ],
+    "flight": [
+      "الطيران",
+      "تطير السفينة إلى القمر."
+    ],
+    "moon": [
+      "القمر",
+      "تنمو المحطة خطوة بخطوة: الأرض أولاً، ثم المفاعل والطاقة الشمسية، ثم القبة والمسبح."
+    ],
+    "roads": [
+      "الطرق",
+      "مسارات الطاقة الذهبية ومسارات الماء الفيروزية تمر عبر المرحلات."
+    ],
+    "l5": [
+      "L5",
+      "مستعمرة L5 هي المحطة الوسطى."
+    ],
+    "venus": [
+      "Venus X Earth Living",
+      "تبدأ الأرض الثانية كمدينة في السحب."
+    ]
   }
 }
