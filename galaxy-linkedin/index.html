@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05070f">
+<meta name="description" content="Galaxy LinkedIn – Pitch-Demo: Jede Firma ein Sonnensystem. Entwurf, noindex, nur Beispieldaten.">
+<title>Galaxy · Jede Firma ein Sonnensystem</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="intro-open">
+<canvas id="scene" aria-label="Galaxie mit Sonnensystemen und Team-Planeten"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="labels"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <p class="kicker" id="kicker">Pitch-Demo · Robin Brandt</p>
+    <h1 id="title">Galaxy</h1>
+    <p id="subtitle">Jede Firma ein Sonnensystem</p>
+    <span class="sample" id="sampleBadge">Beispieldaten · fiktive Firmen · keine echten Profile</span>
+  </div>
+  <div class="actions">
+    <button class="btn" id="langBtn" type="button" aria-pressed="false">EN</button>
+    <button class="btn" id="galaxyBtn" type="button">Galaxie</button>
+    <button class="btn" id="introBtn" type="button">Pitch</button>
+    <a class="btn" href="pitch/">Deck</a>
+  </div>
+</header>
+
+<div class="dock" id="dock" hidden></div>
+<p class="hint" id="hint">Sonnensystem antippen · Planet anfliegen · ziehen zum Umschauen</p>
+
+<section id="intro" aria-label="Pitch-Intro">
+  <div class="intro-card">
+    <p class="kicker" id="introKicker">Konzept für LinkedIn</p>
+    <h2 id="introTitle">Jede Firma ein Sonnensystem</h2>
+    <p id="introP1">Jede Firma, die auf LinkedIn existiert, erscheint als eigenes Sonnensystem. Die Sonne in der Mitte ist die Firma, die Planeten sind ihre Teams.</p>
+    <p id="introP2">Wer einen Planeten anfliegt, sieht live, woran das Team arbeitet, welche Tools es nutzt, und kann Blogs und Posts lesen. Eine Galaxie-Übersicht macht den Wechsel zwischen Firmen leicht.</p>
+    <p id="introP3">Für LinkedIn entsteht daraus ein räumlicher Einstieg in Employer Branding, Recruiting, echten Teameinblick und mehr Engagement. Mitglieder bleiben, weil Entdecken und Lesen zusammenkommen.</p>
+    <p id="introP4">Diese Demo zeigt drei fiktive Beispielfirmen. Alle Inhalte sind als Beispieldaten gekennzeichnet. Preis nach Absprache.</p>
+    <div class="intro-meta">
+      <span class="chip" id="chip1">Employer Branding</span>
+      <span class="chip" id="chip2">Recruiting</span>
+      <span class="chip" id="chip3">Teameinblick</span>
+      <span class="chip" id="chip4">Engagement</span>
+    </div>
+    <div class="intro-actions">
+      <button class="btn primary" id="enterBtn" type="button">Galaxie betreten</button>
+      <a class="btn" href="pitch/">Zur Präsentation</a>
+    </div>
+    <p class="fine" id="introFine">Entwurf · noindex · keine echten Firmen, keine Logos Dritter, keine echten Personen.</p>
+  </div>
+</section>
+
+<aside id="panel" hidden aria-live="polite">
+  <button class="close" id="closePanel" type="button" aria-label="Schließen">×</button>
+  <p class="panel-kicker" id="panelKicker">Team-Planet · Beispieldaten</p>
+  <h2 id="panelTitle">Engineering</h2>
+  <p class="panel-sub" id="panelSub">Nordlicht Robotics</p>
+  <div class="tabs" id="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="live" aria-selected="true">Live</button>
+    <button type="button" role="tab" data-tab="tools" aria-selected="false">Tools</button>
+    <button type="button" role="tab" data-tab="blog" aria-selected="false">Blog</button>
+    <button type="button" role="tab" data-tab="posts" aria-selected="false">Posts</button>
+  </div>
+  <div id="panelBody"></div>
+</aside>
+
+<div id="fallback">Diese Demo braucht WebGL. Bitte einen aktuellen Browser verwenden.</div>
+
+<noscript><p style="padding:24px;color:#fff">Diese Pitch-Demo braucht JavaScript.</p></noscript>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

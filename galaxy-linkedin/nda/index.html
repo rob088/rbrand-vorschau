@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mutual NDA · Galaxy · Vorlage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="warn">Vorlage – vor Verwendung juristisch prüfen lassen. · Template – have this legally reviewed before use.</p>
+<nav>
+  <a href="../">Demo</a>
+  <a href="../pitch/">Pitch</a>
+  <a href="nda-de.md">Markdown DE</a>
+  <a href="nda-en.md">Markdown EN</a>
+  <a href="nda-de.pdf">PDF DE</a>
+  <a href="nda-en.pdf">PDF EN</a>
+  <button type="button" id="langBtn">EN</button>
+</nav>
+<article id="de" class="doc"></article>
+<article id="en" class="doc" hidden></article>
+<script>
+const warn = 'Vorlage – vor Verwendung juristisch prüfen lassen.';
+async function load(){
+  const de = await fetch('nda-de.md').then(r => r.text());
+  const en = await fetch('nda-en.md').then(r => r.text());
+  document.getElementById('de').innerHTML = md(de);
+  document.getElementById('en').innerHTML = md(en);
+}
+function md(src){
+  return src.split('\n').map(line => {
+    if(line.startsWith('# ')) return `<h1>${esc(line.slice(2))}</h1>`;
+    if(line.startsWith('## ')) return `<h2>${esc(line.slice(3))}</h2>`;
+    if(line.startsWith('- ')) return `<li>${inline(line.slice(2))}</li>`;
+    if(!line.trim()) return '';
+    return `<p>${inline(line)}</p>`;
+  }).join('\n').replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
+}
+function inline(s){
+  return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+}
+function esc(s){ return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+let lang = 'de';
+document.getElementById('langBtn').onclick = () => {
+  lang = lang === 'de' ? 'en' : 'de';
+  document.getElementById('de').hidden = lang !== 'de';
+  document.getElementById('en').hidden = lang !== 'en';
+  document.getElementById('langBtn').textContent = lang === 'de' ? 'EN' : 'DE';
+  document.documentElement.lang = lang;
+};
+load();
+</script>
+</body>
+</html>

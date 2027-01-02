@@ -1,0 +1,56 @@
+@font-face{font-family:"Philosopher";src:url("../assets/Philosopher-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Philosopher";src:url("../assets/Philosopher-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+:root{--ink:#f6f1e6;--muted:#c9c2b2;--gold:#e4c98a;--gold-b:#f7e7b8;--line:rgba(228,201,138,.28);--deep:#05070f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--deep);color:var(--ink);font-family:"Philosopher","Palatino Linotype",Palatino,Georgia,serif}
+body{overflow:hidden}
+.stars{position:fixed;inset:0;background:
+  radial-gradient(ellipse at 20% 20%,rgba(80,120,200,.18),transparent 40%),
+  radial-gradient(ellipse at 80% 70%,rgba(228,201,138,.1),transparent 42%),
+  #05070f}
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;padding:14px 18px}
+.bar a,.bar button{color:var(--gold-b);background:rgba(8,12,24,.55);border:1px solid var(--line);border-radius:999px;padding:7px 12px;text-decoration:none;font:inherit;cursor:pointer}
+.bar-actions{display:flex;gap:8px}
+#deck{position:relative;z-index:2;height:100%;display:grid;place-items:center;padding:72px 24px 84px}
+.slide{width:min(980px,100%);min-height:min(68vh,620px);padding:36px 40px;border-radius:28px;
+  background:linear-gradient(180deg,rgba(16,22,40,.92),rgba(8,10,20,.94));border:1px solid var(--line);
+  box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.kicker{margin:0;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:12px}
+.slide h1,.slide h2{margin:10px 0 14px;font-weight:400;line-height:1.12;color:var(--gold-b)}
+.slide h1{font-size:clamp(34px,5vw,56px)}
+.slide h2{font-size:clamp(28px,4vw,42px)}
+.slide p,.slide li{font-size:clamp(16px,2vw,20px);line-height:1.5;color:#ebe4d6}
+.slide a{color:var(--gold-b)}
+.slide ul{margin:8px 0 0;padding-left:1.15em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.card{padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.card h3{margin:0 0 6px;font-weight:400;color:var(--gold-b);font-size:18px}
+.card p{margin:0;font-size:15px}
+.demo{margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;height:280px;background:#05070f}
+.demo iframe{width:100%;height:100%;border:0}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.links a{color:#1a1408;background:linear-gradient(180deg,#f3e2b0,#d4b56a);border-radius:999px;padding:8px 14px;text-decoration:none}
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:16px;padding:14px}
+.pager button{color:var(--gold-b);background:rgba(8,12,24,.55);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+#pageLabel{color:var(--muted);letter-spacing:.12em}
+
+@media (max-width:760px){
+  .slide{padding:22px 18px;min-height:auto}
+  .grid{grid-template-columns:1fr}
+  .demo{height:200px}
+  body{overflow:auto}
+}
+
+body.print-all{overflow:auto}
+body.print-all #deck{display:block;height:auto}
+body.print-all .slide{margin:18px auto}
+
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body{overflow:visible;background:#05070f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar,.pager,.stars{display:none!important}
+  #deck{display:block;height:auto;padding:0}
+  .slide{display:block!important;width:100%;min-height:170mm;page-break-after:always;break-after:page;box-shadow:none;margin:0 0 8mm}
+  .demo{display:none}
+}
