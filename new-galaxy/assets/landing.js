@@ -42,7 +42,15 @@ const COPY = {
     chargeT: "Ladezonen",
     charge: "An Fernstraßen parkt man wenige Minuten auf einer leuchtenden Fläche. Das Auto lädt ohne Kabel, die Lounge lädt zum Ausruhen ein. Kabelloses Hochleistungsladen ist im Labor gezeigt, im Alltag in 5–10 Jahren. Die Batterie begrenzt die Zeit.",
     prodT: "Unsere Produkte",
-    prod: "Der Umbau beginnt mit eigenen Produkten: schwebendes Lade-Dock, elektrokalorische Kühlung ohne Kältemittel-Gas, kabellose Schnell-Ladezone. Keine Preise, keine Kaufaufforderung.",
+    prod: "Der Umbau beginnt mit eigenen Produkten von My Galaxy: schwebendes Lade-Dock, elektrokalorische Kühlung ohne Kältemittel-Gas, kabellose Schnell-Ladezone. Keine Preise, keine Kaufaufforderung.",
+    cableNav: "Cable Free Living",
+    cableT: "Cable Free Living",
+    prodDockN: "My Galaxy · Lade-Dock",
+    prodDockT: "Das Handy schwebt wenige Zentimeter über der Insel und lädt ohne Kabel. Laptop und freie Neigung folgen.",
+    prodCoolN: "Elektrokalorische Kühlung",
+    prodCoolT: "Kühlung ohne Kältemittel-Gas, klar als Forschung und Vision markiert.",
+    prodZoneN: "My Galaxy · Schnell-Ladezone",
+    prodZoneT: "Kurz parken, entspannen, das Auto lädt ohne Einstecken.",
     buildT: "Aufbauprozesse",
     planetBtn: "Planet aufbauen",
     oceanBtn: "Unterwasserstadt aufbauen",
@@ -98,7 +106,15 @@ const COPY = {
     chargeT: "Charge zones",
     charge: "On long-distance roads one parks for a few minutes on a glowing pad. The car charges without a cable; the lounge invites rest. Wireless high-power charging has been shown in the lab, everyday use in 5–10 years. The battery limits the time.",
     prodT: "Our products",
-    prod: "The rebuild begins with products of our own: floating charge dock, electrocaloric cooling without refrigerant gas, wireless fast-charge zone. No prices, no invitation to buy.",
+    prod: "The rebuild begins with My Galaxy products: floating charge dock, electrocaloric cooling without refrigerant gas, wireless fast-charge zone. No prices, no invitation to buy.",
+    cableNav: "Cable Free Living",
+    cableT: "Cable Free Living",
+    prodDockN: "My Galaxy · charge dock",
+    prodDockT: "The phone floats a few centimeters above the island and charges without a cable. Laptop and free tilt follow.",
+    prodCoolN: "Electrocaloric cooling",
+    prodCoolT: "Cooling without refrigerant gas, clearly marked as research and vision.",
+    prodZoneN: "My Galaxy · fast-charge zone",
+    prodZoneT: "Park briefly, rest, the car charges without being plugged in.",
     buildT: "Build processes",
     planetBtn: "Build a planet",
     oceanBtn: "Build the underwater city",
@@ -187,6 +203,7 @@ function apply(){
   renderWater();
   renderGalactic();
   renderFahrplan();
+  renderCable();
   document.getElementById("venusTitle").textContent = VENUS_X_NAME;
   document.getElementById("venusEnter").textContent = lang === "de" ? VENUS_X_NAME + " betreten" : "Enter " + VENUS_X_NAME;
   document.getElementById("venusLead").textContent = lang === "de"
@@ -196,6 +213,39 @@ function apply(){
 
 let missionData = null;
 fetch("assets/mission-windows.json").then(r => r.json()).then(data => { missionData = data; renderFahrplan(); }).catch(() => {});
+
+function renderCable(){
+  const de = lang === "de";
+  document.getElementById("cableLead").textContent = de
+    ? "Im Haus stehen Waschmaschine, Ofen und Küchengeräte sowie der Glastür-Kühlschrank My Fridge, My Ice Portal Edition, auf einer Ladefläche im Boden oder in der Arbeitsplatte. Am Gerät gibt es keine Steckdose und kein Kabel. Die Ladeprodukte dafür tragen die Marke My Galaxy."
+    : "In the home, the washing machine, oven and kitchen appliances, and the glass-door fridge My Fridge, My Ice Portal Edition, stand on a pad in the floor or the countertop. The appliance has no socket and no cable. The charging products for this carry the My Galaxy brand.";
+  const cards = de ? [
+    ["Waschmaschine", "Steht auf einer Fläche im Boden. Feste Position, nahes induktives Koppeln."],
+    ["Ofen und Küche", "Die Fläche liegt in der Arbeitsplatte. Heizgeräte brauchen dieselbe feste Nähe."],
+    ["My Fridge", "My Ice Portal Edition, Glastür. Der Kühlschrank steht auf der Fläche, ohne Kabel am Gerät."]
+  ] : [
+    ["Washing machine", "Stands on a pad in the floor. Fixed position, close inductive coupling."],
+    ["Oven and kitchen", "The pad sits in the countertop. Heating appliances need the same close, fixed placement."],
+    ["My Fridge", "My Ice Portal Edition, glass door. The fridge stands on the pad, with no cable on the appliance."]
+  ];
+  document.getElementById("cableCards").innerHTML = cards.map(c => `<article class="card"><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join("");
+  document.getElementById("cableKi").textContent = de
+    ? "Quelle: Der Standard Ki Cordless Kitchen des Wireless Power Consortium überträgt bis 2200 Watt induktiv. Das Gerät steht über dem Sender. Wird es weggenommen, schaltet die Leistung ab. Im Mai 2025 hatten die ersten Ki-Produkte die Zertifizierungsprüfung bestanden. Die Leistung kam zuerst in Induktionskochfelder oder eigenständige Einheiten. Unter der Arbeitsplatte verdeckte Sender waren damals als nächste Stufe in Entwicklung."
+    : "Source: the Wireless Power Consortium standard Ki Cordless Kitchen transfers up to 2200 watts inductively. The appliance sits above the transmitter. If it is removed, power switches off. In May 2025 the first Ki products had passed certification testing. Power first came in induction cooktops or standalone units. Transmitters concealed under the countertop were then in development as the next step.";
+  const scene = de ? {
+    wash: "Waschmaschine", washSub: "Ladefläche im Boden · feste Position",
+    oven: "Ofen und Küchengeräte", ovenSub: "Fläche in der Arbeitsplatte · nahes Koppeln",
+    fridge: "My Fridge", fridgeSub: "My Ice Portal Edition · Glastür"
+  } : {
+    wash: "Washing machine", washSub: "Pad in the floor · fixed position",
+    oven: "Oven and kitchen appliances", ovenSub: "Pad in the countertop · close coupling",
+    fridge: "My Fridge", fridgeSub: "My Ice Portal Edition · glass door"
+  };
+  document.querySelectorAll("[data-scene]").forEach(el => { el.textContent = scene[el.dataset.scene]; });
+  document.getElementById("cableHonest").textContent = de
+    ? "Ehrlich: Für Geräte mit Heizleistung wie Ofen oder Waschmaschine braucht es nahes induktives Koppeln und eine feste Position. Ki nennt bis 2,2 kW. Ein Gerät, das mehr braucht, liegt außerhalb dieser veröffentlichten Grenze. Die Ladezonen im Haus folgen derselben Einordnung wie die Kabellose Welt und Cities without cables: keine Fantasiewerte. Der Netzanschluss im Gebäude bleibt eine Leitung. Eine Wohnung ganz ohne jede Leitung bleibt Vision."
+    : "Honestly: appliances with heating power, such as an oven or washing machine, need close inductive coupling and a fixed position. Ki states up to 2.2 kW. An appliance that needs more sits outside that published limit. Charging zones in the home follow the same assessment as the wireless world and Cities without cables: no fantasy figures. The building's grid connection remains a cable. A home without any cable at all remains vision.";
+}
 
 function renderGalactic(){
   const g = GALACTIC[lang];

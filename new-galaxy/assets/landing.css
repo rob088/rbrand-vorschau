@@ -48,7 +48,25 @@ section{padding:72px 0;border-top:1px solid rgba(228,201,138,.12);scroll-margin-
 .amp.vision{background:#5a3d78}
 .amp.mixed{background:linear-gradient(90deg,#1d6b45,#8a6a1d)}
 .media.map{background:#070b14}
-.media.map img{object-fit:contain;background:#070b14}
+.media.map img{object-fit:contain;background:#070b14;min-height:0;height:auto}
+#cablefree .media img{width:100%;height:auto}
+.cable-scene{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:22px;background:#0b1220;display:grid;gap:14px}
+.cable-scene article{border:1px solid var(--line);border-radius:18px;padding:18px 14px 16px;text-align:center;background:#121a2b}
+.cable-scene strong{display:block;margin-top:12px;color:var(--gold-b);font-size:22px;font-weight:400}
+.cable-scene span{display:block;margin-top:4px;color:var(--mute);font-size:16px;line-height:1.35}
+.cable-scene figcaption{position:static;display:inline-block;margin-top:2px}
+.device{margin:0 auto;background:#f4f0e6;border:3px solid #d4b36a;position:relative}
+.device i{display:block;background:#1a3038}
+.washer{width:92px;height:104px;border-radius:12px}
+.washer i{width:46px;height:46px;border-radius:50%;margin:28px auto 0;border:3px solid #d4b36a}
+.oven{width:108px;height:72px;border-radius:10px;margin-top:8px}
+.oven i{width:64px;height:32px;border-radius:6px;margin:18px auto 0;background:#3a2a18}
+.fridge{width:96px;height:128px;border-radius:10px}
+.fridge i{width:68px;height:96px;border-radius:6px;margin:14px auto 0;background:#9ad7e8;opacity:.7}
+.pad{width:140px;height:16px;margin:10px auto 0;border-radius:8px;background:#7ef0e0}
+.counter{padding-top:8px}
+.counter .pad{width:min(220px,70%);margin-top:-8px;position:relative}
+.counter:after{content:"";display:block;height:12px;margin-top:8px;border-radius:6px;background:#f4f0e6}
 .note{color:var(--mute);font-size:16px}
 #spaceList{margin-top:18px}
 #spaceList .card p{font-size:16px}

@@ -43,11 +43,21 @@ Wiederverwendbare Raketen wie Starship senken die Transportkosten von der Erde i
 
 Die ersten selbst entwickelten Produkte, mit denen der Umbau beginnt. Keine Preise, keine Kaufaufforderung.
 
-1. **Schwebendes Lade-Dock** für Handys, später Laptops. Das Gerät wird ruhig über die Insel gehalten und schwebt wenige Zentimeter darüber. Ampel: Schweben und Laden eines Handys über kurze Distanz ist heute in Ansätzen machbar; freie Neigung und Laptop sind in 10–30 Jahren bzw. der nächste Schritt.
+Die Marke für Ladeprodukte und OEM-Pitches ist **My Galaxy**.
+
+1. **My Galaxy · Schwebendes Lade-Dock** für Handys, später Laptops. Das Gerät wird ruhig über die Insel gehalten und schwebt wenige Zentimeter darüber. Ampel: Schweben und Laden eines Handys über kurze Distanz ist heute in Ansätzen machbar; freie Neigung und Laptop sind in 10–30 Jahren bzw. der nächste Schritt.
 2. **Elektrokalorische Kühlung** ohne Kältemittel-Gas. Festkörperkühlung, klar als Forschung und Vision markiert. Sie ersetzt die übrige Wärmeplanung nicht.
-3. **Kabellose Schnell-Ladezone** für Autos. Kurz parken, entspannen, ohne Einstecken laden. Labor: heute demonstriert. Alltag: in 5–10 Jahren. Die Ladezeit begrenzt vor allem die Batterie.
+3. **My Galaxy · Kabellose Schnell-Ladezone** für Autos. Kurz parken, entspannen, ohne Einstecken laden. Labor: heute demonstriert. Alltag: in 5–10 Jahren. Die Ladezeit begrenzt vor allem die Batterie.
 
 Ausführliche interne Produktunterlagen, soweit sie später freigegeben werden, gehören nicht ungeprüft auf die öffentliche Seite.
+
+### Cable Free Living
+
+In Phase 1 gehört dazu der Bereich **Cable Free Living**. Waschmaschine, Ofen und Küchengeräte sowie der Glastür-Kühlschrank **My Fridge, My Ice Portal Edition** stehen auf einer Ladefläche im Boden oder in der Arbeitsplatte. Am Gerät gibt es keine Steckdose und kein Kabel.
+
+Quelle: Wireless Power Consortium, Ki Cordless Kitchen, bis 2200 Watt induktive Leistung: https://www.wirelesspowerconsortium.com/standards/ki-cordless-kitchen/ und das White Paper https://www.wirelesspowerconsortium.com/media/dmlfrgs2/kitchen-white-paper-081823.pdf. Im Mai 2025 meldete das WPC die Zertifizierungsprüfung der ersten Ki-Produkte. Die Leistung kam zuerst in Induktionskochfelder oder eigenständige Einheiten. Unter der Arbeitsplatte verdeckte Sender waren damals als nächste Stufe in Entwicklung: https://www.wirelesspowerconsortium.com/media/i3hiylhk/ki-certification-announcement-media-release-final-rev1-528.pdf.
+
+Ehrlich: Geräte mit Heizleistung wie Ofen oder Waschmaschine brauchen nahes induktives Koppeln und eine feste Position. Ki nennt bis 2,2 kW. Was mehr braucht, liegt außerhalb dieser Grenze. Die Ladezonen im Haus folgen der Kabellosen Welt, ohne Fantasiewerte. Der Netzanschluss im Gebäude bleibt eine Leitung.
 
 ---
 
