@@ -5,6 +5,7 @@ import { createAmbient } from "./audio.js";
 import { createWorld, animateCharacter, heightAt as earthHeight, resolveMove as earthResolve, DISTRICT_POS } from "./world.js";
 import { createStarMap, createOcean, createPlanet, createMoon, createColony, createVenus, createPool, createVista } from "./phase2.js";
 import { applyDocumentLang, detectLang, fillLangSelect, loadPack, loc, rememberLang } from "./i18n.js";
+import { applyWorldLocale } from "./world-locale.js";
 
 const canvas = document.getElementById("view");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,7 +16,7 @@ const $ = (s) => document.querySelector(s);
 let lang = "en";
 let worldPack = null;
 function L(obj){ return loc(obj, lang); }
-function C(){ return (lang === "de" || lang === "en") ? lang : "en"; }
+function C(){ return lang; }
 let quality = pickQuality();
 let earth = null;
 let active = null;
@@ -219,7 +220,7 @@ function renderMapNav(){
       const b = document.createElement("button");
       b.className = "btn";
       b.type = "button";
-      b.textContent = body[C()];
+      b.textContent = typeof body === "string" ? body : (body[C()] || body.en || body.de);
       b.addEventListener("click", () => enterWorld(body.world));
       box.appendChild(b);
     });
@@ -633,6 +634,7 @@ function setupInput(){
     lang = $("#btnLang").value;
     rememberLang(lang);
     worldPack = await loadPack("world", lang);
+    await applyWorldLocale(lang);
     applyLang();
   });
   $("#btnManifest").addEventListener("click", () => $("#manifest").classList.add("show"));
@@ -762,6 +764,7 @@ function frame(){
 async function boot(){
   lang = detectLang();
   worldPack = await loadPack("world", lang);
+  await applyWorldLocale(lang);
   applyLang();
   if(!webglOK()){
     document.body.classList.add("nogl");

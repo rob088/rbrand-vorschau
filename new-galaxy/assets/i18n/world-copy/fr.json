@@ -1,0 +1,786 @@
+{
+  "content.DISTRICTS.0": {
+    "name": "Agora du dôme",
+    "kicker": "Centre",
+    "title": "Droits fondamentaux et égalité de statut",
+    "body": "Dans l’Agora du dôme, chacun se rencontre en égal. Les droits fondamentaux s’appliquent sans exception : dignité, liberté et participation. Personne ne se tient au-dessus d’un autre, et personne ne reste invisible. C’est ici que le Nouveau Monde commence comme vie publique partagée. L’espace est lumineux, ouvert et destiné à chaque personne."
+  },
+  "content.DISTRICTS.1": {
+    "name": "Source de lumière",
+    "kicker": "Revenu de base",
+    "title": "Comment circule le revenu de base",
+    "body": "Le revenu de base circule dans la ville comme la lumière : d’une source commune vers chaque personne, sans requête pour la dignité. Il assure la vie afin que le travail puisse naître de la joie. Les flux ici sont une image, non un circuit de paiement. La façon dont le socle commun sera porté plus tard reste une conversation et une vision."
+  },
+  "content.DISTRICTS.2": {
+    "name": "Capsules forestières",
+    "kicker": "Travail et création",
+    "title": "Travail volontaire",
+    "body": "Dans les capsules de verre parmi les arbres, les gens travaillent parce qu’ils veulent créer. La recherche, l’artisanat, l’art et le soin restent vivants. Ceux qui se reposent ne valent pas moins. Ceux qui agissent le font librement. Dans une cuisine ouverte se tient un champ de refroidissement silencieux : le refroidissement électrocalorique, clairement marqué comme vision et technologie future."
+  },
+  "content.DISTRICTS.3": {
+    "name": "Cour de l’énergie",
+    "kicker": "Énergie",
+    "title": "Approvisionnement propre",
+    "body": "En bordure de ville, de petits réacteurs modulaires fournissent une charge de base indépendante de la météo, à l’écart des habitations. Le vent, le soleil en toiture et l’agri-PV, le stockage et un micro-réseau dans chaque quartier s’y joignent, coordonnés par une intelligence directrice. L’énergie est librement accessible. Les chiffres pour une ville d’exemple ne seraient que des estimations."
+  },
+  "content.DISTRICTS.4": {
+    "name": "Terrasses d’eau",
+    "kicker": "Nature et eau",
+    "title": "Canaux, jardins, bateaux en sustentation",
+    "body": "Les canaux portent des bateaux blancs en sustentation à travers les jardins et sous des arches de verre. L’eau rafraîchit la ville, les arbres ombragent les chemins, les jardins suspendus relient les terrasses. La nature n’est pas une marge ; elle est le centre de la vie. En marchant ici, on entend le glissement silencieux des bateaux et l’on voit la lumière turquoise dans l’eau."
+  },
+  "content.DISTRICTS.5": {
+    "name": "Salon de charge rapide",
+    "kicker": "Monde sans fil",
+    "title": "Se garer un instant, la voiture se charge",
+    "body": "Sur la route de longue distance se trouve la zone de charge rapide sans fil. On se gare quelques minutes sur un pad lumineux, on s’assoit dans le salon avec sièges, verdure et écrans, et la voiture se charge sans être branchée. L’énergie est librement accessible. Sur les îlots de charge, un téléphone avec un anneau magnétique flotte à quelques centimètres au-dessus de la surface ; l’inclinaison peut être réglée."
+  },
+  "content.DISTRICTS.6": {
+    "name": "Nos produits",
+    "kicker": "Premiers pas",
+    "title": "Où commence la reconstruction",
+    "body": "Le Nouveau Monde commence avec les produits My Galaxy : le socle de charge flottant pour téléphones et ordinateurs portables, le refroidissement électrocalorique sans gaz réfrigérant, et la zone de charge rapide sans fil pour voitures. Cable Free Living place des pads de charge sous la machine à laver, les appareils de cuisine et My Fridge. Chaque pièce se tient ici comme un objet 3D avec un court texte. Il n’y a ni prix ni invitation à acheter."
+  },
+  "content.MANIFEST": {
+    "title": "New Galaxy – Manifeste",
+    "lead": "D’abord ce monde est reconstruit : la phase 1 s’appelle Nouveau Monde. New Galaxy reste le nom d’ensemble. Une vision, non une loi achevée.",
+    "items": [
+      "Toutes les personnes se tiennent en égales. La dignité s’applique sans exception.",
+      "Chaque personne reçoit un revenu de base inconditionnel qui porte la vie.",
+      "Le travail est volontaire. Ceux qui agissent le font par joie, sens et responsabilité.",
+      "Le repos, le soin et l’apprentissage sont précieux, même lorsqu’ils n’ont pas de prix de marché.",
+      "Les villes se mêlent à la nature. L’eau, les jardins et la roche appartiennent à l’architecture.",
+      "L’énergie est propre, proche et librement accessible à tous.",
+      "Dans le Nouveau Monde, il n’y a pas de câbles. Rien n’a besoin d’être branché.",
+      "Les zones de charge rapide chargent les véhicules en quelques minutes sans câble. Les appareils flottent sur des socles de charge.",
+      "La reconstruction commence par des produits propres : socle de charge, refroidissement sans gaz réfrigérant, zone de charge rapide.",
+      "L’éducation et la création restent ouvertes à chaque personne, tout au long de la vie.",
+      "Après la Terre, New Galaxy ouvre la perspective : ville sous-marine, autre planète, carte des étoiles."
+    ]
+  },
+  "content.OCEAN_DISTRICTS.0": {
+    "name": "Dôme de verre",
+    "kicker": "Sous l’eau",
+    "title": "Ville au fond de la mer",
+    "body": "Sous la mer se dressent des dômes de verre en blanc et or. La lumière tombe à travers l’eau ; les chemins restent secs et lumineux. La ville sous-marine est la phase 2 : une perspective après que la Terre a été reconstruite."
+  },
+  "content.OCEAN_DISTRICTS.1": {
+    "name": "Tubes de verre",
+    "kicker": "Liaison",
+    "title": "Chemins entre les dômes",
+    "body": "Des tubes de verre relient les dômes. Des capsules en sustentation y glissent. On marche protégé, en voyant le corail et la lumière turquoise du courant."
+  },
+  "content.OCEAN_DISTRICTS.2": {
+    "name": "Jardin de corail",
+    "kicker": "Vie",
+    "title": "Corail et algues",
+    "body": "Des jardins de corail et d’algues entourent la ville. Ils appartiennent à l’architecture, non à la marge. L’eau reste un habitat."
+  },
+  "content.OCEAN_DISTRICTS.3": {
+    "name": "Ouvrages de courant",
+    "kicker": "Énergie",
+    "title": "Courant et chaleur",
+    "body": "L’énergie vient du courant océanique et de la chaleur au fond. Les turbines tournent silencieusement ; une source de chaleur s’élève comme de la lumière. L’approvisionnement est conçu sans fil."
+  },
+  "content.PLANET_DISTRICTS.0": {
+    "name": "Dôme pressurisé",
+    "kicker": "Autre planète",
+    "title": "Ville sous verre",
+    "body": "Sur une planète semblable à Mars, la ville se dresse sous de grands dômes pressurisés. Le blanc, l’or, le verre et le vert gardent le même langage visuel que sur la Terre. C’est une perspective, non un chantier proche."
+  },
+  "content.PLANET_DISTRICTS.1": {
+    "name": "Aire d’atterrissage",
+    "kicker": "Arrivée",
+    "title": "Vaisseau spatial générique",
+    "body": "Une aire d’atterrissage reçoit un vaisseau spatial générique. Aucune marque étrangère, aucun signe étranger. L’arrivée reste calme et publique."
+  },
+  "content.PLANET_DISTRICTS.2": {
+    "name": "Champ de bouclier",
+    "kicker": "Atmosphère",
+    "title": "Champ d’énergie au-dessus du dôme",
+    "body": "Un bouclier holographique repose au-dessus du dôme pressurisé. Il retient l’atmosphère imaginée et montre la frontière entre la ville et la planète."
+  },
+  "content.PRODUCTS.0": {
+    "name": "My Galaxy · Socle de charge flottant",
+    "text": "D’abord le téléphone : il est tenu calmement au-dessus de l’îlot magnétique et flotte de quelques centimètres tandis qu’un anneau de lumière montre la charge. L’inclinaison réglable et la version pour ordinateur portable sont l’étape suivante. Pas de prise, pas de câble."
+  },
+  "content.PRODUCTS.1": {
+    "name": "Refroidissement électrocalorique",
+    "text": "Refroidissement à l’état solide sans compresseur classique et sans gaz réfrigérant. De minces couches changent de température dans un champ électrique et transmettent la chaleur. Le produit est conçu comme un premier développement propre et reste clairement marqué comme recherche et vision, non comme un appareil quotidien achevé."
+  },
+  "content.PRODUCTS.2": {
+    "name": "My Galaxy · Zone de charge rapide sans fil",
+    "text": "Sur les plus grandes routes, la voiture se gare quelques minutes sur un pad lumineux et se charge à haute puissance sans câble. À côté se trouve le salon : sièges, verdure, écrans. La charge sans fil à haute puissance a été montrée en laboratoire ; l’usage quotidien est attendu dans 5–10 ans. Le temps de charge est limité surtout par la batterie."
+  },
+  "content.ROADMAP": {
+    "title": "Feuille de route",
+    "lead": "Du Nouveau Monde d’aujourd’hui à New Galaxy. D’abord cette Terre est reconstruite. La galaxie vient ensuite.",
+    "steps": [
+      {
+        "when": "Nouveau Monde aujourd’hui",
+        "title": "Premiers produits",
+        "text": "Socle de charge flottant, refroidissement électrocalorique et zone de charge rapide sans fil. C’est ici que la reconstruction devient visible."
+      },
+      {
+        "when": "Années à venir",
+        "title": "Lieux du Nouveau Monde",
+        "text": "Des zones de charge, des îlots de charge et des écrans interactifs apparaissent dans les villes. L’énergie reste librement accessible, sans câble dans la vie quotidienne."
+      },
+      {
+        "when": "Reconstruction de la Terre",
+        "title": "Phase 1 · Nouveau Monde",
+        "text": "Égalité de statut, revenu de base, travail libre, énergie propre et ville sans fil. C’est le cœur et l’entrée."
+      },
+      {
+        "when": "Perspective",
+        "title": "Ville sous-marine",
+        "text": "Dômes de verre au fond de la mer, tubes, jardins, énergie tirée du courant et de la chaleur."
+      },
+      {
+        "when": "Perspective",
+        "title": "Ville sur une autre planète",
+        "text": "Dômes pressurisés, un champ de bouclier et une aire d’atterrissage générique."
+      },
+      {
+        "when": "New Galaxy",
+        "title": "Carte des étoiles",
+        "text": "Plusieurs mondes, une galaxie. Le nom d’ensemble reste New Galaxy. La phase 2 ouvre le regard au-delà de la Terre."
+      }
+    ]
+  },
+  "content.UI": {
+    "skip": "Passer l’intro",
+    "enter": "Entrer dans le Nouveau Monde",
+    "manifesto": "Manifeste",
+    "roadmap": "Feuille de route",
+    "outlook": "Perspective",
+    "earth": "Nouveau Monde",
+    "soundOn": "Son",
+    "soundOff": "Muet",
+    "lang": "DE",
+    "quality": "Qualité",
+    "hintDesk": "WASD marcher · glisser pour regarder · cliquer un îlot de charge pour poser un appareil · glisser l’appareil pour le tourner",
+    "hintTouch": "Joystick marcher · glisser pour regarder · toucher un îlot pour poser · glisser l’appareil pour le tourner",
+    "hintMap": "Cliquer un monde · les communautés sont les nœuds pâles · le curseur de temps règle les planètes",
+    "placePhone": "Poser le téléphone",
+    "placeLaptop": "Poser l’ordinateur portable",
+    "close": "Fermer",
+    "loading": "Le Nouveau Monde s’éveille …",
+    "introLine": "Un nouvel âge commence",
+    "introSub": "New Galaxy · Phase 1 Nouveau Monde",
+    "introPhase": "D’abord ce monde est reconstruit",
+    "fallback": "Ce monde a besoin de WebGL. Manifeste, feuille de route et quartiers sont disponibles en texte ci-dessous.",
+    "high": "Élevée",
+    "mid": "Moyenne",
+    "low": "Faible",
+    "phase1": "Phase 1 · Nouveau Monde",
+    "phase2": "Phase 2 · New Galaxy",
+    "mapEarth": "Terre · Nouveau Monde",
+    "mapOcean": "Ville sous-marine",
+    "mapPlanet": "Autre planète",
+    "mapTitle": "Carte des étoiles",
+    "mapLead": "La phase 2 est la perspective. La Terre reste le commencement.",
+    "buildMoon": "Construire la station lunaire",
+    "buildPlanet": "Construire une planète",
+    "buildOcean": "Construire la ville sous-marine",
+    "travel": "Voyager",
+    "resources": "Ressources",
+    "space": "Énergie dans l’espace",
+    "next": "Suivant",
+    "prev": "Retour",
+    "grow": "Afficher l’étape",
+    "page": "Vers la page"
+  },
+  "galaxy.AMPEL": {
+    "today": "aujourd’hui",
+    "soon": "dans 10–30 ans",
+    "vision": "Vision"
+  },
+  "galaxy.BUILD_MOON": {
+    "title": "Comment nous construisons la station lunaire",
+    "lead": "Pôle sud, bord de cratère dans la lumière, cratère sombre avec de la glace. New Galaxy est vision et partenaire, non une agence spatiale."
+  },
+  "galaxy.BUILD_MOON.steps.0": {
+    "name": "Avant-poste robotique",
+    "text": "Des robots atterrissent, cartographient le bord du cratère et le cratère sombre, et préparent le site. Les atterrissages lunaires robotiques existent. Un avant-poste durable au pôle sud est l’étape suivante, pas encore la vie quotidienne."
+  },
+  "galaxy.BUILD_MOON.steps.1": {
+    "name": "Énergie et extraction de glace",
+    "text": "Solaire sur le bord du cratère, plus un petit réacteur. NASA Fission Surface Power visait la classe 40 kW ; la croissance est modulaire. La chaleur résiduelle fait fondre la glace. Estimation approximative : le dégel depuis environ −230 °C coûte environ 0.2 kWh par kg d’eau. L’électrolyse en hydrogène et oxygène nécessite environ 5 kWh par kg d’eau. Les systèmes électrocaloriques restent une option future pour l’habitat, non pour la fonte."
+  },
+  "galaxy.BUILD_MOON.steps.2": {
+    "name": "Premiers habitats d’équipage",
+    "text": "Des dômes avec blindage de régolithe, imprimés à partir de poussière lunaire, plus une serre. Les premiers équipages peuvent ainsi vivre protégés. Cela est concevable dans 10–30 ans, non une station d’aujourd’hui."
+  },
+  "galaxy.BUILD_MOON.steps.3": {
+    "name": "Station permanente et relais",
+    "text": "La station reste habitée, ravitaille les vaisseaux en hydrogène et devient le premier relais du réseau d’énergie Terre–Lune. Une station New Galaxy permanente est une vision. Artemis, l’ESA et l’ILRS de la Chine et de la Russie prévoient leurs propres stations dans les années 2030."
+  },
+  "galaxy.BUILD_OCEAN": {
+    "title": "Comment nous construisons une ville sous-marine",
+    "lead": "La ville au fond de la mer grandit aussi par étapes. La pression, l’oxygène et l’énergie suivent la physique de l’eau."
+  },
+  "galaxy.BUILD_OCEAN.steps.0": {
+    "name": "Choix du site",
+    "text": "La profondeur, le courant, le fond marin, les séismes et la distance à la côte sont mesurés. Cartographier le fond de la mer est possible aujourd’hui. Un site de ville a aussi besoin de droit, d’écologie et d’un approvisionnement sûr."
+  },
+  "galaxy.BUILD_OCEAN.steps.1": {
+    "name": "Modules pressurisés",
+    "text": "Des modules étanches retiennent la pression de l’eau. De petits habitats sous-marins et des sous-marins existent aujourd’hui. De grands modules d’habitation au fond pour beaucoup de personnes sont concevables dans 10–30 ans ; une ville entière reste une vision."
+  },
+  "galaxy.BUILD_OCEAN.steps.2": {
+    "name": "Énergie tirée du courant et de la chaleur",
+    "text": "Le courant océanique peut entraîner des turbines ; les différences de température peuvent ajouter de l’approvisionnement. Les centrales à courant existent aujourd’hui comme pilotes et sites côtiers. Alimenter une ville uniquement par le courant et la chaleur locaux est un objectif pour 10–30 ans, non une vie quotidienne achevée."
+  },
+  "galaxy.BUILD_OCEAN.steps.3": {
+    "name": "Oxygène et eau",
+    "text": "L’air respirable vient de réserves, de l’électrolyse ou d’une boucle. L’eau potable doit être dessalée ou apportée depuis la terre. Pour de petits habitats, cela est résolu aujourd’hui. Une ville a besoin de boucles fermées et entretenables."
+  },
+  "galaxy.BUILD_OCEAN.steps.4": {
+    "name": "Jardins",
+    "text": "Les algues et le corail appartiennent au lieu. Les plantes alimentaires poussent sous lumière artificielle à l’intérieur des modules, parce que trop peu de soleil atteint le fond profond. De petits systèmes sont possibles aujourd’hui. De grands jardins sous-marins pour une ville sont concevables dans 10–30 ans."
+  },
+  "galaxy.BUILD_OCEAN.steps.5": {
+    "name": "Liaison avec la surface",
+    "text": "Capsules, puits et navires relient le fond et la côte. De petites liaisons existent aujourd’hui. Une liaison régulière et sûre pour beaucoup de personnes est concevable dans 10–30 ans."
+  },
+  "galaxy.BUILD_OCEAN.steps.6": {
+    "name": "Ville",
+    "text": "Dômes, tubes, jardins et une place publique forment la ville sous-marine. C’est une vision. D’abord la Terre est reconstruite sur la terre ferme."
+  },
+  "galaxy.BUILD_PLANET": {
+    "title": "Comment nous construisons une planète",
+    "lead": "Pas à pas. La physique réelle reste la mesure. Ce qui est science-fiction aujourd’hui est marqué comme vision."
+  },
+  "galaxy.BUILD_PLANET.steps.0": {
+    "name": "Exploration",
+    "text": "Des sondes et des télescopes cartographient le sol, la glace, le rayonnement et les sites d’atterrissage. Cela se fait aujourd’hui pour la Lune et Mars. Aucune construction ne commence sans cette carte."
+  },
+  "galaxy.BUILD_PLANET.steps.1": {
+    "name": "Atterrissage et base",
+    "text": "Un vaisseau atterrit ; une petite base avec sas et abri contre le rayonnement apparaît. Les atterrissages robotiques existent aujourd’hui. Une base habitée en permanence sur la Lune ou Mars se situe dans 10–30 ans, si le lancement, l’atterrissage et l’approvisionnement tiennent."
+  },
+  "galaxy.BUILD_PLANET.steps.2": {
+    "name": "Énergie",
+    "text": "D’abord l’énergie solaire, puis le stockage. Pour la nuit lunaire et les hivers martiens poussiéreux, une base a besoin d’une source indépendante de la météo, comme un petit réacteur. De petits réacteurs de surface sont en développement, non en usage quotidien."
+  },
+  "galaxy.BUILD_PLANET.steps.3": {
+    "name": "Dômes pressurisés et habitat",
+    "text": "Les personnes vivent dans des modules étanches avec leur propre pression d’air. De grands dômes de verre au-dessus d’une ville entière sont une vision. De petits habitats testés viennent d’abord."
+  },
+  "galaxy.BUILD_PLANET.steps.4": {
+    "name": "Eau",
+    "text": "La glace d’eau aux pôles et dans le sol peut être extraite, nettoyée et scindée. La glace est confirmée aujourd’hui. Une économie locale de l’eau fiable est concevable dans 10–30 ans."
+  },
+  "galaxy.BUILD_PLANET.steps.5": {
+    "name": "Atmosphère et jardins",
+    "text": "Les jardins poussent d’abord à l’intérieur de l’habitat, avec lumière, eau et une boucle fermée. Changer toute l’atmosphère d’une planète, la terraformation, est une vision et non une étape proche avec la physique d’aujourd’hui. Mars a trop peu de masse et trop peu de champ magnétique pour un air dense et durable sans réapprovisionnement constant."
+  },
+  "galaxy.BUILD_PLANET.steps.6": {
+    "name": "Ville",
+    "text": "La base devient une ville avec habitations, atelier, jardin et aire d’atterrissage. Une telle ville sur une autre planète est une vision. Le Nouveau Monde sur Terre vient d’abord."
+  },
+  "galaxy.BUILD_PLANET.steps.7": {
+    "name": "Mise en réseau",
+    "text": "Radio, relais et données retardées relient la base, l’orbite et la Terre. La lumière a besoin d’environ 3 à 22 minutes jusqu’à Mars selon la distance. Il n’y a pas de conversation en temps réel à travers cet écart. Un réseau dense parmi de nombreux mondes est une vision."
+  },
+  "galaxy.COLONY_DISTRICTS.0": {
+    "name": "Entrée",
+    "kicker": "Colonie L5",
+    "title": "Dans le cylindre",
+    "body": "La colonie à L5 est un cylindre en rotation et reste une station intermédiaire. La rotation produit environ 1 g. La gravité vient de la masse, non du lieu. Le nom Seconde Terre appartient désormais à Venus X Earth Living."
+  },
+  "galaxy.COLONY_DISTRICTS.1": {
+    "name": "Champs",
+    "kicker": "Paysage",
+    "title": "Champs sur la paroi intérieure",
+    "body": "À l’intérieur se trouvent le paysage et les champs. Ils suivent la courbe du cylindre. Qui s’y tient ressent la rotation comme un poids."
+  },
+  "galaxy.COLONY_DISTRICTS.2": {
+    "name": "Eau",
+    "kicker": "Boucle",
+    "title": "L’eau dans le cylindre",
+    "body": "L’eau circule en boucle fermée, alimentée par les routes de l’eau. Elle est eau potable, oxygène, blindage et propergol."
+  },
+  "galaxy.COLONY_DISTRICTS.3": {
+    "name": "Ville",
+    "kicker": "New Galaxy",
+    "title": "Ville sur la courbe",
+    "body": "La ville suit le style blanc, or, verre et vert. D’abord la colonie se tient au point de Lagrange Terre–Lune L5. Plus tard d’autres suivent sur le chemin vers Mars. Évaluation jaune à rouge : techniquement comprise, mais un effort de construction immense, réalisable seulement avec des ressources de la Lune ou des astéroïdes."
+  },
+  "galaxy.DRIVES.0": {
+    "name": "Chimique",
+    "text": "Les fusées d’aujourd’hui. Forte poussée, beaucoup de propergol. Terre–Lune environ 3 jours. Terre–Mars sur une trajectoire économe environ 7 à 9 mois, seulement dans la fenêtre de lancement."
+  },
+  "galaxy.DRIVES.1": {
+    "name": "Nucléaire-électrique",
+    "text": "Un réacteur alimente des propulseurs ioniques ou à plasma. Très efficace, faible poussée. Des sondes volent déjà ainsi. Les lourds vaisseaux habités ont besoin de bien plus de puissance. Le temps de voyage est souvent de plusieurs mois, non de jours. Pas plus rapide que la lumière."
+  },
+  "galaxy.DRIVES.2": {
+    "name": "Fusion",
+    "text": "Un moteur à fusion pourrait joindre forte poussée et haute efficacité. Il n’est pas construit. Tout temps de voyage cité serait une vision, non une mesure. La physique n’autorise aucun vol plus rapide que la lumière."
+  },
+  "galaxy.DRIVES.3": {
+    "name": "Voile lumineuse",
+    "text": "La lumière pousse une grande voile légère. De petites voiles solaires ont été testées. Une voile laser puissante pour un voyage lointain rapide est une vision. À l’intérieur du système solaire, le voyage reste long parce que la poussée est faible."
+  },
+  "galaxy.ENERGY_NET": {
+    "title": "Routes d’énergie dans le système solaire",
+    "also": "Réseau d’énergie solaire",
+    "lead": "Chaque planète et chaque lune fournit l’énergie qu’elle peut offrir le mieux. Des relais orbitaux la transmettent par laser ou micro-ondes. D’abord dans le système Terre–Lune, puis pas à pas vers l’extérieur. Ceci est interplanétaire. L’intergalactique reste une vision lointaine.",
+    "honest": "Sur les distances interplanétaires, chaque faisceau s’étale largement. Cela exige d’immenses récepteurs et de nombreux relais, et les pertes sont élevées. Les lasers conviennent mieux aux longues distances que les micro-ondes, parce que la longueur d’onde plus courte garde le faisceau plus serré. En outre, l’énergie peut voyager comme propergol stocké : hydrogène ou méthane tiré de la glace ou du CO₂, par cargo.",
+    "hint": "Cliquer une station pour l’explication et l’évaluation.",
+    "sources": "La diffraction du faisceau et les sources se trouvent dans KONZEPT.md."
+  },
+  "galaxy.ENERGY_NET.stations.0": {
+    "label": "dans 10–30 ans",
+    "name": "Terre–Lune",
+    "text": "Le réseau commence ici. La Terre et la Lune sont assez proches pour qu’un relais et un récepteur restent concevables. Un petit transfert sans fil a été montré. Un réseau qui alimente des bases est la première étape de construction, non la vie quotidienne d’aujourd’hui."
+  },
+  "galaxy.ENERGY_NET.stations.1": {
+    "label": "dans 10–30 ans",
+    "name": "Orbites proches du Soleil",
+    "text": "Plus près du Soleil, l’irradiance solaire est plus forte, sans nuit et sans atmosphère. Cette station alimente le réseau par l’énergie solaire et peut se recharger en chemin. La récolte est de la physique d’aujourd’hui. Transmettre la puissance sur des distances planétaires est la partie difficile."
+  },
+  "galaxy.ENERGY_NET.stations.2": {
+    "label": "Vision",
+    "name": "Vénus",
+    "text": "Vénus fournit du vent. Dans les couches nuageuses, les vents soufflent autour de 100 m/s, concevables pour des turbines à ballon flottantes. Envoyer cette puissance vers la Terre est une vision : le faisceau s’étale, et les récepteurs et relais devraient être immenses."
+  },
+  "galaxy.ENERGY_NET.stations.3": {
+    "label": "Vision",
+    "name": "Relais Vénus–Terre",
+    "text": "Une station orbitale entre Vénus et la Terre/Lune. Elle reçoit le faisceau, se recharge depuis la source locale et transmet plus loin. Sur cette distance, les pertes sont élevées. Les lasers conviennent mieux ici que les micro-ondes. Il faudrait de nombreux relais de ce type."
+  },
+  "galaxy.ENERGY_NET.stations.4": {
+    "label": "Vision",
+    "name": "Mars",
+    "text": "Mars fournit en plus de l’énergie solaire à la surface, plus faible qu’à la Terre et réduite par la poussière. La liaison de la Terre/Lune vers Mars est interplanétaire et donc une vision. Localement, la station peut se recharger."
+  },
+  "galaxy.ENERGY_NET.stations.5": {
+    "label": "Vision",
+    "name": "Lunes extérieures",
+    "text": "Loin, l’énergie solaire s’affaiblit. Les lunes extérieures fournissent de l’énergie de réacteur ou de l’énergie tirée de câbles dans le champ magnétique, par exemple autour de Jupiter. Porter la puissance aussi loin exige encore plus de relais et reste une vision."
+  },
+  "galaxy.ENERGY_NET.stations.6": {
+    "label": "dans 10–30 ans",
+    "name": "Cargos de propergol",
+    "text": "Toute l’énergie n’a pas à voyager comme un faisceau. L’hydrogène ou le méthane tiré de la glace ou du CO₂ stocke l’énergie et peut être porté par cargo. Cela complète le réseau, surtout là où le faisceau s’étale trop largement."
+  },
+  "galaxy.GALACTIC": {
+    "title": "Galactic Living",
+    "motto": "Nous vivons dans tout un système solaire — il y a de la place pour chacun.",
+    "lead": "Les communautés libres dans le système solaire s’appellent Galactic Living. Venus X Earth Living reste le nom de la seconde Terre et est l’une de ces communautés. Les gens y vivent, fondent des familles et se déplacent de station en station.",
+    "choice": "Qui ne se sent plus chez soi sur Mars ou la Lune s’installe dans une communauté qui lui convient. Chaque communauté gère son propre stockage d’énergie et contribue au réseau d’énergie et d’eau. Les mêmes valeurs fondamentales s’appliquent : droits égaux, revenu de base, travail libre.",
+    "standard": "Là où il y a un peu de gravité, chaque station comprend une piscine galactique avec une cascade sous le dôme de verre. L’eau vient de la route de l’eau, circule en boucle fermée et, en faible gravité, tombe lentement en larges arcs. L’énergie locale et une communauté en font partie.",
+    "example": "Nom d’exemple, non une colonie décidée",
+    "enter": "Entrer dans la piscine galactique"
+  },
+  "galaxy.GALACTIC.nodes.0": {
+    "name": "Lune de la Terre",
+    "example": "Nom d’exemple : Bord du cratère",
+    "vibe": "Calme, proche de la Terre, une longue vue sur le monde bleu.",
+    "energy": "Solaire sur le bord du cratère, un petit réacteur pour la nuit lunaire.",
+    "water": "Glace d’eau dans les cratères polaires sombres.",
+    "label": "vert",
+    "text": "Premier foyer de Galactic Living. La gravité est d’environ un sixième de celle de la Terre, donc l’eau de la piscine tombe lentement. Vert comme prochaine étape, non comme ville achevée."
+  },
+  "galaxy.GALACTIC.nodes.1": {
+    "name": "Phobos",
+    "example": "Nom d’exemple : Stickney",
+    "vibe": "Une petite station, Mars remplit le ciel.",
+    "energy": "Solaire, plus tard un petit stockage.",
+    "water": "L’eau vient d’abord de Mars ou comme fret de glace. La glace locale n’est pas confirmée.",
+    "label": "jaune",
+    "text": "Les études de la NASA traitent Phobos comme un tremplin avant un atterrissage sur Mars. La gravité est très faible, environ un deux-centième de celle de la Terre. Une piscine y a peu de sens. Jaune."
+  },
+  "galaxy.GALACTIC.nodes.2": {
+    "name": "Mars",
+    "example": "Nom d’exemple : Jardin du dôme",
+    "vibe": "Vaste terre rouge, travail à l’intérieur du dôme.",
+    "energy": "Solaire et un petit réacteur, parce que la poussière prend le Soleil.",
+    "water": "Glace dans le sol et aux pôles.",
+    "label": "jaune",
+    "text": "Une communauté sous des dômes pressurisés. Qui veut rester, reste. Qui continue prend la route vers la station suivante. Jaune, après la Lune."
+  },
+  "galaxy.GALACTIC.nodes.3": {
+    "name": "Venus X Earth Living",
+    "example": "Seconde Terre",
+    "vibe": "Familles, lumière des nuages, gravité proche de celle de la Terre.",
+    "energy": "Éoliennes à ballon dans les nuages.",
+    "water": "Eau par la route de l’eau. Vénus elle-même est sèche.",
+    "label": "rouge",
+    "text": "La seconde Terre et une communauté Galactic Living. L’étape 1 est la ville des nuages. Familles et déménagements sont une vision. Rouge, objectif lointain."
+  },
+  "galaxy.GALACTIC.nodes.4": {
+    "name": "Callisto",
+    "example": "Nom d’exemple : Port de glace",
+    "vibe": "Glace, cratères, Jupiter assez loin.",
+    "energy": "Un petit réacteur, parce que la lumière solaire est faible.",
+    "water": "Glace dans la croûte.",
+    "label": "jaune",
+    "text": "Elle se trouve hors du rayonnement le plus fort de Jupiter et possède de la glace. L’étude NASA HOPE a choisi Callisto comme destination pour l’exploration habitée au-delà de Mars, lancement en 2045 ou plus tard. Jaune."
+  },
+  "galaxy.GALACTIC.nodes.5": {
+    "name": "Ganymede",
+    "example": "Nom d’exemple : Aurore",
+    "vibe": "Une grande lune, son propre champ magnétique, aurore.",
+    "energy": "Un petit réacteur.",
+    "water": "Glace et un océan soupçonné sous la croûte.",
+    "label": "jaune à rouge",
+    "text": "La seule lune connue pour avoir son propre champ magnétique. Le rayonnement est plus faible que sur Europa, mais plus élevé que sur Callisto. Jaune à rouge."
+  },
+  "galaxy.GALACTIC.nodes.6": {
+    "name": "Europa",
+    "example": "Nom d’exemple : Sous la glace",
+    "vibe": "Silence au-dessus d’un océan caché.",
+    "energy": "Un réacteur, fortement blindé.",
+    "water": "Un océan sous la glace.",
+    "label": "rouge",
+    "text": "Fort rayonnement dans le champ de Jupiter. Une communauté de surface est rouge. Recherche oui ; un foyer seulement avec un fort blindage."
+  },
+  "galaxy.GALACTIC.nodes.7": {
+    "name": "Titan",
+    "example": "Nom d’exemple : Bord de dune",
+    "vibe": "Brume dorée, air dense, lacs étranges.",
+    "energy": "Vent dans l’atmosphère dense, plus un réacteur.",
+    "water": "Glace d’eau comme roche. Les lacs sont du méthane et de l’éthane, non de l’eau potable.",
+    "label": "jaune à rouge",
+    "text": "L’atmosphère dense protège. La surface est très froide, environ −179 °C. Jaune à rouge."
+  },
+  "galaxy.GALACTIC.nodes.8": {
+    "name": "Enceladus",
+    "example": "Nom d’exemple : Embruns",
+    "vibe": "Petite, lumineuse, fontaines de glace.",
+    "energy": "Un réacteur.",
+    "water": "Un océan sous la glace, des fontaines au pôle sud.",
+    "label": "rouge",
+    "text": "Petite, environ 500 km de diamètre, et lointaine. Rouge comme foyer. L’eau est scientifiquement précieuse."
+  },
+  "galaxy.MOON_DISTRICTS.0": {
+    "name": "Bord du cratère",
+    "kicker": "Station lunaire",
+    "title": "Lumière au pôle sud",
+    "body": "La station se tient au bord de cratères en permanence sombres. Sur le bord, la lumière dure presque sans interruption, parce que le Soleil s’y couche à peine. C’est la région cible d’Artemis. New Galaxy montre la station comme vision, non comme sa propre agence spatiale."
+  },
+  "galaxy.MOON_DISTRICTS.1": {
+    "name": "Cratère de glace",
+    "kicker": "Eau",
+    "title": "Glace dans le cratère sombre",
+    "body": "Le cratère en permanence sombre contient de la glace d’eau. Elle devient eau potable, oxygène et hydrogène comme propergol. La quantité et la profondeur ne sont pas encore mesurées partout. Ainsi la station devient le premier arrêt de ravitaillement sur le chemin vers Mars."
+  },
+  "galaxy.MOON_DISTRICTS.2": {
+    "name": "Énergie",
+    "kicker": "Soleil et réacteur",
+    "title": "Lumière, réacteur, glace",
+    "body": "L’énergie vient du réacteur et de panneaux solaires sur le bord du cratère. Le flux dans la scène montre : réacteur vers électricité et chaleur résiduelle, la chaleur résiduelle fait fondre la glace, l’eau va à l’électrolyse, qui donne propergol et oxygène. Le dégel est la petite estimation, environ 0.2 kWh par kg. L’électrolyse est le grand poste, environ 5 kWh par kg d’eau. Les deux sont des estimations. Les systèmes électrocaloriques, liés dans le projet à Flaircon, sont une option future pour les pompes à chaleur de l’habitat, non pour faire fondre la glace."
+  },
+  "galaxy.MOON_DISTRICTS.3": {
+    "name": "Habitat",
+    "kicker": "Construction",
+    "title": "Dôme, poussière, jardin",
+    "body": "Les habitats portent un blindage de régolithe et sont imprimés à partir de poussière lunaire. À côté se dresse une serre avec des plantes. Le blanc, l’or, le verre et le vert restent le style, même sur le sol lunaire gris."
+  },
+  "galaxy.MOON_DISTRICTS.4": {
+    "name": "Aire d’atterrissage",
+    "kicker": "Arrivée",
+    "title": "Aire sur le bord du cratère",
+    "body": "Les vaisseaux atterrissent sur l’aire lumineuse. D’ici la route continue vers Mars, une fois que l’eau et le propergol sont produits sur place. L’atterrissage lui-même est une technologie d’aujourd’hui. L’arrêt de ravitaillement est l’étape suivante."
+  },
+  "galaxy.MOON_DISTRICTS.5": {
+    "name": "Relais",
+    "kicker": "Réseau d’énergie",
+    "title": "Première station Terre–Lune",
+    "body": "La station lunaire est destinée plus tard à transmettre l’énergie dans le réseau Terre–Lune. Sur cette courte distance, c’est la première étape. Les routes interplanétaires restent ensuite une vision."
+  },
+  "galaxy.PHASE2_PLAN": {
+    "title": "La Lune comme tremplin",
+    "lead": "La chaîne commence sur la Lune. Des fusées réutilisables comme Starship abaissent fortement le coût du transport de la Terre vers l’orbite. SpaceX est un partenaire de transport naturel pour cela. New Galaxy reste vision et partenaire, non une agence spatiale."
+  },
+  "galaxy.PHASE2_PLAN.steps.0": {
+    "label": "dans 10–30 ans",
+    "name": "Énergie",
+    "text": "Réacteur et solaire. De petits réacteurs d’abord, étendus en modules, plus des panneaux solaires sur les bords de cratère."
+  },
+  "galaxy.PHASE2_PLAN.steps.1": {
+    "label": "dans 10–30 ans",
+    "name": "Ressources locales",
+    "text": "Du sol lunaire, des astéroïdes et des météorites : métaux, oxygène et eau. C’est l’utilisation des ressources in situ. Des échantillons existent aujourd’hui ; l’extraction suit."
+  },
+  "galaxy.PHASE2_PLAN.steps.2": {
+    "label": "jaune partiel, rouge complet",
+    "name": "Les robots construisent des robots",
+    "text": "Fabrication locale par impression 3D à partir de poussière lunaire. L’auto-réplication partielle est concevable dans 10–30 ans. L’auto-réplication complète est recherche et vision."
+  },
+  "galaxy.PHASE2_PLAN.steps.3": {
+    "label": "dans 10–30 ans",
+    "name": "Approvisionnement en orbite lunaire",
+    "text": "Stations spatiales en orbite lunaire avec serres et fermes alimentaires. Jaune : concevable, non construit."
+  },
+  "galaxy.PHASE2_PLAN.steps.4": {
+    "label": "Vision",
+    "name": "Chantier naval et spatioport",
+    "text": "Développer la Lune et construire un chantier naval ou un spatioport. Les lancements depuis la Lune demandent moins d’énergie que depuis la Terre : la gravité est d’environ un sixième, et il n’y a pas d’atmosphère appréciable. La Lune doit tout de même d’abord être atteinte depuis la Terre."
+  },
+  "galaxy.PHASE2_PLAN.steps.5": {
+    "label": "Vision",
+    "name": "Suite vers Mars",
+    "text": "De la Lune vers Mars, puis vers les mondes suivants. Des relais de faisceau d’énergie sont construits le long de la route. Chaque station reste un foyer, un stockage d’énergie et un nœud de protection."
+  },
+  "galaxy.POOL_DISTRICTS.0": {
+    "name": "Piscine galactique",
+    "kicker": "Galactic Living",
+    "title": "Eau sous le dôme de verre",
+    "body": "La piscine est la pièce standard d’une station avec gravité. Blanc, or, verre, vert et bois. La planète se tient à l’extérieur. L’eau vient de la route de l’eau."
+  },
+  "galaxy.POOL_DISTRICTS.1": {
+    "name": "Cascade",
+    "kicker": "Gravité",
+    "title": "Lente, en larges arcs",
+    "body": "Sur la Lune, l’accélération gravitationnelle est d’environ 1.62 m/s² ; sur la Terre d’environ 9.81 m/s². La même chute prend environ 2.5 fois plus de temps sur la Lune. L’image montre ce mouvement lent. C’est une représentation, non une mesure locale."
+  },
+  "galaxy.POOL_DISTRICTS.2": {
+    "name": "Boucle",
+    "kicker": "Route de l’eau",
+    "title": "Circuit fermé",
+    "body": "L’eau tombe dans la piscine et est pompée de retour vers la source. Rien ne s’écoule à ciel ouvert. Sur l’ISS, environ 98 % de l’eau est récupérée. La piscine montre cette boucle."
+  },
+  "galaxy.POOL_DISTRICTS.3": {
+    "name": "Vue",
+    "kicker": "Communauté",
+    "title": "Planète au-delà du verre",
+    "body": "Chaque communauté a son propre caractère. Qui veut rester, reste. Qui veut partir trouve une autre station. Droits égaux, revenu de base et travail libre s’appliquent partout."
+  },
+  "galaxy.RESOURCES.0": {
+    "name": "Glace d’eau",
+    "where": "Pôles lunaires, sol martien",
+    "text": "La glace est confirmée. Elle peut donner eau, oxygène et propergol. L’extraction locale est concevable dans 10–30 ans."
+  },
+  "galaxy.RESOURCES.1": {
+    "name": "Helium-3",
+    "where": "Régolithe lunaire",
+    "text": "L’Helium-3 se trouve en très petites quantités dans la poussière lunaire, implanté par le vent solaire. L’extraire comme combustible et l’utiliser dans une centrale à fusion est une vision. Aucune centrale de ce type n’existe."
+  },
+  "galaxy.RESOURCES.2": {
+    "name": "Uranium et thorium",
+    "where": "Terre aujourd’hui ; Lune et Mars seulement des traces ou non confirmé",
+    "text": "Les réacteurs à fission utilisent l’uranium ; le thorium est un combustible possible. Sur Terre, c’est une technologie d’aujourd’hui. Des gisements exploitables sur la Lune et Mars ne sont pas confirmés. Les réacteurs là-bas auraient d’abord besoin de combustible venu de la Terre."
+  },
+  "galaxy.RESOURCES.3": {
+    "name": "Énergie solaire",
+    "where": "Terre, Lune, Mars, orbite",
+    "text": "Le photovoltaïque fonctionne dans l’espace aujourd’hui. Sur la Lune, la nuit dure environ 14 jours terrestres. Sur Mars, la lumière est plus faible et la poussière réduit le rendement. Un stockage ou une seconde source reste nécessaire."
+  },
+  "galaxy.SHIELD": {
+    "title": "Bouclier terrestre",
+    "lead": "La défense planétaire signifie voir d’abord, puis dévier. New Galaxy choisit la déviation plutôt que l’explosion."
+  },
+  "galaxy.SHIELD.items.0": {
+    "label": "aujourd’hui",
+    "name": "Alerte précoce",
+    "text": "Des réseaux de télescopes cherchent astéroïdes et météorites. ESA Flyeye a eu sa première lumière en 2025 et doit devenir partie d’un réseau. NASA NEO Surveyor est un télescope infrarouge, lancement au plus tôt en septembre 2027."
+  },
+  "galaxy.SHIELD.items.1": {
+    "label": "aujourd’hui",
+    "name": "Impacteur cinétique",
+    "text": "Dévier plutôt que détruire. NASA DART l’a montré en 2022 sur l’astéroïde Dimorphos et a raccourci son orbite. ESA Hera est arrivée en 2026 et étudie l’impact."
+  },
+  "galaxy.SHIELD.items.2": {
+    "label": "dans 10–30 ans",
+    "name": "Ablation laser",
+    "text": "Un laser vaporise de la matière. Le recul dévie lentement la roche. Cela a été étudié, mais ce n’est pas une mission de défense prouvée."
+  },
+  "galaxy.SHIELD.items.3": {
+    "label": "dans 10–30 ans",
+    "name": "Tracteur gravitationnel",
+    "text": "Un vaisseau spatial lourd tire lentement l’astéroïde de côté avec sa gravité. Le principe est connu ; une telle déviation n’a pas été volée."
+  },
+  "galaxy.SHIELD.items.4": {
+    "label": "étude seulement",
+    "name": "Déviation nucléaire",
+    "text": "Étude seulement. Le Traité de l’espace de 1967 interdit de stationner des armes nucléaires dans l’espace. Détruire un corps peut créer des débris dangereux. Donc dévier plutôt qu’exploser."
+  },
+  "galaxy.SPACE_POWER": {
+    "title": "Énergie dans l’espace",
+    "lead": "La phase 2 a besoin d’énergie loin de la Terre. L’évaluation suit le même ordre que le voyage : aujourd’hui, dans 10–30 ans ou à long terme, et vision. Aucun chiffre de puissance inventé.",
+    "windTitle": "Vent",
+    "wind": "Dans l’espace vide, il n’y a pas de vent qui pourrait faire tourner des pales de rotor. Mars a du vent, mais l’atmosphère est très ténue et donne peu. Vénus et Titan sont des cas différents et apparaissent dans la liste ci-dessous.",
+    "gridTitle": "Distribution",
+    "grid": "La distribution est conçue par des satellites relais d’énergie et des réseaux locaux dans chaque ville-dôme, sans câbles dans la vie quotidienne. Un petit transfert sans fil a été montré. Un réseau qui alimente des villes est une vision.",
+    "mapAlt": "Carte : sources d’énergie dans le système solaire, du Soleil à Titan",
+    "sources": "Les sources et la note sur les distances se trouvent dans KONZEPT.md."
+  },
+  "galaxy.SPACE_POWER.items.0": {
+    "label": "aujourd’hui",
+    "name": "Solaire spatial",
+    "text": "Dans l’espace libre, hors de l’ombre d’une planète, il n’y a ni nuit ni atmosphère. L’irradiance solaire près de la Terre est d’environ 1,361 W/m² et est plus forte plus près du Soleil. Le transfert par micro-ondes ou laser vers des stations réceptrices a été démontré : Caltech SSPD-1/MAPLE en orbite en 2023, et la recherche JAXA. Une centrale qui alimente une ville n’est pas encore construite."
+  },
+  "galaxy.SPACE_POWER.items.1": {
+    "label": "aujourd’hui / dans 10–30 ans",
+    "name": "Petits réacteurs nucléaires",
+    "text": "Pour la Lune, Mars et le système solaire externe, parce que l’énergie solaire s’y affaiblit ou que la longue nuit doit être franchie. NASA Kilopower/KRUSTY a montré au sol en 2018 qu’un petit réacteur à fission peut produire de l’électricité. Un réacteur volant vers la Lune ou Mars est l’étape suivante, non un usage quotidien."
+  },
+  "galaxy.SPACE_POWER.items.2": {
+    "label": "aujourd’hui / dans 10–30 ans",
+    "name": "Astéroïdes et météorites comme ressources",
+    "text": "Les astéroïdes et les météorites sont des ressources, non une source d’énergie. Ils peuvent donner des métaux et de la glace d’eau, dont on peut tirer de l’hydrogène comme propergol. Le retour d’échantillons existe aujourd’hui. L’extraction et une économie du propergol dans l’espace se situent dans 10–30 ans."
+  },
+  "galaxy.SPACE_POWER.items.3": {
+    "label": "à long terme",
+    "name": "Fusion avec l’helium-3 de la Lune",
+    "text": "L’Helium-3 ne se trouve dans la poussière lunaire qu’en très petites quantités. Aucune centrale à fusion qui alimente des villes avec cela n’existe. Cela reste une voie à long terme, non une étape proche."
+  },
+  "galaxy.SPACE_POWER.items.4": {
+    "label": "dans 10–30 ans",
+    "name": "Câbles électrodynamiques",
+    "text": "Un câble conducteur se déplaçant dans un champ magnétique peut générer une tension. Le principe a été montré en orbite terrestre en 1996 par TSS-1R. Autour de Jupiter, le champ magnétique est un lieu concevable. Un câble qui y fournit de l’énergie en continu n’est pas construit."
+  },
+  "galaxy.SPACE_POWER.items.5": {
+    "label": "dans 10–30 ans",
+    "name": "Vent sur d’autres mondes",
+    "text": "Sur Vénus, les vents dans les couches nuageuses soufflent autour de 100 m/s. Des turbines à ballon flottantes pourraient les utiliser. Sur Titan, lune de Saturne, l’atmosphère est plus dense que celle de la Terre, de sorte que même des vents faibles pourraient entraîner des turbines. Les deux sont des concepts, non des centrales en fonctionnement."
+  },
+  "galaxy.SPACE_POWER.items.6": {
+    "label": "objectif lointain",
+    "name": "Essaim de Dyson",
+    "text": "Un essaim de collecteurs solaires autour du Soleil est théoriquement concevable. Il n’est pas construit et reste un objectif lointain."
+  },
+  "galaxy.SPACE_POWER.items.7": {
+    "label": "objectif lointain",
+    "name": "Énergie des trous noirs",
+    "text": "Le processus de Penrose et le mécanisme de Blandford-Znajek décrivent comment l’énergie pourrait être tirée d’un trou noir en rotation. C’est de la théorie. Gaia BH1 se trouve à environ 1,560 années-lumière. Des analyses Gaia ultérieures nomment des candidats plus proches, dont Gaia BH21 à environ 650 années-lumière. Une prépublication nomme Gaia BH27 à environ 420 années-lumière, pas encore examinée par une revue. Même l’objet plus proche reste inatteignable comme centrale."
+  },
+  "galaxy.SPACE_POWER.items.8": {
+    "label": "inadapté",
+    "name": "Rayons cosmiques",
+    "text": "Leur flux d’énergie est minuscule, des ordres de grandeur plus petit que la lumière solaire. Ils ne conviennent pas à la production d’électricité."
+  },
+  "galaxy.SPACE_POWER.items.9": {
+    "label": "inadapté",
+    "name": "Météorites comme source d’énergie",
+    "text": "Leur énergie cinétique n’est libérée qu’à l’impact, et alors elle est destructrice. Elles ne sont pas une source d’énergie utilisable."
+  },
+  "galaxy.SPACE_POWER.items.10": {
+    "label": "objectif lointain",
+    "name": "Vent solaire avec satellites Dyson-Harrop",
+    "text": "Collecter le vent solaire avec de tels satellites est un concept purement spéculatif. Il n’est pas construit."
+  },
+  "galaxy.SPACE_POWER.items.11": {
+    "label": "inadapté",
+    "name": "Éoliennes dans l’espace vide",
+    "text": "Le vent solaire est trop ténu, près de la Terre seulement quelques particules par cm³, typiquement environ 5. Il ne peut pas faire tourner des pales de rotor."
+  },
+  "galaxy.SYSTEMS.0": {
+    "name": "Système solaire",
+    "note": "Station lunaire, colonie à L5, puis Venus X Earth Living et Mars."
+  },
+  "galaxy.SYSTEMS.0.bodies.0": "Station lunaire",
+  "galaxy.SYSTEMS.0.bodies.1": "Terre · Nouveau Monde",
+  "galaxy.SYSTEMS.0.bodies.2": "Ville sous-marine",
+  "galaxy.SYSTEMS.0.bodies.3": "Colonie L5",
+  "galaxy.SYSTEMS.0.bodies.4": "Venus X Earth Living",
+  "galaxy.SYSTEMS.0.bodies.5": "Mars",
+  "galaxy.SYSTEMS.1": {
+    "name": "Système Lyra",
+    "note": "Système voisin fictif. Perspective seulement."
+  },
+  "galaxy.SYSTEMS.1.bodies.0": "Haven",
+  "galaxy.SYSTEMS.1.bodies.1": "Lune Nima",
+  "galaxy.SYSTEMS.2": {
+    "name": "Système Orun",
+    "note": "Système lointain fictif. Le voyage jusque-là est une vision."
+  },
+  "galaxy.SYSTEMS.2.bodies.0": "Orun",
+  "galaxy.VENUS_DISTRICTS.0": {
+    "name": "Ville des nuages",
+    "kicker": "Venus X Earth Living",
+    "title": "Ville à 50 km",
+    "body": "Étape 1 de Venus X Earth Living. À environ 50 km, la pression et la gravité sont proches de celles de la Terre, environ 0.9 g. La température y est d’environ 75 °C, plus chaude que sur Terre. L’étude HAVOC de la NASA décrit des stations flottantes à cette hauteur. Évaluation rouge, objectif lointain."
+  },
+  "galaxy.VENUS_DISTRICTS.1": {
+    "name": "Vent à ballon",
+    "kicker": "Énergie",
+    "title": "Éoliennes sur ballons",
+    "body": "De forts vents soufflent dans les couches nuageuses. Des turbines à ballon pourraient les utiliser. C’est un concept, non une centrale en fonctionnement."
+  },
+  "galaxy.VENUS_DISTRICTS.2": {
+    "name": "Acide et chaleur",
+    "kicker": "Honnête",
+    "title": "Nuages d’acide sulfurique",
+    "body": "Les nuages contiennent de l’acide sulfurique. La surface est extrêmement chaude, environ 460 °C, et la pression y est énorme. C’est pourquoi la ville flotte au lieu d’atterrir."
+  },
+  "galaxy.VENUS_DISTRICTS.3": {
+    "name": "Terraformation",
+    "kicker": "Étape 2",
+    "title": "Objectif lointain sur des siècles",
+    "body": "L’étape 2 est la terraformation. Des pare-soleil au point de Lagrange L1 doivent refroidir la planète, le CO₂ est lié, et l’eau arrive par la route de l’eau. Cela reste rouge, sur une échelle de siècles."
+  },
+  "galaxy.VISTA.haven": {
+    "name": "Haven",
+    "kicker": "Système Lyra · fictif",
+    "title": "Approche d’un autre monde",
+    "body": "Haven est une planète fictive dans le système Lyra. On peut y voler et voir la coque d’atterrissage. Un vrai voyage vers une autre étoile est, avec la physique d’aujourd’hui, une affaire de décennies à millénaires et est clairement une vision ici."
+  },
+  "galaxy.VISTA.nima": {
+    "name": "Nima",
+    "kicker": "Lune · fictive",
+    "title": "Petite lune au-dessus de Haven",
+    "body": "Nima est une lune fictive. La scène montre glace, roche et une petite station. C’est une perspective, non une carte d’un lieu connu."
+  },
+  "galaxy.VISTA.orun": {
+    "name": "Orun",
+    "kicker": "Système Orun · fictif",
+    "title": "Lumière lointaine",
+    "body": "Orun se trouve dans le système fictif Orun. L’approche montre un monde sous une lumière étrangère. Les villes et voyages interstellaires restent une vision."
+  },
+  "galaxy.WATER_NET": {
+    "title": "Routes de l’eau dans le système solaire",
+    "lead": "L’eau est destinée à circuler sur les stations spatiales. Elle vient des sources d’eau, comme glace dans des cargos-citernes, non dans des pipelines.",
+    "loop": "Sur les stations, l’eau circule en boucles fermées avec recyclage. Sur l’ISS, environ 98 % est récupéré. L’eau est à la fois eau potable, oxygène, blindage contre le rayonnement et propergol.",
+    "hint": "Cliquer les nœuds turquoise sur la carte des étoiles."
+  },
+  "galaxy.WATER_NET.nodes.0": {
+    "label": "atteignable aujourd’hui",
+    "name": "Pôles lunaires",
+    "text": "Glace dans des cratères en permanence sombres. Premier nœud de la route de l’eau. La glace est confirmée ; la quantité et la profondeur ne sont pas encore mesurées partout."
+  },
+  "galaxy.WATER_NET.nodes.1": {
+    "label": "dans 10–30 ans",
+    "name": "Dépôt L5",
+    "text": "Dépôt d’eau, arrêt de ravitaillement et relais d’énergie à la colonie L5. La route de l’eau grandit de la Lune jusqu’ici."
+  },
+  "galaxy.WATER_NET.nodes.2": {
+    "label": "objectif lointain",
+    "name": "Venus X Earth Living",
+    "text": "La ville des nuages est l’étape 1. L’eau arrive par la route de l’eau. Chaque station est dépôt, arrêt de ravitaillement et relais d’énergie."
+  },
+  "galaxy.WATER_NET.nodes.3": {
+    "label": "difficile d’accès",
+    "name": "Pôles de Mercure",
+    "text": "Glace dans des cratères ombragés, confirmée par MESSENGER. Si près du Soleil, le lieu est difficile d’accès. Rouge."
+  },
+  "galaxy.WATER_NET.nodes.4": {
+    "label": "dans 10–30 ans",
+    "name": "Mars",
+    "text": "Calottes polaires et glace sous la surface. Jaune : atteignable après la Lune, pas encore une route de l’eau."
+  },
+  "galaxy.WATER_NET.nodes.5": {
+    "label": "dans 10–30 ans",
+    "name": "Ceres",
+    "text": "Planète naine riche en glace dans la ceinture d’astéroïdes. Traitée comme un arrêt de ravitaillement. Jaune."
+  },
+  "galaxy.WATER_NET.nodes.6": {
+    "label": "dans 10–30 ans",
+    "name": "Astéroïdes de type C et comètes",
+    "text": "Les astéroïdes riches en carbone et les comètes portent de l’eau. Jaune : échantillons et survols aujourd’hui, extraction plus tard."
+  },
+  "galaxy.WATER_NET.nodes.7": {
+    "label": "objectif lointain",
+    "name": "Lunes de Jupiter et de Saturne",
+    "text": "Europa, Ganymede et Callisto, plus Enceladus et Titan : de l’eau sous la glace. Pour Titan, l’intérieur est encore en réévaluation. Rouge, objectif lointain."
+  },
+  "galaxy.WATER_NET.stages.0": "Étape 1 · Lune",
+  "galaxy.WATER_NET.stages.1": "Étape 2 · Orbite lunaire et L5",
+  "galaxy.WATER_NET.stages.2": "Étape 3 · Mars et Ceres",
+  "galaxy.WATER_NET.stages.3": "Étape 4 · Venus X Earth Living"
+}

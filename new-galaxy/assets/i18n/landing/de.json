@@ -75,7 +75,12 @@
     "joinNav": "Mitmachen",
     "joinPublic": "Der Eintrag ist öffentlich sichtbar. Bitte keine privaten Daten eintragen.",
     "joinJourney": "Zur galaktischen Reise",
-    "joinApply": "Mitmachen"
+    "joinApply": "Mitmachen",
+    "voyagePrev": "Zurück",
+    "voyageNext": "Weiter",
+    "voyageSkip": "Weiter zur nächsten Station",
+    "voyageAct": "Interagieren",
+    "voyageHint": "WASD oder Pfeiltasten gehen. E oder der Knopf interagiert."
   },
   "text": {
     "whyLead": "Es ist jetzt dran. Nicht als Drohung, sondern weil Energie, Schutz und ein fairer Zugang zum All heute entschieden werden.",
@@ -129,5 +134,54 @@
     "Prototyp (My-Galaxy-Ladedock V0)",
     "Pilot",
     "Skalierung"
-  ]
+  ],
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "Das neue Zeitalter beginnt",
+    "skip": "Überspringen",
+    "replay": "Intro erneut",
+    "lines": [
+      "Alle Menschen sind gleichberechtigt.",
+      "Ein bedingungsloses Grundeinkommen trägt das Leben. Arbeit bleibt frei gewählt.",
+      "Zuerst bauen wir diese Welt um. Die Neue Welt ist der Anfang.",
+      "Danach öffnet sich Galactic Living im Sonnensystem. Es ist Platz für alle.",
+      "Warum jetzt: Energie, Schutz der Erde und ein fairer Zugang zum All werden heute entschieden.",
+      "Wer mitbauen will, ist eingeladen. Wir bauen das gemeinsam.",
+      "Danach geht der Blick weiter: Leben zwischen den Sternen, von der Erde bis zu fernen Welten."
+    ]
+  },
+  "missions": {
+    "earth": [
+      "Erde",
+      "Die Kamera sinkt zur Erde und in die Neue Welt."
+    ],
+    "home": [
+      "Wohnung",
+      "Du bist der Charakter. Geh zur Lade-Insel und lege das Handy ab. Küche und Waschmaschine laden ohne Kabel. Die Tür führt in die Stadt."
+    ],
+    "city": [
+      "Neue Welt",
+      "Kanäle, Glaskuppel und Agora. Am Startplatz besteigst du das Schiff."
+    ],
+    "flight": [
+      "Flug",
+      "Das Schiff fliegt zum Mond."
+    ],
+    "moon": [
+      "Mond",
+      "Die Station wächst Schritt für Schritt: erst der Boden, dann Reaktor und Solar, dann Kuppel und Pool."
+    ],
+    "roads": [
+      "Straßen",
+      "Goldene Energiebahnen und türkise Wasserbahnen laufen über Relais."
+    ],
+    "l5": [
+      "L5",
+      "Die Kolonie am L5 ist die Zwischenstation."
+    ],
+    "venus": [
+      "Venus X Earth Living",
+      "Die zweite Erde beginnt als Wolkenstadt."
+    ]
+  }
 }

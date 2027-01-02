@@ -3,12 +3,12 @@
   "ui": {
     "lang": "DE",
     "enter": "Enter the 3D world",
-    "heroKicker": "New Galaxy · Phase 1 Neue Welt",
+    "heroKicker": "New Galaxy · Phase 1 New World",
     "heroTitle": "A new age begins",
-    "heroLead": "First this world is rebuilt. The Neue Welt is the core. New Galaxy remains the overall name and the outlook.",
+    "heroLead": "First this world is rebuilt. The New World is the core. New Galaxy remains the overall name and the outlook.",
     "visionT": "Vision",
     "vision": "All people stand as equals. An unconditional basic income carries life. Work is voluntary. Cities merge with nature and clean energy. The vision is bound to no country.",
-    "p1T": "Phase 1 · Neue Welt",
+    "p1T": "Phase 1 · New World",
     "p1": "The Earth city is the entry: dome agora, basic income, free work, energy, nature, the wireless world and the first products of our own.",
     "p2T": "Phase 2 · New Galaxy",
     "p2": "Then the outlook. First the Moon station at the south pole, then the underwater city, Mars, the star map, energy in space and energy roads. Science fiction stays marked as vision.",
@@ -75,7 +75,12 @@
     "joinNav": "Join",
     "joinPublic": "The entry is publicly visible. Please do not enter private data.",
     "joinJourney": "Go to the galactic journey",
-    "joinApply": "Join"
+    "joinApply": "Join",
+    "voyagePrev": "Back",
+    "voyageNext": "Next",
+    "voyageSkip": "Skip to the next station",
+    "voyageAct": "Interact",
+    "voyageHint": "WASD or arrow keys walk. E or the button interacts."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -129,5 +134,54 @@
     "Prototype (My Galaxy charge dock V0)",
     "Pilot",
     "Scaling"
-  ]
+  ],
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "A new age begins",
+    "skip": "Skip",
+    "replay": "Replay intro",
+    "lines": [
+      "All people stand as equals.",
+      "An unconditional basic income carries life. Work stays freely chosen.",
+      "First we rebuild this world. The New World is the beginning.",
+      "Then Galactic Living opens across the solar system. There is room for everyone.",
+      "Why now: energy, protection of Earth and fair access to space are being decided today.",
+      "Whoever wants to build along is invited. We build this together.",
+      "Then the view opens further: life among the stars, from Earth to distant worlds."
+    ]
+  },
+  "missions": {
+    "earth": [
+      "Earth",
+      "The camera descends to Earth and into the New World."
+    ],
+    "home": [
+      "Home",
+      "You are the Charakter. Walk to the charging island and set the phone down. Kitchen and washing machine charge without a cable. The door leads into the city."
+    ],
+    "city": [
+      "New World",
+      "Canals, glass dome and agora. At the launch pad you board the ship."
+    ],
+    "flight": [
+      "Flight",
+      "The ship flies to the Moon."
+    ],
+    "moon": [
+      "Moon",
+      "The station grows step by step: first the ground, then reactor and solar, then dome and pool."
+    ],
+    "roads": [
+      "Roads",
+      "Golden energy paths and turquoise water paths run through relays."
+    ],
+    "l5": [
+      "L5",
+      "The colony at L5 is the intermediate station."
+    ],
+    "venus": [
+      "Venus X Earth Living",
+      "The second Earth begins as a cloud city."
+    ]
+  }
 }

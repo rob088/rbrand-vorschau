@@ -1,6 +1,11 @@
 import { SPACE_POWER, ENERGY_NET, WATER_NET, BUILD_MOON, PHASE2_PLAN, SHIELD, VENUS_X_NAME, GALACTIC } from "./galaxy-content.js";
 import { STATIONS, createJourney } from "./journey.js";
 import { applyDocumentLang, detectLang, fillLangSelect, loadPack, rememberLang } from "./i18n.js";
+import { crawlCopy, mountCrawl } from "./crawl.js";
+import { createVoyage } from "./voyage.js";
+import { CHAPTERS, chapterCopy } from "./voyage-copy.js";
+import { MISSIONS } from "./voyage.js";
+import { applyWorldLocale } from "./world-locale.js";
 
 const COPY = {
   de: {
@@ -195,7 +200,7 @@ const ROLES = [
 let lang = "en";
 let pack = null;
 function L(obj){ return (obj && (obj[lang] || obj.en || obj.de)) || {}; }
-function C(){ return (lang === "de" || lang === "en") ? lang : "en"; }
+function C(){ return lang; }
 let buildKind = "planet";
 let buildStep = 0;
 let netStation = 0;
@@ -334,6 +339,7 @@ function renderStand(){
   document.getElementById("standNow").textContent = tx.standNow || "Aktuelle Phase: Konzept, Übergang zu Forschung und Prototyp. Als Nächstes prüfen wir, was sich bauen lässt, und bereiten das My-Galaxy-Ladedock V0 vor. Ein fertiges Seriengerät ist das noch nicht.";
   document.getElementById("standHelp").textContent = tx.standHelp || "Helfen kann, wer mitdenkt, mitbaut, übersetzt oder eine Fähigkeit einbringt. Der Einstieg steht im Bereich Mitmachen.";
   document.getElementById("standCollab").textContent = tx.standCollab || "Für Technikerinnen und Techniker kommt bald eine eigene Collab-App. Noch ohne Link.";
+  if(document.getElementById("voyageCard")) renderVoyageCard();
 }
 
 function renderCable(){
@@ -502,16 +508,136 @@ document.getElementById("btnLang").addEventListener("change", async () => {
   lang = document.getElementById("btnLang").value;
   rememberLang(lang);
   pack = await loadPack("landing", lang);
+  await applyWorldLocale(lang);
   apply();
 });
 document.getElementById("btnPlanet").addEventListener("click", () => { buildKind = "planet"; buildStep = 0; renderBuild(); });
 document.getElementById("btnOcean").addEventListener("click", () => { buildKind = "ocean"; buildStep = 0; renderBuild(); });
+let voyage = null;
+let voyageLite = localStorage.getItem("ng-voyage-lite") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+let voyageIndex = 0;
 lang = detectLang();
 pack = await loadPack("landing", lang);
+await applyWorldLocale(lang);
 apply();
 bindMedia();
 reveal();
 bootJourney();
+bootVoyage();
+bootCrawl();
+
+function missionCopy(){
+  const tx = (pack && pack.missions) || null;
+  if(tx) return tx;
+  const de = lang === "de";
+  return {
+    earth: [de ? "Erde" : "Earth", de ? "Die Kamera sinkt zur Erde und in die Neue Welt." : "The camera descends to Earth and into the New World."],
+    home: [de ? "Wohnung" : "Home", de ? "Du bist der Charakter. Geh zur Lade-Insel und lege das Handy ab. Küche und Waschmaschine laden ohne Kabel. Die Tür führt in die Stadt." : "You are the Charakter. Walk to the charging island and set the phone down. Kitchen and washing machine charge without a cable. The door leads into the city."],
+    city: [de ? "Neue Welt" : "New World", de ? "Kanäle, Glaskuppel und Agora. Am Startplatz besteigst du das Schiff." : "Canals, glass dome and agora. At the launch pad you board the ship."],
+    flight: [de ? "Flug" : "Flight", de ? "Das Schiff fliegt zum Mond." : "The ship flies to the Moon."],
+    moon: [de ? "Mond" : "Moon", de ? "Die Station wächst Schritt für Schritt: erst der Boden, dann Reaktor und Solar, dann Kuppel und Pool." : "The station grows step by step: first the ground, then reactor and solar, then dome and pool."],
+    roads: [de ? "Straßen" : "Roads", de ? "Goldene Energiebahnen und türkise Wasserbahnen laufen über Relais." : "Golden energy paths and turquoise water paths run through relays."],
+    l5: ["L5", de ? "Die Kolonie am L5 ist die Zwischenstation." : "The colony at L5 is the intermediate station."],
+    venus: ["Venus X Earth Living", de ? "Die zweite Erde beginnt als Wolkenstadt." : "The second Earth begins as a cloud city."]
+  };
+}
+
+function renderVoyageCard(state){
+  const copy = missionCopy();
+  const id = MISSIONS[(state && state.mission) || 0];
+  const item = copy[id] || ["", ""];
+  const card = document.getElementById("voyageCard");
+  if(card) card.innerHTML = `<p class="kicker">${item[0]}</p><h3>${item[0]}</h3><p>${item[1]}</p>`;
+  const bar = document.getElementById("missionBar");
+  if(bar) bar.innerHTML = MISSIONS.map((m, i) => `<span class="${state && i === state.mission ? "on" : ""}">${(copy[m] || [m])[0]}</span>`).join("");
+}
+
+function bootVoyage(){
+  const canvas = document.getElementById("voyageCanvas");
+  const fallback = document.getElementById("voyageFallback");
+  if(!canvas) return;
+  const start = () => {
+    if(voyage) voyage.destroy();
+    voyage = null;
+    document.body.classList.toggle("voyage-lite", voyageLite);
+    document.body.classList.toggle("voyage-on", !voyageLite);
+    if(voyageLite){
+      canvas.hidden = true;
+      fallback.hidden = false;
+      const copy = missionCopy();
+      fallback.innerHTML = MISSIONS.map(id => `<article class="wrap"><h3>${copy[id][0]}</h3><p>${copy[id][1]}</p></article>`).join("");
+      renderVoyageCard({ mission: 0 });
+      return;
+    }
+    canvas.hidden = false;
+    fallback.hidden = true;
+    voyage = createVoyage(canvas, {
+      lite: false,
+      onUpdate(state){ renderVoyageCard(state); }
+    });
+    if(!voyage){
+      voyageLite = true;
+      start();
+      return;
+    }
+    renderVoyageCard(voyage.getState());
+  };
+  document.getElementById("voyageLite").addEventListener("click", () => {
+    voyageLite = !voyageLite;
+    localStorage.setItem("ng-voyage-lite", voyageLite ? "1" : "0");
+    start();
+  });
+  document.getElementById("voyageSkip").addEventListener("click", () => { if(voyage) voyage.skip(); });
+  document.getElementById("voyageAct").addEventListener("click", () => { if(voyage) voyage.interact(); });
+  const stick = document.getElementById("voyageStick");
+  if(stick){
+    const knob = stick.querySelector("i");
+    const setStick = (e) => {
+      const r = stick.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width * 2 - 1;
+      const y = (e.clientY - r.top) / r.height * 2 - 1;
+      const l = Math.hypot(x, y) || 1;
+      const m = Math.min(1, l);
+      const sx = x / l * m, sy = y / l * m;
+      knob.style.transform = `translate(${sx * 28}px, ${sy * 28}px)`;
+      if(voyage) voyage.setStick(sx, sy);
+    };
+    stick.addEventListener("pointerdown", e => { stick.setPointerCapture(e.pointerId); setStick(e); });
+    stick.addEventListener("pointermove", e => { if(stick.hasPointerCapture(e.pointerId)) setStick(e); });
+    stick.addEventListener("pointerup", () => { knob.style.transform = ""; if(voyage) voyage.setStick(0, 0); });
+  }
+  const navMission = { vision: 0, phase1: 2, cablefree: 1, phase2: 4, reise: 5, galactic: 4, fahrplan: 3, "energie-all": 5, energienetz: 5, wasser: 5, schutzschild: 0, stand: 0, join: 7 };
+  document.querySelectorAll("header nav a[href^='#']").forEach(a => {
+    a.addEventListener("click", (e) => {
+      const id = a.getAttribute("href").slice(1);
+      if(!(id in navMission) || voyageLite || !voyage) return;
+      e.preventDefault();
+      voyage.setMission(navMission[id]);
+    });
+  });
+  start();
+}
+
+function bootCrawl(){
+  const root = document.getElementById("crawl");
+  const replay = document.getElementById("crawlReplay");
+  if(!root) return;
+  const copy = crawlCopy(lang, pack);
+  replay.textContent = copy.replay;
+  replay.hidden = false;
+  const play = () => {
+    replay.hidden = true;
+    mountCrawl(root, crawlCopy(lang, pack), () => { replay.hidden = false; });
+  };
+  replay.addEventListener("click", play);
+  if(sessionStorage.getItem("ng-crawl-seen") === "1" || new URLSearchParams(location.search).get("intro") === "0"){
+    root.hidden = true;
+    return;
+  }
+  sessionStorage.setItem("ng-crawl-seen", "1");
+  play();
+}
+
 function jumpHash(){
   if(!location.hash) return;
   const el = document.querySelector(location.hash);

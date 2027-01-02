@@ -3,12 +3,12 @@
   "ui": {
     "lang": "Langue",
     "enter": "Entrer dans le monde 3D",
-    "heroKicker": "New Galaxy · Phase 1 Neue Welt",
+    "heroKicker": "New Galaxy · Phase 1 Nouveau Monde",
     "heroTitle": "Un nouvel âge commence",
-    "heroLead": "D'abord ce monde est reconstruit. Neue Welt est le cœur. New Galaxy reste le nom d'ensemble et la perspective.",
+    "heroLead": "D'abord ce monde est reconstruit. Nouveau Monde est le cœur. New Galaxy reste le nom d'ensemble et la perspective.",
     "visionT": "Vision",
     "vision": "Toutes les personnes sont égales. Un revenu de base inconditionnel porte la vie. Le travail est volontaire. Les villes se mêlent à la nature et à une énergie propre. La vision n'appartient à aucun pays.",
-    "p1T": "Phase 1 · Neue Welt",
+    "p1T": "Phase 1 · Nouveau Monde",
     "p1": "The Earth city is the entry: dome agora, basic income, free work, energy, nature, the wireless world and the first products of our own.",
     "p2T": "Phase 2 · New Galaxy",
     "p2": "Then the outlook. First the Moon station at the south pole, then the underwater city, Mars, the star map, energy in space and energy roads. Science fiction stays marked as vision.",
@@ -75,7 +75,12 @@
     "joinNav": "Participer",
     "joinPublic": "L'entrée est visible publiquement. Merci de ne pas saisir de données privées.",
     "joinJourney": "Vers le voyage galactique",
-    "joinApply": "Participer"
+    "joinApply": "Participer",
+    "voyagePrev": "Retour",
+    "voyageNext": "Suivant",
+    "voyageSkip": "Passer à la station suivante",
+    "voyageAct": "Interagir",
+    "voyageHint": "WASD ou les flèches pour marcher. E ou le bouton pour interagir."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -129,5 +134,289 @@
     "Prototype (station de charge My Galaxy V0)",
     "Pilote",
     "Passage à l'échelle"
-  ]
+  ],
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "Une nouvelle ère commence",
+    "skip": "Passer",
+    "replay": "Revoir l'intro",
+    "lines": [
+      "Tous les êtres humains sont égaux.",
+      "Un revenu de base inconditionnel porte la vie. Le travail reste librement choisi.",
+      "D'abord nous reconstruisons ce monde. Le Nouveau Monde est le commencement.",
+      "Ensuite Galactic Living s'ouvre dans le système solaire. Il y a de la place pour tous.",
+      "Pourquoi maintenant : l'énergie, la protection de la Terre et un accès juste à l'espace se décident aujourd'hui.",
+      "Qui veut construire est invité. Nous construisons cela ensemble.",
+      "Puis le regard s'ouvre encore : vivre parmi les étoiles, de la Terre aux mondes lointains."
+    ]
+  },
+  "voyage": {
+    "vision": {
+      "title": "La vision",
+      "steps": [
+        [
+          "Égalité",
+          "Toutes les personnes se tiennent égales. Personne n'a à mériter sa dignité."
+        ],
+        [
+          "Revenu de base",
+          "Un revenu de base inconditionnel porte la vie. Le travail reste librement choisi."
+        ],
+        [
+          "D'abord ce monde",
+          "D'abord nous reconstruisons la Terre. New Galaxy reste le nom de tout le chemin."
+        ]
+      ]
+    },
+    "phase1": {
+      "title": "Nouveau Monde",
+      "steps": [
+        [
+          "Le dôme de verre",
+          "Le voyage commence à l'extérieur du grand dôme de verre. Le blanc, l'or et le vert vont ensemble."
+        ],
+        [
+          "Vers l'agora",
+          "La caméra glisse dans le dôme. Dans l'agora, tous se rencontrent en égaux, autour de l'arbre et de l'eau turquoise."
+        ],
+        [
+          "Canaux et jardins",
+          "Des canaux turquoise, des jardins suspendus et des bateaux blancs en lévitation relient les quartiers."
+        ],
+        [
+          "Habiter et travailler",
+          "Des logements partagés, des bureaux et des capsules de travail en verre se trouvent dans la ville. Le travail reste volontaire."
+        ]
+      ]
+    },
+    "cablefree": {
+      "title": "Cable Free Living",
+      "steps": [
+        [
+          "Dans le logement",
+          "Depuis la vue par la fenêtre, la caméra glisse dans un appartement lumineux sous le dôme."
+        ],
+        [
+          "Le téléphone flotte",
+          "Le téléphone repose calmement au-dessus de l'île de charge et se charge sans câble. My Galaxy est le nom de cela."
+        ],
+        [
+          "Appareils sans câbles",
+          "La machine à laver, la cuisine et My Fridge reposent sur des plaques de charge. Aucun câble ne pend de l'appareil."
+        ],
+        [
+          "Honnêtement",
+          "Les appareils de chauffage ont besoin d'une position fixe et proche. Le raccordement au réseau du bâtiment reste un câble."
+        ]
+      ]
+    },
+    "phase2": {
+      "title": "Station lunaire",
+      "steps": [
+        [
+          "Pourquoi la Lune",
+          "Après la reconstruction de la Terre vient la perspective. D'abord la Lune, sur le rebord de cratère ensoleillé."
+        ],
+        [
+          "Énergie et glace",
+          "L'énergie solaire et un petit réacteur alimentent la station. La chaleur perdue aide à transformer la glace en eau."
+        ],
+        [
+          "Ce qui suit",
+          "Depuis la Lune, l'énergie, l'eau et plus tard un chantier naval continuent vers les stations suivantes."
+        ]
+      ]
+    },
+    "reise": {
+      "title": "Voyage galactique",
+      "steps": [
+        [
+          "Terre et Lune",
+          "Les routes vers l'espace commencent par des relais entre la Terre et la Lune."
+        ],
+        [
+          "L5 et Mars",
+          "L5 est une station intermédiaire. Sur Mars, des communautés vivent sous des dômes."
+        ],
+        [
+          "Plus loin",
+          "Cérès, les lunes de Jupiter et les lunes de Saturne suivent comme lieux de ressources et d'habitat, évalués honnêtement."
+        ],
+        [
+          "Venus X Earth Living",
+          "La seconde Terre est Venus X Earth Living. La cité des nuages est le premier pas ; la terraformation reste lointaine."
+        ]
+      ]
+    },
+    "galactic": {
+      "title": "Galactic Living",
+      "steps": [
+        [
+          "De la place pour tous",
+          "Nous vivons dans tout un système solaire. Il y a de la place pour tous."
+        ],
+        [
+          "Communautés libres",
+          "Qui ne convient plus à un lieu rejoint une communauté qui lui convient."
+        ],
+        [
+          "La piscine galactique",
+          "Sous le dôme de verre, l'eau tombe lentement en faible gravité. La boucle reste fermée."
+        ]
+      ]
+    },
+    "fahrplan": {
+      "title": "Calendrier de mission",
+      "steps": [
+        [
+          "Deux voies",
+          "Le sprint de vision et la voie réaliste sont tous deux présents. Aucune voie n'est cachée."
+        ],
+        [
+          "Fenêtres de lancement",
+          "Les fenêtres de cette page sont une approximation, pas une conception de mission."
+        ],
+        [
+          "Lune, Mars, ensuite",
+          "D'abord la Lune, puis Mars, puis une station en orbite solaire, puis Venus X Earth Living."
+        ]
+      ]
+    },
+    "energie-all": {
+      "title": "Énergie dans l'espace",
+      "steps": [
+        [
+          "Le Soleil dans l'espace libre",
+          "Hors de l'ombre d'une planète, le Soleil brille sans nuit. Une centrale urbaine dans l'espace n'est pas encore construite."
+        ],
+        [
+          "Ce qui ne porte pas",
+          "L'espace vide n'a pas de vent. Le rayonnement cosmique et les météorites ne sont pas une source d'énergie."
+        ],
+        [
+          "Ce qui aide localement",
+          "Les petits réacteurs et les réseaux locaux sont la prochaine étape honnête. Les faisceaux longs restent difficiles."
+        ]
+      ]
+    },
+    "energienetz": {
+      "title": "Routes d'énergie",
+      "steps": [
+        [
+          "Chemins dorés",
+          "Les chemins de lumière dorée sont les routes d'énergie. Les étincelles montrent le flux imaginé."
+        ],
+        [
+          "D'abord le proche",
+          "Entre la Terre et la Lune se trouve le premier pas. Sur de longues distances, chaque faisceau se disperse."
+        ],
+        [
+          "Relais",
+          "De nombreux relais et de grands récepteurs en font partie. Le réseau grandit station après station."
+        ]
+      ]
+    },
+    "wasser": {
+      "title": "Routes de l'eau",
+      "steps": [
+        [
+          "Chemins turquoise",
+          "Les chemins turquoise sont les routes de l'eau. L'eau voyage sous forme de glace et devient de l'eau sur place."
+        ],
+        [
+          "Depuis la Lune",
+          "La route de l'eau commence à la Lune et grandit station après station."
+        ],
+        [
+          "Boucle fermée",
+          "Dans les stations, l'eau circule en boucle. Rien de tout cela n'est construit aujourd'hui."
+        ]
+      ]
+    },
+    "schutzschild": {
+      "title": "Bouclier terrestre",
+      "steps": [
+        [
+          "Détecter tôt",
+          "Les astéroïdes doivent être détectés tôt."
+        ],
+        [
+          "Dévier",
+          "Le chemin est de dévier, non de détruire. La protection concerne toute la Terre."
+        ],
+        [
+          "Ensemble",
+          "Aucun pays ne protège la Terre seul."
+        ]
+      ]
+    },
+    "stand": {
+      "title": "Où nous en sommes",
+      "steps": [
+        [
+          "Concept",
+          "Nous sommes au commencement. Le concept est ici."
+        ],
+        [
+          "Ensuite",
+          "Viennent ensuite la recherche, la faisabilité et le premier prototype, la station de charge My Galaxy V0."
+        ],
+        [
+          "Comment aider",
+          "Qui réfléchit, construit ou traduit trouve l'entrée à Participer."
+        ]
+      ]
+    },
+    "join": {
+      "title": "Participer",
+      "steps": [
+        [
+          "Invités",
+          "De n'importe quel pays : qui veut construire est invité."
+        ],
+        [
+          "Public",
+          "La note passe par un formulaire GitHub public. Ne saisissez pas de données privées."
+        ],
+        [
+          "Ensemble",
+          "La coopération au-delà des frontières est le chemin."
+        ]
+      ]
+    }
+  },
+  "missions": {
+    "earth": [
+      "Terre",
+      "La caméra descend vers la Terre et le Nouveau Monde."
+    ],
+    "home": [
+      "Maison",
+      "Tu es le Charakter. Va vers l'île de charge et pose le téléphone. Cuisine et lave-linge chargent sans câble. La porte mène à la ville."
+    ],
+    "city": [
+      "Nouveau Monde",
+      "Canaux, dôme de verre et agora. Sur l'aire de départ, tu montes dans le vaisseau."
+    ],
+    "flight": [
+      "Vol",
+      "Le vaisseau vole vers la Lune."
+    ],
+    "moon": [
+      "Lune",
+      "La station grandit pas à pas : le sol, puis réacteur et solaire, puis dôme et bassin."
+    ],
+    "roads": [
+      "Routes",
+      "Les voies dorées d'énergie et turquoise d'eau passent par des relais."
+    ],
+    "l5": [
+      "L5",
+      "La colonie en L5 est la station intermédiaire."
+    ],
+    "venus": [
+      "Venus X Earth Living",
+      "La seconde Terre commence comme cité des nuages."
+    ]
+  }
 }
