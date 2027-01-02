@@ -82,7 +82,8 @@
     "voyageAct": "बातचीत",
     "voyageHint": "WASD या तीर कुंजियों से चलें। E या बटन से बात करें।",
     "costNav": "अनुमान",
-    "costLink": "मोटा अनुमान देखें"
+    "costLink": "मोटा अनुमान देखें",
+    "energyPitchNav": "चंद्र ऊर्जा"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -422,92 +423,112 @@
     ]
   },
   "cost": {
-    "badge": "मोटा अनुमान · अस्थायी",
+    "badge": "मोटे प्रथम-सिद्धांत अनुमान",
     "title": "मिशन लागत",
-    "lead": "लागत अवधारणा का हिस्सा है: लक्ष्य, चरण, लक्ष्य और माप। हर राशि मोटा अनुमान है और नई गणना आने तक अस्थायी है।",
+    "lead": "लागत अवधारणा का हिस्सा है: लक्ष्य, चरण, लक्ष्य और माप। हर राशि मोटा प्रथम-सिद्धांत अनुमान है, कोई भाव या प्रस्ताव नहीं।",
     "goalT": "लक्ष्य",
-    "goal": "पहले इस दुनिया को फिर बनाएँ। फिर मार्ग पृथ्वी, चंद्र स्टेशन, मंगल के चंद्रमा फोबोस और डेमोस, मंगल, अंतरग्रहीय मध्य स्टेशन और शुक्र। हर लंबी कड़ी सबसे अनुकूल प्रक्षेपण खिड़की का उपयोग करती है। पृथ्वी–मंगल लगभग हर 26 महीने खुलती है, पृथ्वी–शुक्र लगभग हर 19 महीने।",
+    "goal": "पहले इस दुनिया को फिर बनाएँ। फिर मार्ग पृथ्वी, नाभिकीय ऊर्जा और ईंधन डिपो वाला चंद्रमा, डेमोस, मंगल, मंगल कक्षा में मध्य स्टेशन और शुक्र।",
     "modelT": "मॉडल",
-    "model": "मोटा अनुमान: लागत = प्रक्षेपण द्रव्यमान × निम्न पृथ्वी कक्षा तक प्रति किलो मूल्य ({leo} $) + हार्डवेयर ({hw} $ प्रति किलो) + संचालन ({ops} %)। मध्य स्थिति में हार्डवेयर लागत का लगभग {shareA}–{shareB} % है। स्टेशनों से निर्माण, चंद्र बर्फ के ईंधन, रोबोट और स्थानीय उपयोग से पृथ्वी से जाने वाला द्रव्यमान घटता है।",
+    "model": "मोटा अनुमान: लागत = परिवहन + हार्डवेयर + संचालन + आरक्षित। निम्न कक्षा तक {leo} $ प्रति किलो, हार्डवेयर {hw} $ प्रति किलो, संचालन {ops} %, साथ आरक्षित। मध्य स्थिति में लगभग {off} % द्रव्यमान पृथ्वी के बाहर या स्थल पर बनता है। सीमा {cap} अरब € है।",
     "stagesT": "चरण",
-    "route": "पृथ्वी → चंद्र स्टेशन → मंगल चंद्रमा फोबोस/डेमोस → मंगल → अंतरग्रहीय मध्य स्टेशन → शुक्र",
+    "route": "पृथ्वी → चंद्रमा → डेमोस → मंगल → मंगल कक्षा में मध्य स्टेशन → शुक्र",
     "yearsT": "समय खिड़की",
     "costT": "लागत, कम / मध्य / अधिक",
     "payersT": "कौन भुगतान करता है",
     "targetsT": "लक्ष्य और माप, अनुमान के रूप में",
     "totalT": "योग",
-    "total": "पहली गणना का अस्थायी योग: {cost}। मार्ग नया है। फोबोस/डेमोस और मध्य स्टेशन का अपना आँकड़ा अभी नहीं है। इसलिए योग पिछला मोटा अनुमान रहता है, नए चरणों का जोड़ नहीं।",
+    "total": "योग 2028–2036, मध्य स्थिति में {reserve} अरब € आरक्षित सहित: {cost}। मध्य स्थिति {cap} अरब € सीमा से नीचे रहती है क्योंकि केवल बीज स्टेशन बनते हैं, लगभग {off} % द्रव्यमान पृथ्वी के बाहर बनता है और L5 छोटा नोड रहता है। हर चरण तभी खुलता है जब पूर्वानुमान सीमा के नीचे रहे। उच्च स्थिति ऊपर है।",
     "fundT": "वित्त",
     "fund": "New Galaxy पृथ्वी पर अवधारणा, समुदाय, शिक्षा और My Galaxy चार्जिंग का खर्च उठाता है। रॉकेट का खर्च New Galaxy नहीं उठाता। स्रोत: Galaxy Living फाउंडेशन, गैर-लाभ, My Galaxy, वाणिज्यिक, साझेदारियाँ, ESA BIC BW ({esa} €), EU Horizon और दान। इस पृष्ठ पर भुगतान लिंक नहीं हैं।",
-    "note": "खिड़की की तिथियाँ स्थानीय कक्षा गणना का सन्निकटन हैं, मिशन डिज़ाइन नहीं। लक्ष्य मान अनुमान हैं।",
-    "pending": "अस्थायी, आँकड़ा बाद में",
+    "note": "खिड़कियाँ योजना का सन्निकटन हैं, जारी प्रक्षेपण तिथियाँ नहीं। लक्ष्य मान अनुमान हैं।",
+    "pending": "अनुमान बाद में",
     "bn": "अरब €",
     "yearSpan": "वर्ष {a}–{b}",
     "yearOne": "वर्ष {n}",
     "afterYear": "वर्ष {n} के बाद",
-    "windowOpen": "कोई दुर्लभ ग्रह खिड़की नहीं। आगे की उड़ान अगली अनुकूल खिड़की का अनुसरण करती है।",
+    "windowOpen": "पृथ्वी पर इस चरण की कोई प्रक्षेपण खिड़की नहीं है।",
     "windowLine": "सबसे अनुकूल खिड़की, सन्निकटन: प्रस्थान {depart}, आगमन {arrive}, उड़ान लगभग {days} दिन।",
     "cadence": "अंतर लगभग {n} महीने।",
     "cadenceDays": "अंतर लगभग {n} दिन।",
     "kpis": {
-      "earthFocus": "पृथ्वी पर अवधारणा, समुदाय, शिक्षा और बिना केबल चार्जिंग",
-      "esaBicBw": "शुरुआती सहायता ESA BIC BW: {v} €",
-      "powerMw": "शक्ति, लक्ष्य: {v} MW",
-      "waterTpy": "बर्फ से पानी, लक्ष्य: {v} टन प्रति वर्ष",
-      "isruPct": "स्थानीय उपयोग से द्रव्यमान हिस्सा, लक्ष्य: {v} %",
-      "robots": "स्थल पर रोबोट, लक्ष्य: {v}",
-      "moonBases": "फोबोस और डेमोस पर चौकियाँ, लक्ष्य: {v}",
-      "windowMonths": "प्रक्षेपण खिड़की, अंतर लगभग {v} महीने",
-      "residents": "बीज में निवासी, लक्ष्य: {v}",
-      "hubCadenceDays": "मध्य स्टेशन की आपूर्ति, लगभग हर {v} दिन",
-      "researchers": "बीज में शोधकर्ता, लक्ष्य: {v}",
-      "stayDays": "ठहराव, लक्ष्य: {v} दिन"
+      "earthFocus": "Concept, community, education and cable-free charging on Earth",
+      "esaBicBw": "ESA BIC BW as starting support: {v} €",
+      "earthMassT": "Mass from Earth, target: {v} t",
+      "localMassT": "Built locally, target: {v} t",
+      "depotT": "Depot, target: at least {v} t",
+      "recyclePct": "Water recycling, target: at least {v} %",
+      "reactors": "Compact fission reactors, target: {v}",
+      "powerMwe": "Net power, target: {v} MWe",
+      "availPct": "Availability, target: at least {v} %",
+      "energyGwh": "Yearly energy, target: about {v} GWh",
+      "exportTpy": "Water and propellant export, target: at least {v} t per year",
+      "freighters": "Ice freighters, target: at least {v}",
+      "moonL5": "Moon to L5, estimate: {v} km/s",
+      "propellantTpy": "Propellant, target: about {v} t per year",
+      "nodeT": "L5 node, target: {v} t",
+      "relayMw": "Solar relays, target: about {v} MW",
+      "beamEffPct": "Laser path to Earth, estimate: about {v} % end-to-end",
+      "beamKw": "Usable power on the ground, estimate: about {v} kW, a demonstrator first",
+      "massT": "Mass, target: {v} t",
+      "offEarthPct": "Mass made off Earth, target: at least {v} %",
+      "marsPropT": "Mars propellant, target: at least {v} t",
+      "lifeDays": "Life support, target: at least {v} days",
+      "fromMarsT": "Built from Mars, target: {v} t",
+      "docks": "Docking places, target: at least {v}",
+      "floatMonths": "Stable floating, target: at least {v} months",
+      "powerMw": "Solar yield, target: at least {v} MW",
+      "closedWaterPct": "Closed water loop, target: at least {v} %"
     },
     "stages": {
       "earth": {
         "name": "पृथ्वी",
         "goal": "पृथ्वी पर नई दुनिया शुरुआत है। अवधारणा, समुदाय, शिक्षा और My Galaxy चार्जिंग यहीं बनते हैं।",
-        "payers": "Galaxy Living फाउंडेशन, My Galaxy, साझेदारियाँ, ESA BIC BW, EU Horizon, दान"
+        "payers": "Galaxy Living foundation, My Galaxy, partnerships, ESA BIC BW, EU Horizon, donations"
       },
       "moon": {
-        "name": "चंद्र स्टेशन",
-        "goal": "दक्षिणी ध्रुव पर स्टेशन जो बिजली देता है, बर्फ पिघलाता है और पहला स्थानीय ईंधन बनाता है।",
-        "payers": "अंतरिक्ष कंपनियाँ, संघ, ग्राहक के रूप में राज्य"
+        "name": "पृथ्वी → चंद्रमा",
+        "goal": "दक्षिणी ध्रुव पर बीज स्टेशन, आधार और ईंधन डिपो के साथ।",
+        "payers": "Space companies, international consortia, states as customers"
       },
-      "moons": {
-        "name": "मंगल चंद्रमा फोबोस और डेमोस",
-        "goal": "मंगल के चंद्रमा मंगल से पहले का पड़ाव हैं। वहाँ से उतरना तैयार होता है, सब कुछ सीधे पृथ्वी से लाए बिना।",
-        "payers": "अभी खुला, नई गणना तक"
-      },
-      "mars": {
-        "name": "मंगल",
-        "goal": "मंगल पर पहला बीज, मंगल चंद्रमाओं और पृथ्वी–मंगल खिड़की से आपूर्ति।",
-        "payers": "अंतरिक्ष कंपनियाँ, संघ"
-      },
-      "hub": {
-        "name": "अंतरग्रहीय मध्य स्टेशन",
-        "goal": "मंगल और शुक्र के बीच सूर्य कक्षा पर स्टेशन, आगे की उड़ान का डिपो।",
-        "payers": "अभी खुला, नई गणना तक"
-      },
-      "venus": {
-        "name": "शुक्र",
-        "goal": "Venus X Earth Living का बीज, पहली बादल स्टेशन।",
-        "payers": "अनुसंधान संघ, फाउंडेशन"
-      }
-    },
-    "previous": {
-      "energy": {
-        "name": "ऊर्जा मार्ग, पिछली मद",
-        "payers": "ऊर्जा कंपनियाँ, सार्वजनिक-निजी साझेदारी, बांड"
+      "nuclear": {
+        "name": "चंद्रमा: जल ड्रिल क्षेत्र पर नाभिकीय ऊर्जा",
+        "goal": "जल ड्रिल स्थलों पर चार छोटे विखंडन रिएक्टर। चंद्रमा ऊर्जा स्टेशन बनता है।",
+        "payers": "Energy companies, reactor makers, project company, offtake contracts"
       },
       "water": {
-        "name": "जल मार्ग, पिछली मद",
-        "payers": "ईंधन खरीदार, संघ"
+        "name": "जल मार्ग",
+        "goal": "बर्फ और ईंधन डिपो तक ले जाना, चंद्रमा से L5 तक।",
+        "payers": "Propellant buyers, space companies, energy consortium"
       },
-      "l5": {
-        "name": "कॉलोनी L5, पिछली मद",
-        "payers": "संघ, निवेशक"
+      "energy": {
+        "name": "ऊर्जा मार्ग और L5 नोड",
+        "goal": "L5 पर छोटा संयोजन नोड, ऊर्जा और डेटा रिले के साथ। पृथ्वी तक पहली भेजना एक प्रदर्शन है।",
+        "payers": "Energy and telecom companies, project bonds, public-private partnership"
+      },
+      "deimos": {
+        "name": "चंद्रमा → डेमोस",
+        "goal": "डेमोस पर बीज स्टेशन और ईंधन डिपो। फोबोस बाद की चौकी रहता है।",
+        "payers": "Space companies, consortia, logistics customers"
+      },
+      "mars": {
+        "name": "डेमोस → मंगल",
+        "goal": "मंगल पर बीज आधार, ईंधन, पानी और धातु के साथ।",
+        "payers": "Space companies, consortia, industrial partners"
+      },
+      "hub": {
+        "name": "मंगल → मध्य स्टेशन",
+        "goal": "निम्न मंगल कक्षा में स्थानांतरण स्टेशन, मंगल से बना।",
+        "payers": "Space companies, transport consortium, usage fees"
+      },
+      "venus": {
+        "name": "मध्य स्टेशन → शुक्र",
+        "goal": "Venus X Earth Living के लिए बादल स्टेशन का बीज।",
+        "payers": "Consortia, space companies, research, private funders"
       }
-    }
+    },
+    "million": "मिलियन €",
+    "windowSpan": "{from} – {to}",
+    "windowBest": "{from} – {to}. {best} → {arrive}.",
+    "windowFlyby": "{depart} → {flyby} → {arrive}."
   }
 }
