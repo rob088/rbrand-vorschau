@@ -83,7 +83,9 @@
     "voyageHint": "WASD या तीर कुंजियों से चलें। E या बटन से बात करें।",
     "costNav": "अनुमान",
     "costLink": "मोटा अनुमान देखें",
-    "energyPitchNav": "चंद्र ऊर्जा"
+    "energyPitchNav": "चंद्र ऊर्जा",
+    "planetCredit": "ग्रह मानचित्र: Solar System Scope, CC BY 4.0.",
+    "skyNote": "तारे, आकाशगंगा, आकाशगंगाएँ और नीहारिकाएँ इसी पृष्ठ पर बनाई गई हैं।"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -419,7 +421,15 @@
     ],
     "venus": [
       "Venus X Earth Living",
-      "दूसरी पृथ्वी बादलों के शहर से शुरू होती है।"
+      "दूसरी पृथ्वी सुनहरे बादलों के ऊपर बादल-नगर से शुरू होती है।"
+    ],
+    "deimos": [
+      "डेमोस",
+      "डेमोस और फोबोस मंगल से पहले अनियमित पड़ाव हैं।"
+    ],
+    "mars": [
+      "मंगल",
+      "मंगल आधार कांच के गुंबदों के नीचे है, बगीचों और पानी के साथ।"
     ]
   },
   "cost": {

@@ -83,7 +83,9 @@
     "voyageHint": "WASD ou as setas andam. E ou o botão interage.",
     "costNav": "Estimativa",
     "costLink": "Ver a estimativa aproximada",
-    "energyPitchNav": "Energia lunar"
+    "energyPitchNav": "Energia lunar",
+    "planetCredit": "Mapas dos planetas: Solar System Scope, CC BY 4.0.",
+    "skyNote": "Estrelas, a Via Láctea, galáxias e nebulosas são desenhadas nesta página."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -419,7 +421,15 @@
     ],
     "venus": [
       "Venus X Earth Living",
-      "A segunda Terra começa como cidade nas nuvens."
+      "A segunda Terra começa como cidade nas nuvens douradas."
+    ],
+    "deimos": [
+      "Deimos",
+      "Deimos e Fobos são a paragem irregular antes de Marte."
+    ],
+    "mars": [
+      "Marte",
+      "A base de Marte fica sob cúpulas de vidro, com jardins e água."
     ]
   },
   "cost": {

@@ -630,7 +630,9 @@ function missionCopy(){
     moon: [de ? "Mond" : "Moon", de ? "Die Station wächst Schritt für Schritt: erst der Boden, dann Reaktor und Solar, dann Kuppel und Pool." : "The station grows step by step: first the ground, then reactor and solar, then dome and pool."],
     roads: [de ? "Straßen" : "Roads", de ? "Goldene Energiebahnen und türkise Wasserbahnen laufen über Relais." : "Golden energy paths and turquoise water paths run through relays."],
     l5: ["L5", de ? "Die Kolonie am L5 ist die Zwischenstation." : "The colony at L5 is the intermediate station."],
-    venus: ["Venus X Earth Living", de ? "Die zweite Erde beginnt als Wolkenstadt." : "The second Earth begins as a cloud city."]
+    deimos: ["Deimos", de ? "Deimos und Phobos sind die unregelmäßigen Haltmonde vor dem Mars." : "Deimos and Phobos are the irregular stop before Mars."],
+    mars: ["Mars", de ? "Die Marsbasis steht unter Glaskuppeln, mit Gärten und Wasser." : "The Mars base stands under glass domes, with gardens and water."],
+    venus: ["Venus X Earth Living", de ? "Die zweite Erde beginnt als Wolkenstadt über den goldenen Wolken." : "The second Earth begins as a cloud city above the golden clouds."]
   };
 }
 
@@ -656,24 +658,19 @@ function bootVoyage(){
     if(voyage) voyage.destroy();
     voyage = null;
     document.body.classList.toggle("voyage-lite", voyageLite);
-    document.body.classList.toggle("voyage-on", !voyageLite);
-    if(voyageLite){
+    document.body.classList.toggle("voyage-on", true);
+    canvas.hidden = false;
+    fallback.hidden = true;
+    voyage = createVoyage(canvas, {
+      lite: voyageLite || innerWidth < 700,
+      onUpdate(state){ renderVoyageCard(state); }
+    });
+    if(!voyage){
       canvas.hidden = true;
       fallback.hidden = false;
       const copy = missionCopy();
       fallback.innerHTML = MISSIONS.map(id => `<article class="wrap"><h3>${copy[id][0]}</h3><p>${copy[id][1]}</p></article>`).join("");
       renderVoyageCard({ mission: 0 });
-      return;
-    }
-    canvas.hidden = false;
-    fallback.hidden = true;
-    voyage = createVoyage(canvas, {
-      lite: false,
-      onUpdate(state){ renderVoyageCard(state); }
-    });
-    if(!voyage){
-      voyageLite = true;
-      start();
       return;
     }
     renderVoyageCard(voyage.getState());
@@ -702,12 +699,12 @@ function bootVoyage(){
     stick.addEventListener("pointermove", e => { if(stick.hasPointerCapture(e.pointerId)) setStick(e); });
     stick.addEventListener("pointerup", () => { knob.style.transform = ""; if(voyage) voyage.setStick(0, 0); });
   }
-  const navMission = { vision: 0, phase1: 2, cablefree: 1, phase2: 4, reise: 5, galactic: 4, fahrplan: 3, "energie-all": 5, energienetz: 5, wasser: 5, schutzschild: 0, stand: 0, join: 7 };
+  const navMission = { vision: 0, phase1: 2, cablefree: 1, phase2: 4, reise: 5, galactic: 4, fahrplan: 3, "energie-all": 5, energienetz: 5, wasser: 5, schutzschild: 0, stand: 0, join: 9 };
   document.querySelectorAll("header nav a[href^='#']").forEach(a => {
     a.addEventListener("click", (e) => {
       const id = a.getAttribute("href").slice(1);
       if(id === "kosten") return;
-      if(!(id in navMission) || voyageLite || !voyage) return;
+      if(!(id in navMission) || !voyage) return;
       e.preventDefault();
       voyage.setMission(navMission[id]);
     });

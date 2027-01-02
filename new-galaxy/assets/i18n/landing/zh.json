@@ -83,7 +83,9 @@
     "voyageHint": "用 WASD 或方向键行走。按 E 或按钮互动。",
     "costNav": "估算",
     "costLink": "查看粗略估算",
-    "energyPitchNav": "月球能源"
+    "energyPitchNav": "月球能源",
+    "planetCredit": "行星贴图：Solar System Scope，CC BY 4.0。",
+    "skyNote": "恒星、银河、星系和星云都在本页绘制。"
   },
   "text": {
     "whyLead": "现在正是时候。这不是威胁，而是因为能源、防护和公平进入太空的机会正在今天被决定。",
@@ -419,7 +421,15 @@
     ],
     "venus": [
       "Venus X Earth Living",
-      "第二地球从云中城市开始。"
+      "第二地球从金色云层之上的云中城市开始。"
+    ],
+    "deimos": [
+      "火卫二",
+      "火卫二和火卫一是到达火星前的不规则停靠点。"
+    ],
+    "mars": [
+      "火星",
+      "火星基地位于玻璃穹顶下，有花园和水。"
     ]
   },
   "cost": {

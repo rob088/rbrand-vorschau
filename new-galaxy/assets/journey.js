@@ -1,4 +1,5 @@
 import * as THREE from "./vendor/three.module.min.js";
+import { makeEarth, makeTexturedPlanet } from "./planets.js";
 
 export const STATIONS = [
   {
@@ -62,9 +63,10 @@ export function createJourney(canvas, options = {}){
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x04060d, 0.012);
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 240);
-  scene.add(new THREE.AmbientLight(0x8899bb, 0.55));
-  const sun = new THREE.PointLight(0xfff1c9, 1.4, 80);
-  sun.position.set(4, 8, 6);
+  scene.add(new THREE.AmbientLight(0xc5d0e4, 0.78));
+  scene.add(new THREE.HemisphereLight(0xfff4dc, 0x1a2233, 0.55));
+  const sun = new THREE.DirectionalLight(0xfff1c9, 1.9);
+  sun.position.set(6, 10, 8);
   scene.add(sun);
 
   const starCount = weak ? 700 : 1800;
@@ -83,6 +85,22 @@ export function createJourney(canvas, options = {}){
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(st.r, weak ? 16 : 28, weak ? 12 : 18), glow(st.color));
     mesh.position.set(...st.pos);
     scene.add(mesh);
+    if(st.id === "earth") makeEarth(weak).then(group => { group.scale.setScalar(st.r / 18); mesh.visible = false; group.position.copy(mesh.position); scene.add(group); }).catch(() => {});
+    if(st.id === "moon" || st.id === "mars" || st.id === "venus" || st.id === "jupiter" || st.id === "saturn" || st.id === "ceres" || st.id === "l5"){
+      makeTexturedPlanet(st.id === "ceres" || st.id === "l5" ? "moon" : st.id, st.r, weak).then(group => {
+        mesh.visible = false;
+        group.position.copy(mesh.position);
+        if(st.id === "saturn"){
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(st.r * 1.35, st.r * 2.15, weak ? 24 : 48),
+            new THREE.MeshBasicMaterial({ color: 0xe8d7a8, side: THREE.DoubleSide, transparent: true, opacity: 0.82 })
+          );
+          ring.rotation.x = Math.PI / 2.4;
+          group.add(ring);
+        }
+        scene.add(group);
+      }).catch(() => {});
+    }
     const halo = new THREE.Mesh(
       new THREE.TorusGeometry(st.r + 0.35, 0.035, 6, 40),
       new THREE.MeshBasicMaterial({ color: 0xfff1c9, transparent: true, opacity: 0.7 })
@@ -135,14 +153,14 @@ export function createJourney(canvas, options = {}){
       a[1] + (b[1] - a[1]) * f,
       a[2] + (b[2] - a[2]) * f
     ];
-    const goal = new THREE.Vector3(pos[0] + 0.2, pos[1] + 1.6, pos[2] + 7.2);
+    const goal = new THREE.Vector3(pos[0] + 0.4, pos[1] + 1.8, pos[2] + 8.4);
     const aim = new THREE.Vector3(...pos);
     if(snap || reduce){
       cam.copy(goal);
       look.copy(aim);
     } else {
-      cam.lerp(goal, 0.045);
-      look.lerp(aim, 0.06);
+      cam.lerp(goal, 0.12);
+      look.lerp(aim, 0.14);
     }
     camera.position.copy(cam);
     camera.lookAt(look);
@@ -161,12 +179,13 @@ export function createJourney(canvas, options = {}){
     requestAnimationFrame(frame);
     if(hidden) return;
     const ease = reduce ? 1 : Math.min(1, Math.abs(target - index) + 0.02);
-    index += (target - index) * (reduce ? 1 : 0.04);
+    index += (target - index) * (reduce ? 1 : 0.08);
     const i = Math.max(0, Math.min(STATIONS.length - 1, index));
     placeCamera(i, false);
     if(!reduce){
       stars.rotation.y = t * 0.00002;
       bodies.forEach((b, n) => { b.mesh.rotation.y = t * 0.00015; b.halo.rotation.z = t * 0.0002 + n; });
+      scene.children.forEach(child => { if(child.userData && child.userData.globe) child.rotation.y = t * 0.00012; });
       sparks.forEach(s => {
         const u = (s.offset + t * 0.00008) % 1;
         s.bead.position.copy(s.curve.getPoint(u));

@@ -83,7 +83,9 @@
     "voyageHint": "WASD 또는 방향키로 걷습니다. E 또는 버튼으로 상호작용합니다.",
     "costNav": "추정",
     "costLink": "대략 추정 보기",
-    "energyPitchNav": "달 에너지"
+    "energyPitchNav": "달 에너지",
+    "planetCredit": "행성 지도: Solar System Scope, CC BY 4.0.",
+    "skyNote": "별, 은하수, 은하와 성운은 이 페이지에서 직접 그립니다."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -419,7 +421,15 @@
     ],
     "venus": [
       "Venus X Earth Living",
-      "두 번째 지구는 구름 도시에서 시작합니다."
+      "두 번째 지구는 황금빛 구름 위의 구름 도시에서 시작합니다."
+    ],
+    "deimos": [
+      "데이모스",
+      "데이모스와 포보스는 화성 전의 불규칙한 정거장입니다."
+    ],
+    "mars": [
+      "화성",
+      "화성 기지는 유리 돔 아래 정원과 물이 있습니다."
     ]
   },
   "cost": {

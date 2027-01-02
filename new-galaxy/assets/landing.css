@@ -182,8 +182,6 @@ body.voyage-on .hero,body.voyage-on #vision,body.voyage-on #phase1,body.voyage-o
 #kosten{scroll-margin-top:96px}
 @media (max-width:860px){.cost-meta{grid-template-columns:1fr}}
 body.voyage-lite #voyageTrack{height:0}
-body.voyage-lite #voyageStage{position:relative;height:auto;min-height:40vh}
-body.voyage-lite #voyageCanvas{display:none}
 @media (max-width:860px){
   .voyage-hud{top:132px}
   #voyageTrack{height:1600vh}
