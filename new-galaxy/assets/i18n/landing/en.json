@@ -83,7 +83,9 @@
     "voyageHint": "WASD or arrow keys walk. E or the button interacts.",
     "costNav": "Estimate",
     "costLink": "Open the rough estimate",
-    "energyPitchNav": "Moon energy"
+    "energyPitchNav": "Moon energy",
+    "planetCredit": "Planet maps: Solar System Scope, CC BY 4.0.",
+    "skyNote": "Stars, the Milky Way, galaxies and nebulae are drawn on this page."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -184,7 +186,15 @@
     ],
     "venus": [
       "Venus X Earth Living",
-      "The second Earth begins as a cloud city."
+      "The second Earth begins as a cloud city above the golden clouds."
+    ],
+    "deimos": [
+      "Deimos",
+      "Deimos and Phobos are the irregular stop before Mars."
+    ],
+    "mars": [
+      "Mars",
+      "The Mars base stands under glass domes, with gardens and water."
     ]
   },
   "cost": {

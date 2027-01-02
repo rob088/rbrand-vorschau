@@ -1,0 +1,5 @@
+Planet maps: Solar System Scope, https://www.solarsystemscope.com/textures/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Files were resized and converted to WebP for this site. Earth uses the day, night and cloud maps. The Earth normal map and the Moon and Mars bump maps were derived from those Solar System Scope albedo maps. The Moon, Mars, Venus cloud layer, Jupiter, Saturn and the Sun use the matching Solar System Scope maps. Phobos and Deimos use irregular shapes with the Moon map as a rocky surface stand-in.

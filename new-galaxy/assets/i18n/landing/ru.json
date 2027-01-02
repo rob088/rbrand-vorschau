@@ -83,7 +83,9 @@
     "voyageHint": "WASD или стрелки — идти. E или кнопка — действие.",
     "costNav": "Оценка",
     "costLink": "Открыть грубую оценку",
-    "energyPitchNav": "Лунная энергия"
+    "energyPitchNav": "Лунная энергия",
+    "planetCredit": "Карты планет: Solar System Scope, CC BY 4.0.",
+    "skyNote": "Звёзды, Млечный Путь, галактики и туманности нарисованы на этой странице."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -419,7 +421,15 @@
     ],
     "venus": [
       "Venus X Earth Living",
-      "Вторая Земля начинается как город в облаках."
+      "Вторая Земля начинается как город над золотыми облаками."
+    ],
+    "deimos": [
+      "Деймос",
+      "Деймос и Фобос — неровная остановка перед Марсом."
+    ],
+    "mars": [
+      "Марс",
+      "Марсианская база стоит под стеклянными куполами, с садами и водой."
     ]
   },
   "cost": {

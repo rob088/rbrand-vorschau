@@ -83,7 +83,9 @@
     "voyageHint": "WASD atau panah untuk berjalan. E atau tombol untuk berinteraksi.",
     "costNav": "Perkiraan",
     "costLink": "Lihat perkiraan kasar",
-    "energyPitchNav": "Energi Bulan"
+    "energyPitchNav": "Energi Bulan",
+    "planetCredit": "Peta planet: Solar System Scope, CC BY 4.0.",
+    "skyNote": "Bintang, Bima Sakti, galaksi, dan nebula digambar di halaman ini."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -419,7 +421,15 @@
     ],
     "venus": [
       "Venus X Earth Living",
-      "Bumi kedua dimulai sebagai kota awan."
+      "Bumi kedua dimulai sebagai kota awan di atas awan keemasan."
+    ],
+    "deimos": [
+      "Deimos",
+      "Deimos dan Phobos adalah perhentian tidak beraturan sebelum Mars."
+    ],
+    "mars": [
+      "Mars",
+      "Pangkalan Mars berdiri di bawah kubah kaca, dengan taman dan air."
     ]
   },
   "cost": {

@@ -83,7 +83,9 @@
     "voyageHint": "WASD ou les flèches pour marcher. E ou le bouton pour interagir.",
     "costNav": "Estimation",
     "costLink": "Voir l'estimation approximative",
-    "energyPitchNav": "Énergie lunaire"
+    "energyPitchNav": "Énergie lunaire",
+    "planetCredit": "Cartes des planètes : Solar System Scope, CC BY 4.0.",
+    "skyNote": "Les étoiles, la Voie lactée, les galaxies et les nébuleuses sont dessinées sur cette page."
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -419,7 +421,15 @@
     ],
     "venus": [
       "Venus X Earth Living",
-      "La seconde Terre commence comme cité des nuages."
+      "La seconde Terre commence comme cité des nuages, au-dessus des nuages dorés."
+    ],
+    "deimos": [
+      "Deimos",
+      "Deimos et Phobos sont l'arrêt irrégulier avant Mars."
+    ],
+    "mars": [
+      "Mars",
+      "La base martienne est sous des dômes de verre, avec jardins et eau."
     ]
   },
   "cost": {

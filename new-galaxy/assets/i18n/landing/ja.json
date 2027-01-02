@@ -83,7 +83,9 @@
     "voyageHint": "WASDか矢印で歩きます。Eかボタンで調べます。",
     "costNav": "見積",
     "costLink": "粗い見積を見る",
-    "energyPitchNav": "月のエネルギー"
+    "energyPitchNav": "月のエネルギー",
+    "planetCredit": "惑星マップ: Solar System Scope, CC BY 4.0.",
+    "skyNote": "星、天の川、銀河、星雲はこのページ上で描いています。"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -419,7 +421,15 @@
     ],
     "venus": [
       "Venus X Earth Living",
-      "第二の地球は雲の街から始まります。"
+      "第二の地球は、金色の雲の上の雲の街から始まります。"
+    ],
+    "deimos": [
+      "ダイモス",
+      "ダイモスとフォボスは火星の前の不規則な停留です。"
+    ],
+    "mars": [
+      "火星",
+      "火星基地はガラスのドームの下にあり、庭と水があります。"
     ]
   },
   "cost": {

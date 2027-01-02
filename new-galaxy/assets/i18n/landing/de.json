@@ -83,7 +83,9 @@
     "voyageHint": "WASD oder Pfeiltasten gehen. E oder der Knopf interagiert.",
     "costNav": "Schätzung",
     "costLink": "Zur groben Schätzung",
-    "energyPitchNav": "Mondenergie"
+    "energyPitchNav": "Mondenergie",
+    "planetCredit": "Planetenkarten: Solar System Scope, CC BY 4.0.",
+    "skyNote": "Sterne, Milchstraße, Galaxien und Nebel sind in der Seite selbst gezeichnet."
   },
   "text": {
     "whyLead": "Es ist jetzt dran. Nicht als Drohung, sondern weil Energie, Schutz und ein fairer Zugang zum All heute entschieden werden.",
@@ -184,7 +186,15 @@
     ],
     "venus": [
       "Venus X Earth Living",
-      "Die zweite Erde beginnt als Wolkenstadt."
+      "Die zweite Erde beginnt als Wolkenstadt über den goldenen Wolken."
+    ],
+    "deimos": [
+      "Deimos",
+      "Deimos und Phobos sind die unregelmäßigen Haltmonde vor dem Mars."
+    ],
+    "mars": [
+      "Mars",
+      "Die Marsbasis steht unter Glaskuppeln, mit Gärten und Wasser."
     ]
   },
   "cost": {
