@@ -135,21 +135,6 @@
     "Piloto",
     "Escala"
   ],
-  "crawl": {
-    "kicker": "New Galaxy",
-    "title": "Comienza una nueva era",
-    "skip": "Saltar",
-    "replay": "Repetir intro",
-    "lines": [
-      "Todas las personas son iguales.",
-      "Una renta básica incondicional sostiene la vida. El trabajo sigue siendo libre.",
-      "Primero reconstruimos este mundo. El Nuevo Mundo es el comienzo.",
-      "Después se abre Galactic Living en el sistema solar. Hay sitio para todos.",
-      "Por qué ahora: la energía, la protección de la Tierra y el acceso justo al espacio se deciden hoy.",
-      "Quien quiera construir está invitado. Lo construimos juntos.",
-      "Después la mirada se abre: vida entre las estrellas, de la Tierra a mundos lejanos."
-    ]
-  },
   "voyage": {
     "vision": {
       "title": "Visión",
@@ -384,6 +369,21 @@
         ]
       ]
     }
+  },
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "Comienza una nueva era",
+    "skip": "Saltar",
+    "replay": "Repetir intro",
+    "lines": [
+      "Todas las personas son iguales.",
+      "Una renta básica incondicional sostiene la vida. El trabajo sigue siendo libre.",
+      "Primero reconstruimos este mundo. El Nuevo Mundo es el comienzo.",
+      "Después se abre Galactic Living en el sistema solar. Hay sitio para todos.",
+      "Por qué ahora: la energía, la protección de la Tierra y el acceso justo al espacio se deciden hoy.",
+      "Quien quiera construir está invitado. Lo construimos juntos.",
+      "Después la mirada se abre: vida entre las estrellas, de la Tierra a mundos lejanos."
+    ]
   },
   "missions": {
     "earth": [

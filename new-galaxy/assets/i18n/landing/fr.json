@@ -135,21 +135,6 @@
     "Pilote",
     "Passage à l'échelle"
   ],
-  "crawl": {
-    "kicker": "New Galaxy",
-    "title": "Une nouvelle ère commence",
-    "skip": "Passer",
-    "replay": "Revoir l'intro",
-    "lines": [
-      "Tous les êtres humains sont égaux.",
-      "Un revenu de base inconditionnel porte la vie. Le travail reste librement choisi.",
-      "D'abord nous reconstruisons ce monde. Le Nouveau Monde est le commencement.",
-      "Ensuite Galactic Living s'ouvre dans le système solaire. Il y a de la place pour tous.",
-      "Pourquoi maintenant : l'énergie, la protection de la Terre et un accès juste à l'espace se décident aujourd'hui.",
-      "Qui veut construire est invité. Nous construisons cela ensemble.",
-      "Puis le regard s'ouvre encore : vivre parmi les étoiles, de la Terre aux mondes lointains."
-    ]
-  },
   "voyage": {
     "vision": {
       "title": "La vision",
@@ -384,6 +369,21 @@
         ]
       ]
     }
+  },
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "Une nouvelle ère commence",
+    "skip": "Passer",
+    "replay": "Revoir l'intro",
+    "lines": [
+      "Tous les êtres humains sont égaux.",
+      "Un revenu de base inconditionnel porte la vie. Le travail reste librement choisi.",
+      "D'abord nous reconstruisons ce monde. Le Nouveau Monde est le commencement.",
+      "Ensuite Galactic Living s'ouvre dans le système solaire. Il y a de la place pour tous.",
+      "Pourquoi maintenant : l'énergie, la protection de la Terre et un accès juste à l'espace se décident aujourd'hui.",
+      "Qui veut construire est invité. Nous construisons cela ensemble.",
+      "Puis le regard s'ouvre encore : vivre parmi les étoiles, de la Terre aux mondes lointains."
+    ]
   },
   "missions": {
     "earth": [

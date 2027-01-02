@@ -135,21 +135,6 @@
     "Pilot",
     "Skala"
   ],
-  "crawl": {
-    "kicker": "New Galaxy",
-    "title": "Zaman baru dimulai",
-    "skip": "Lewati",
-    "replay": "Putar intro lagi",
-    "lines": [
-      "Semua orang setara.",
-      "Pendapatan dasar tanpa syarat menopang hidup. Kerja tetap dipilih dengan bebas.",
-      "Pertama kita membangun ulang dunia ini. Dunia Baru adalah awalnya.",
-      "Lalu Galactic Living terbuka di tata surya. Ada tempat untuk semua orang.",
-      "Mengapa sekarang: energi, perlindungan Bumi, dan akses adil ke antariksa sedang diputuskan hari ini.",
-      "Siapa pun yang ingin ikut membangun diundang. Kita membangun ini bersama.",
-      "Lalu pandangan terbuka lebih jauh: hidup di antara bintang, dari Bumi ke dunia yang jauh."
-    ]
-  },
   "voyage": {
     "vision": {
       "title": "Visi",
@@ -384,6 +369,21 @@
         ]
       ]
     }
+  },
+  "crawl": {
+    "kicker": "New Galaxy",
+    "title": "Zaman baru dimulai",
+    "skip": "Lewati",
+    "replay": "Putar intro lagi",
+    "lines": [
+      "Semua orang setara.",
+      "Pendapatan dasar tanpa syarat menopang hidup. Kerja tetap dipilih dengan bebas.",
+      "Pertama kita membangun ulang dunia ini. Dunia Baru adalah awalnya.",
+      "Lalu Galactic Living terbuka di tata surya. Ada tempat untuk semua orang.",
+      "Mengapa sekarang: energi, perlindungan Bumi, dan akses adil ke antariksa sedang diputuskan hari ini.",
+      "Siapa pun yang ingin ikut membangun diundang. Kita membangun ini bersama.",
+      "Lalu pandangan terbuka lebih jauh: hidup di antara bintang, dari Bumi ke dunia yang jauh."
+    ]
   },
   "missions": {
     "earth": [
