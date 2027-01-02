@@ -1,4 +1,6 @@
 import { SPACE_POWER, ENERGY_NET, WATER_NET, BUILD_MOON, PHASE2_PLAN, SHIELD, VENUS_X_NAME, GALACTIC } from "./galaxy-content.js";
+import { STATIONS, createJourney } from "./journey.js";
+import { applyDocumentLang, detectLang, fillLangSelect, loadPack, rememberLang } from "./i18n.js";
 
 const COPY = {
   de: {
@@ -42,7 +44,21 @@ const COPY = {
     chargeT: "Ladezonen",
     charge: "An Fernstraßen parkt man wenige Minuten auf einer leuchtenden Fläche. Das Auto lädt ohne Kabel, die Lounge lädt zum Ausruhen ein. Kabelloses Hochleistungsladen ist im Labor gezeigt, im Alltag in 5–10 Jahren. Die Batterie begrenzt die Zeit.",
     prodT: "Unsere Produkte",
-    prod: "Der Umbau beginnt mit eigenen Produkten: schwebendes Lade-Dock, elektrokalorische Kühlung ohne Kältemittel-Gas, kabellose Schnell-Ladezone. Keine Preise, keine Kaufaufforderung.",
+    prod: "Der Umbau beginnt mit eigenen Produkten von My Galaxy: schwebendes Lade-Dock, elektrokalorische Kühlung ohne Kältemittel-Gas, kabellose Schnell-Ladezone. Keine Preise, keine Kaufaufforderung.",
+    cableNav: "Cable Free Living",
+    cableT: "Cable Free Living",
+    prodDockN: "My Galaxy · Lade-Dock",
+    prodDockT: "Das Handy schwebt wenige Zentimeter über der Insel und lädt ohne Kabel. Laptop und freie Neigung folgen.",
+    prodCoolN: "Elektrokalorische Kühlung",
+    prodCoolT: "Kühlung ohne Kältemittel-Gas, klar als Forschung und Vision markiert.",
+    prodZoneN: "My Galaxy · Schnell-Ladezone",
+    prodZoneT: "Kurz parken, entspannen, das Auto lädt ohne Einstecken.",
+    journeyNav: "Reise",
+    journeyKicker: "Galaktische Reise",
+    journeyLite: "Lite-Ansicht: die Reise bleibt als Text lesbar.",
+    journeyLiteBtn: "Lite",
+    whyT: "Warum das wichtig ist und warum jetzt",
+    togetherT: "Gemeinsam, über Ländergrenzen",
     buildT: "Aufbauprozesse",
     planetBtn: "Planet aufbauen",
     oceanBtn: "Unterwasserstadt aufbauen",
@@ -98,7 +114,21 @@ const COPY = {
     chargeT: "Charge zones",
     charge: "On long-distance roads one parks for a few minutes on a glowing pad. The car charges without a cable; the lounge invites rest. Wireless high-power charging has been shown in the lab, everyday use in 5–10 years. The battery limits the time.",
     prodT: "Our products",
-    prod: "The rebuild begins with products of our own: floating charge dock, electrocaloric cooling without refrigerant gas, wireless fast-charge zone. No prices, no invitation to buy.",
+    prod: "The rebuild begins with My Galaxy products: floating charge dock, electrocaloric cooling without refrigerant gas, wireless fast-charge zone. No prices, no invitation to buy.",
+    journeyNav: "Journey",
+    journeyKicker: "Galactic journey",
+    journeyLite: "Lite view: the journey stays readable as text.",
+    journeyLiteBtn: "Lite",
+    whyT: "Why this matters, and why now",
+    togetherT: "Together, across borders",
+    cableNav: "Cable Free Living",
+    cableT: "Cable Free Living",
+    prodDockN: "My Galaxy · charge dock",
+    prodDockT: "The phone floats a few centimeters above the island and charges without a cable. Laptop and free tilt follow.",
+    prodCoolN: "Electrocaloric cooling",
+    prodCoolT: "Cooling without refrigerant gas, clearly marked as research and vision.",
+    prodZoneN: "My Galaxy · fast-charge zone",
+    prodZoneT: "Park briefly, rest, the car charges without being plugged in.",
     buildT: "Build processes",
     planetBtn: "Build a planet",
     oceanBtn: "Build the underwater city",
@@ -162,23 +192,31 @@ const ROLES = [
   ["Community", "Gespräch, Prüfung, Übersetzung, Mitbauen."]
 ];
 
-let lang = "de";
+let lang = "en";
+let pack = null;
+function L(obj){ return (obj && (obj[lang] || obj.en || obj.de)) || {}; }
+function C(){ return (lang === "de" || lang === "en") ? lang : "en"; }
 let buildKind = "planet";
 let buildStep = 0;
 let netStation = 0;
 let moonStep = 0;
 
-function t(key){ return COPY[lang][key]; }
+function t(key){
+  if(pack && pack.ui && pack.ui[key]) return pack.ui[key];
+  return (COPY[lang] && COPY[lang][key]) || COPY.en[key] || key;
+}
 
 function apply(){
-  document.documentElement.lang = lang;
+  applyDocumentLang(lang);
   document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t(el.dataset.i); });
-  document.getElementById("btnLang").textContent = t("lang");
-  document.getElementById("mail").href = "mailto:brandtrobin1007@gmail.com?subject=" + encodeURIComponent("New Galaxy – Ich will mitbauen");
+  fillLangSelect(document.getElementById("btnLang"), lang);
+  const issue = document.getElementById("joinIssue");
+  if(issue) issue.href = "https://github.com/rob088/rbrand-vorschau/issues/new?template=join-new-galaxy.yml";
   renderBuild();
   document.getElementById("roadList").innerHTML = ROAD.map(s => `<li><small>${s[0]}</small><strong>${s[1]}</strong><p>${s[2]}</p></li>`).join("");
   document.getElementById("manList").innerHTML = MANIFEST.map(i => `<li>${i}</li>`).join("");
-  document.getElementById("roleList").innerHTML = ROLES.map(r => `<article class="card"><h3>${r[0]}</h3><p>${r[1]}</p></article>`).join("");
+  const roles = (pack && pack.roles) || ROLES.map(r => ({ name: r[0], text: r[1], role: r[0] }));
+  document.getElementById("roleList").innerHTML = roles.map(r => `<article class="card"><h3>${r.name}</h3><p>${r.text}</p><p><a class="btn" href="https://github.com/rob088/rbrand-vorschau/issues/new?template=join-new-galaxy.yml&role=${encodeURIComponent(r.role)}">${t("joinApply")}</a></p></article>`).join("");
   renderSpace();
   renderNet();
   renderMoon();
@@ -187,6 +225,10 @@ function apply(){
   renderWater();
   renderGalactic();
   renderFahrplan();
+  renderCable();
+  renderJourney();
+  renderWhy();
+  renderStand();
   document.getElementById("venusTitle").textContent = VENUS_X_NAME;
   document.getElementById("venusEnter").textContent = lang === "de" ? VENUS_X_NAME + " betreten" : "Enter " + VENUS_X_NAME;
   document.getElementById("venusLead").textContent = lang === "de"
@@ -197,25 +239,158 @@ function apply(){
 let missionData = null;
 fetch("assets/mission-windows.json").then(r => r.json()).then(data => { missionData = data; renderFahrplan(); }).catch(() => {});
 
+let journey = null;
+let journeyLite = localStorage.getItem("ng-journey-lite") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function renderJourney(){
+  const nav = document.getElementById("journeyNav");
+  const stops = document.getElementById("journeyStops");
+  if(!nav || !stops) return;
+  nav.innerHTML = STATIONS.map((s, i) => `<button type="button" data-stop="${i}">${(s[C()] || s.en).name}</button>`).join("");
+  stops.innerHTML = STATIONS.map((s, i) => `<article class="journey-stop" data-stop="${i}"><div class="journey-card"><p class="kicker">Station ${i + 1}</p><h3>${(s[C()] || s.en).name}</h3><p>${(s[C()] || s.en).build}</p><p>${(s[C()] || s.en).live}</p></div></article>`).join("");
+  nav.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const i = Number(b.dataset.stop);
+    if(journey) journey.go(i);
+    stops.querySelector(`[data-stop="${i}"]`).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }));
+}
+
+function renderWhy(){
+  const de = lang === "de";
+  const tx = (pack && pack.text) || {};
+  document.getElementById("whyLead").textContent = tx.whyLead || (de
+    ? "Es ist jetzt dran. Nicht als Drohung, sondern weil Energie, Schutz und ein fairer Zugang zum All heute entschieden werden."
+    : "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.");
+  const items = de ? [
+    ["Energie", "Saubere Energie auf der Erde und Relais im All. Power Beaming über kurze Strecken ist der erste Schritt. Weite Strecken bleiben schwer, weil sich der Strahl aufweitet."],
+    ["Schutz der Erde", "Asteroiden früh erkennen und ablenken. Ablenken statt sprengen. Der Schutz gilt der ganzen Erde."],
+    ["Ressourcen ohne Raubbau", "Eis, Metalle und Treibstoff sollen aus Mond, Asteroiden und späteren Depots kommen, damit die Erde nicht weiter ausgebeutet wird."],
+    ["Startfenster und Artemis", "Die Startfenster auf dieser Seite sind eine Näherung. NASA zielt auf die erste Artemis-Mondlandung Anfang 2028. Eine Mondbasis soll ab Ende 2028 wachsen. Der realistische Zeitstrahl und der Vision-Sprint bleiben beide stehen."]
+  ] : [
+    ["Energy", "Clean energy on Earth and relays in space. Power beaming over short distances is the first step. Long distances stay hard because the beam spreads."],
+    ["Protecting Earth", "Detect asteroids early and deflect them. Deflect rather than destroy. The protection is for the whole Earth."],
+    ["Resources without stripping Earth", "Ice, metals and propellant should come from the Moon, asteroids and later depots, so Earth is not exploited further."],
+    ["Launch windows and Artemis", "The launch windows on this page are an approximation. NASA targets the first Artemis lunar landing in early 2028. A Moon base is expected to grow from late 2028. Both the realistic timeline and the vision sprint remain."]
+  ];
+  document.getElementById("whyList").innerHTML = items.map(i => `<article class="card"><h3>${i[0]}</h3><p>${i[1]}</p></article>`).join("");
+  document.getElementById("whyNow").textContent = tx.whyNow || (de
+    ? "Der Vision-Sprint bleibt Robins Spur. Die realistische Spur folgt den Agenturplänen und braucht länger. Beides steht im Missionsfahrplan, gekennzeichnet als Näherung bzw. als heutiger Planungsstand."
+    : "The vision sprint remains Robin's track. The realistic track follows agency plans and takes longer. Both stand in the mission schedule, marked as approximation or as today's planning status.");
+  document.getElementById("togetherLead").textContent = tx.togetherLead || (de
+    ? "Diese Reise gehört niemandem allein. Egal ob Chinese oder Amerikaner, egal aus welchem Land: Wer mitbauen will, ist eingeladen. Zusammenarbeit über Grenzen ist der Weg, nicht der Wettbewerb um Besitz."
+    : "This journey belongs to no one alone. Whether Chinese or American, from any country: whoever wants to build along is invited. Cooperation across borders is the way, not a contest of ownership.");
+  document.getElementById("togetherTreaty").textContent = tx.togetherTreaty || (de
+    ? "Der Weltraumvertrag von 1967 sagt: Die Erforschung und Nutzung des Weltraums ist Sache der ganzen Menschheit. New Galaxy folgt diesem Prinzip. Quelle: UNOOSA, Weltraumvertrag, Artikel I."
+    : "The Outer Space Treaty of 1967 says the exploration and use of outer space is the province of all mankind. New Galaxy follows that principle. Source: UNOOSA, Outer Space Treaty, Article I.");
+}
+
+function bootJourney(){
+  const canvas = document.getElementById("journey");
+  const fallback = document.getElementById("journeyFallback");
+  const liteBtn = document.getElementById("journeyLite");
+  if(!canvas) return;
+  const start = () => {
+    if(journey) journey.destroy();
+    journey = null;
+    const useLite = journeyLite;
+    if(useLite){
+      canvas.hidden = true;
+      fallback.hidden = false;
+      return;
+    }
+    canvas.hidden = false;
+    fallback.hidden = true;
+    journey = createJourney(canvas, { lite: false });
+    if(!journey){
+      canvas.hidden = true;
+      fallback.hidden = false;
+    }
+  };
+  liteBtn.addEventListener("click", () => {
+    journeyLite = !journeyLite;
+    localStorage.setItem("ng-journey-lite", journeyLite ? "1" : "0");
+    start();
+  });
+  const stops = document.getElementById("journeyStops");
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting && journey) journey.go(Number(e.target.dataset.stop));
+    });
+  }, { threshold: 0.55 });
+  stops.querySelectorAll(".journey-stop").forEach(el => io.observe(el));
+  start();
+}
+
+function renderStand(){
+  const tx = (pack && pack.text) || {};
+  const phases = (pack && pack.phases) || [
+    "Konzept", "Forschung und Machbarkeit", "Prototyp (My-Galaxy-Ladedock V0)", "Pilot", "Skalierung"
+  ];
+  document.getElementById("standLead").textContent = tx.standLead || "Wir stehen am Anfang. Das Konzept ist da. Jetzt geht es in Forschung, Machbarkeit und den ersten Prototyp.";
+  document.getElementById("standBeam").innerHTML = phases.map((name, i) => {
+    const state = i === 0 ? "now" : (i === 1 || i === 2) ? "next" : "";
+    return `<li class="${state}">${name}</li>`;
+  }).join("");
+  document.getElementById("standNow").textContent = tx.standNow || "Aktuelle Phase: Konzept, Übergang zu Forschung und Prototyp. Als Nächstes prüfen wir, was sich bauen lässt, und bereiten das My-Galaxy-Ladedock V0 vor. Ein fertiges Seriengerät ist das noch nicht.";
+  document.getElementById("standHelp").textContent = tx.standHelp || "Helfen kann, wer mitdenkt, mitbaut, übersetzt oder eine Fähigkeit einbringt. Der Einstieg steht im Bereich Mitmachen.";
+  document.getElementById("standCollab").textContent = tx.standCollab || "Für Technikerinnen und Techniker kommt bald eine eigene Collab-App. Noch ohne Link.";
+}
+
+function renderCable(){
+  const de = lang === "de";
+  const tx = (pack && pack.text) || {};
+  document.getElementById("cableLead").textContent = tx.cableLead || (de
+    ? "Im Haus stehen Waschmaschine, Ofen und Küchengeräte sowie der Glastür-Kühlschrank My Fridge, My Ice Portal Edition, auf einer Ladefläche im Boden oder in der Arbeitsplatte. Am Gerät gibt es keine Steckdose und kein Kabel. Die Ladeprodukte dafür tragen die Marke My Galaxy."
+    : "In the home, the washing machine, oven and kitchen appliances, and the glass-door fridge My Fridge, My Ice Portal Edition, stand on a pad in the floor or the countertop. The appliance has no socket and no cable. The charging products for this carry the My Galaxy brand.");
+  const cards = de ? [
+    ["Waschmaschine", "Steht auf einer Fläche im Boden. Feste Position, nahes induktives Koppeln."],
+    ["Ofen und Küche", "Die Fläche liegt in der Arbeitsplatte. Heizgeräte brauchen dieselbe feste Nähe."],
+    ["My Fridge", "My Ice Portal Edition, Glastür. Der Kühlschrank steht auf der Fläche, ohne Kabel am Gerät."]
+  ] : [
+    ["Washing machine", "Stands on a pad in the floor. Fixed position, close inductive coupling."],
+    ["Oven and kitchen", "The pad sits in the countertop. Heating appliances need the same close, fixed placement."],
+    ["My Fridge", "My Ice Portal Edition, glass door. The fridge stands on the pad, with no cable on the appliance."]
+  ];
+  document.getElementById("cableCards").innerHTML = cards.map(c => `<article class="card"><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join("");
+  document.getElementById("cableKi").textContent = de
+    ? "Quelle: Der Standard Ki Cordless Kitchen des Wireless Power Consortium überträgt bis 2200 Watt induktiv. Das Gerät steht über dem Sender. Wird es weggenommen, schaltet die Leistung ab. Im Mai 2025 hatten die ersten Ki-Produkte die Zertifizierungsprüfung bestanden. Die Leistung kam zuerst in Induktionskochfelder oder eigenständige Einheiten. Unter der Arbeitsplatte verdeckte Sender waren damals als nächste Stufe in Entwicklung."
+    : "Source: the Wireless Power Consortium standard Ki Cordless Kitchen transfers up to 2200 watts inductively. The appliance sits above the transmitter. If it is removed, power switches off. In May 2025 the first Ki products had passed certification testing. Power first came in induction cooktops or standalone units. Transmitters concealed under the countertop were then in development as the next step.";
+  const scene = de ? {
+    wash: "Waschmaschine", washSub: "Ladefläche im Boden · feste Position",
+    oven: "Ofen und Küchengeräte", ovenSub: "Fläche in der Arbeitsplatte · nahes Koppeln",
+    fridge: "My Fridge", fridgeSub: "My Ice Portal Edition · Glastür"
+  } : {
+    wash: "Washing machine", washSub: "Pad in the floor · fixed position",
+    oven: "Oven and kitchen appliances", ovenSub: "Pad in the countertop · close coupling",
+    fridge: "My Fridge", fridgeSub: "My Ice Portal Edition · glass door"
+  };
+  document.querySelectorAll("[data-scene]").forEach(el => { el.textContent = scene[el.dataset.scene]; });
+  document.getElementById("cableHonest").textContent = de
+    ? "Ehrlich: Für Geräte mit Heizleistung wie Ofen oder Waschmaschine braucht es nahes induktives Koppeln und eine feste Position. Ki nennt bis 2,2 kW. Ein Gerät, das mehr braucht, liegt außerhalb dieser veröffentlichten Grenze. Die Ladezonen im Haus folgen derselben Einordnung wie die Kabellose Welt und Cities without cables: keine Fantasiewerte. Der Netzanschluss im Gebäude bleibt eine Leitung. Eine Wohnung ganz ohne jede Leitung bleibt Vision."
+    : "Honestly: appliances with heating power, such as an oven or washing machine, need close inductive coupling and a fixed position. Ki states up to 2.2 kW. An appliance that needs more sits outside that published limit. Charging zones in the home follow the same assessment as the wireless world and Cities without cables: no fantasy figures. The building's grid connection remains a cable. A home without any cable at all remains vision.";
+}
+
 function renderGalactic(){
-  const g = GALACTIC[lang];
-  document.getElementById("heroMotto").textContent = g.motto;
-  document.getElementById("galMotto").textContent = g.motto;
+  const g = L(GALACTIC);
+  const motto = (pack && pack.text && pack.text.galMotto) || g.motto;
+  document.getElementById("heroMotto").textContent = motto;
+  document.getElementById("galMotto").textContent = motto;
   document.getElementById("galLead").textContent = g.lead;
   document.getElementById("galChoice").textContent = g.choice;
   document.getElementById("galStandard").textContent = g.standard;
   document.getElementById("galEnter").textContent = g.enter;
-  document.getElementById("galList").innerHTML = GALACTIC.nodes.map(n => `<article class="card"><p class="amp ${n.ampel}">${n[lang].label}</p><h3>${n[lang].name}</h3><p class="note">${n[lang].example}</p><p>${n[lang].vibe}</p><p>${n[lang].energy}</p><p>${n[lang].water}</p><p>${n[lang].text}</p></article>`).join("");
+  document.getElementById("galList").innerHTML = GALACTIC.nodes.map(n => { const x = L(n); return `<article class="card"><p class="amp ${n.ampel}">${x.label}</p><h3>${x.name}</h3><p class="note">${x.example}</p><p>${x.vibe}</p><p>${x.energy}</p><p>${x.water}</p><p>${x.text}</p></article>`; }).join("");
 }
 
 function renderFahrplan(){
   const de = lang === "de";
-  document.getElementById("fahrLead").textContent = de
+  const tx = (pack && pack.text) || {};
+  document.getElementById("fahrLead").textContent = tx.fahrLead || (de
     ? "Zwei Spuren. Der Vision-Sprint folgt Robins Jahren: 1–3 Mond, 4–6 Mars, 7–11 Mittelstation, danach Venus X Earth Living. Die realistische Spur folgt den heutigen Agenturplänen."
-    : "Two tracks. The vision sprint follows Robin's years: 1–3 Moon, 4–6 Mars, 7–11 midpoint station, then Venus X Earth Living. The realistic track follows today's agency plans.";
-  document.getElementById("fahrMethod").textContent = de
+    : "Two tracks. The vision sprint follows Robin's years: 1–3 Moon, 4–6 Mars, 7–11 midpoint station, then Venus X Earth Living. The realistic track follows today's agency plans.");
+  document.getElementById("fahrMethod").textContent = tx.fahrMethod || (de
     ? "Näherung: astronomy-engine, ekliptikale Länge, kreisförmige Hohmann-Bahn. Keine Missionsplanung. Erde–Mars-Fenster kurz vor dem Zeitraum: 4. Dezember 2026. Das nächste liegt am 6. Januar 2029."
-    : "Approximation: astronomy-engine, ecliptic longitude, circular Hohmann arc. Not a mission design. Earth–Mars window just before the span: 4 December 2026. The next is 6 January 2029.";
+    : "Approximation: astronomy-engine, ecliptic longitude, circular Hohmann arc. Not a mission design. Earth–Mars window just before the span: 4 December 2026. The next is 6 January 2029.");
   document.getElementById("fahrTracks").innerHTML = de
     ? `<article class="card"><h3>Vision-Sprint</h3><p>Jahre 1–3 Mond. Jahre 4–6 Mars. Jahre 7–11 Depot im Sonnenorbit zwischen Mars und Venus. Danach Flug Richtung Venus X Earth Living, wenn das Fenster passt.</p></article><article class="card"><h3>Realistisch</h3><p>NASA zielt auf die erste Artemis-Mondlandung Anfang 2028. Mit Artemis V soll Ende 2028 der Bau einer Mondbasis beginnen. Ein festes Jahr für die erste bemannte Marslandung nennt die Architektur vom Dezember 2026 nicht. Mond und Mars brauchen eher Jahrzehnte.</p></article>`
     : `<article class="card"><h3>Vision sprint</h3><p>Years 1–3 Moon. Years 4–6 Mars. Years 7–11 a depot in solar orbit between Mars and Venus. Then flight toward Venus X Earth Living when the window fits.</p></article><article class="card"><h3>Realistic</h3><p>NASA targets the first Artemis lunar landing in early 2028. With Artemis V, Moon-base construction is expected to begin in late 2028. The December 2026 architecture names no fixed year for the first crewed Mars landing. Moon and Mars take decades rather than a few years.</p></article>`;
@@ -231,60 +406,60 @@ function renderFahrplan(){
 }
 
 function renderWater(){
-  const copy = WATER_NET[lang];
+  const copy = WATER_NET[C()];
   document.getElementById("waterLead").textContent = copy.lead;
   document.getElementById("waterLoop").textContent = copy.loop;
   document.getElementById("waterHint").textContent = copy.hint;
-  document.getElementById("waterList").innerHTML = WATER_NET.nodes.map(n => `<article class="card"><p class="amp ${n.ampel}">${n[lang].label}</p><h3>${n[lang].name}</h3><p>${n[lang].text}</p></article>`).join("");
-  document.getElementById("waterStageRow").innerHTML = WATER_NET.stages.map(s => `<a class="btn" href="world/?skip=1&view=map&waterstage=${s.n}">${s[lang]}</a>`).join("");
+  document.getElementById("waterList").innerHTML = WATER_NET.nodes.map(n => `<article class="card"><p class="amp ${n.ampel}">${n[C()].label}</p><h3>${n[C()].name}</h3><p>${n[C()].text}</p></article>`).join("");
+  document.getElementById("waterStageRow").innerHTML = WATER_NET.stages.map(s => `<a class="btn" href="world/?skip=1&view=map&waterstage=${s.n}">${s[C()]}</a>`).join("");
 }
 
 function renderPlan(){
-  document.getElementById("planLead").textContent = PHASE2_PLAN[lang].lead;
-  document.getElementById("planList").innerHTML = PHASE2_PLAN.steps.map(s => `<li><small>${s[lang].label}</small><strong>${s[lang].name}</strong><p>${s[lang].text}</p></li>`).join("");
+  document.getElementById("planLead").textContent = PHASE2_PLAN[C()].lead;
+  document.getElementById("planList").innerHTML = PHASE2_PLAN.steps.map(s => `<li><small>${s[C()].label}</small><strong>${s[C()].name}</strong><p>${s[C()].text}</p></li>`).join("");
 }
 
 function renderShield(){
-  document.getElementById("shieldLead").textContent = SHIELD[lang].lead;
-  document.getElementById("shieldList").innerHTML = SHIELD.items.map(item => `<article class="card"><p class="amp ${item.ampel}">${item[lang].label}</p><h3>${item[lang].name}</h3><p>${item[lang].text}</p></article>`).join("");
+  document.getElementById("shieldLead").textContent = SHIELD[C()].lead;
+  document.getElementById("shieldList").innerHTML = SHIELD.items.map(item => `<article class="card"><p class="amp ${item.ampel}">${item[C()].label}</p><h3>${item[C()].name}</h3><p>${item[C()].text}</p></article>`).join("");
 }
 
 function renderMoon(){
   const row = document.getElementById("moonRow");
   row.innerHTML = BUILD_MOON.steps.map((s, i) => `<button type="button" class="${i === moonStep ? "on" : ""}" data-moon="${i}">${i + 1}</button>`).join("");
   const s = BUILD_MOON.steps[moonStep];
-  document.getElementById("moonName").textContent = s[lang].name;
+  document.getElementById("moonName").textContent = s[C()].name;
   document.getElementById("moonAmp").className = "amp " + s.ampel;
-  document.getElementById("moonAmp").textContent = s[lang].label || ({ today: lang === "de" ? "heute" : "today", soon: lang === "de" ? "in 10–30 Jahren" : "in 10–30 years", vision: "Vision" })[s.ampel];
-  document.getElementById("moonText").textContent = s[lang].text;
+  document.getElementById("moonAmp").textContent = s[C()].label || ({ today: lang === "de" ? "heute" : "today", soon: lang === "de" ? "in 10–30 Jahren" : "in 10–30 years", vision: "Vision" })[s.ampel];
+  document.getElementById("moonText").textContent = s[C()].text;
   row.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { moonStep = Number(b.dataset.moon); renderMoon(); }));
 }
 
 function renderNet(){
-  const copy = ENERGY_NET[lang];
+  const copy = ENERGY_NET[C()];
   document.getElementById("netLead").textContent = copy.lead;
   document.getElementById("netHonest").textContent = copy.honest;
   document.getElementById("netHint").textContent = copy.hint;
   document.getElementById("netSources").textContent = copy.sources;
   const row = document.getElementById("netStations");
-  row.innerHTML = ENERGY_NET.stations.map((s, i) => `<button type="button" class="${i === netStation ? "on" : ""}" data-net="${i}">${s[lang].name}</button>`).join("");
+  row.innerHTML = ENERGY_NET.stations.map((s, i) => `<button type="button" class="${i === netStation ? "on" : ""}" data-net="${i}">${s[C()].name}</button>`).join("");
   const s = ENERGY_NET.stations[netStation];
-  document.getElementById("netName").textContent = s[lang].name;
+  document.getElementById("netName").textContent = s[C()].name;
   document.getElementById("netAmp").className = "amp " + s.ampel;
-  document.getElementById("netAmp").textContent = s[lang].label;
-  document.getElementById("netText").textContent = s[lang].text;
+  document.getElementById("netAmp").textContent = s[C()].label;
+  document.getElementById("netText").textContent = s[C()].text;
   row.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { netStation = Number(b.dataset.net); renderNet(); }));
 }
 
 function renderSpace(){
-  const copy = SPACE_POWER[lang];
+  const copy = SPACE_POWER[C()];
   document.getElementById("spaceLead").textContent = copy.lead;
   document.getElementById("spaceWind").innerHTML = `<strong>${copy.windTitle}.</strong> ${copy.wind}`;
   document.getElementById("spaceGrid").innerHTML = `<strong>${copy.gridTitle}.</strong> ${copy.grid}`;
   document.getElementById("spaceSources").textContent = copy.sources;
   document.querySelector("#energie-all img").alt = copy.mapAlt;
   document.getElementById("spaceList").innerHTML = SPACE_POWER.items.map(item => {
-    const text = item[lang];
+    const text = item[C()];
     return `<article class="card"><p class="amp ${item.ampel}">${text.label}</p><h3>${text.name}</h3><p>${text.text}</p></article>`;
   }).join("");
 }
@@ -323,9 +498,32 @@ function reveal(){
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
 
-document.getElementById("btnLang").addEventListener("click", () => { lang = lang === "de" ? "en" : "de"; apply(); });
+document.getElementById("btnLang").addEventListener("change", async () => {
+  lang = document.getElementById("btnLang").value;
+  rememberLang(lang);
+  pack = await loadPack("landing", lang);
+  apply();
+});
 document.getElementById("btnPlanet").addEventListener("click", () => { buildKind = "planet"; buildStep = 0; renderBuild(); });
 document.getElementById("btnOcean").addEventListener("click", () => { buildKind = "ocean"; buildStep = 0; renderBuild(); });
+lang = detectLang();
+pack = await loadPack("landing", lang);
 apply();
 bindMedia();
 reveal();
+bootJourney();
+function jumpHash(){
+  if(!location.hash) return;
+  const el = document.querySelector(location.hash);
+  if(!el) return;
+  const html = document.documentElement;
+  const prev = html.style.scrollBehavior;
+  html.style.scrollBehavior = "auto";
+  el.scrollIntoView({ behavior: "auto", block: "start" });
+  html.style.scrollBehavior = prev;
+}
+jumpHash();
+addEventListener("load", jumpHash);
+setTimeout(jumpHash, 400);
+setTimeout(jumpHash, 1400);
+document.querySelectorAll("img").forEach(img => img.addEventListener("load", jumpHash));

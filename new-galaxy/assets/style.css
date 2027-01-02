@@ -13,6 +13,8 @@
 
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#05070f;color:var(--ink);font-family:"Philosopher","Palatino Linotype",Palatino,serif}
+html[dir="rtl"] body{direction:rtl}
+html[lang="zh-Hans"] body,html[lang="ja"] body,html[lang="ko"] body,html[lang="hi"] body,html[lang="ar"] body,html[lang="ru"] body{font-family:"Philosopher","Segoe UI","PingFang SC","Hiragino Sans","Malgun Gothic","Nirmala UI","Geeza Pro","Microsoft YaHei",sans-serif}
 button{font-family:inherit;cursor:pointer;color:inherit}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 

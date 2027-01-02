@@ -43,11 +43,21 @@ Wiederverwendbare Raketen wie Starship senken die Transportkosten von der Erde i
 
 Die ersten selbst entwickelten Produkte, mit denen der Umbau beginnt. Keine Preise, keine Kaufaufforderung.
 
-1. **Schwebendes Lade-Dock** für Handys, später Laptops. Das Gerät wird ruhig über die Insel gehalten und schwebt wenige Zentimeter darüber. Ampel: Schweben und Laden eines Handys über kurze Distanz ist heute in Ansätzen machbar; freie Neigung und Laptop sind in 10–30 Jahren bzw. der nächste Schritt.
+Die Marke für Ladeprodukte und OEM-Pitches ist **My Galaxy**.
+
+1. **My Galaxy · Schwebendes Lade-Dock** für Handys, später Laptops. Das Gerät wird ruhig über die Insel gehalten und schwebt wenige Zentimeter darüber. Ampel: Schweben und Laden eines Handys über kurze Distanz ist heute in Ansätzen machbar; freie Neigung und Laptop sind in 10–30 Jahren bzw. der nächste Schritt.
 2. **Elektrokalorische Kühlung** ohne Kältemittel-Gas. Festkörperkühlung, klar als Forschung und Vision markiert. Sie ersetzt die übrige Wärmeplanung nicht.
-3. **Kabellose Schnell-Ladezone** für Autos. Kurz parken, entspannen, ohne Einstecken laden. Labor: heute demonstriert. Alltag: in 5–10 Jahren. Die Ladezeit begrenzt vor allem die Batterie.
+3. **My Galaxy · Kabellose Schnell-Ladezone** für Autos. Kurz parken, entspannen, ohne Einstecken laden. Labor: heute demonstriert. Alltag: in 5–10 Jahren. Die Ladezeit begrenzt vor allem die Batterie.
 
 Ausführliche interne Produktunterlagen, soweit sie später freigegeben werden, gehören nicht ungeprüft auf die öffentliche Seite.
+
+### Cable Free Living
+
+In Phase 1 gehört dazu der Bereich **Cable Free Living**. Waschmaschine, Ofen und Küchengeräte sowie der Glastür-Kühlschrank **My Fridge, My Ice Portal Edition** stehen auf einer Ladefläche im Boden oder in der Arbeitsplatte. Am Gerät gibt es keine Steckdose und kein Kabel.
+
+Quelle: Wireless Power Consortium, Ki Cordless Kitchen, bis 2200 Watt induktive Leistung: https://www.wirelesspowerconsortium.com/standards/ki-cordless-kitchen/ und das White Paper https://www.wirelesspowerconsortium.com/media/dmlfrgs2/kitchen-white-paper-081823.pdf. Im Mai 2025 meldete das WPC die Zertifizierungsprüfung der ersten Ki-Produkte. Die Leistung kam zuerst in Induktionskochfelder oder eigenständige Einheiten. Unter der Arbeitsplatte verdeckte Sender waren damals als nächste Stufe in Entwicklung: https://www.wirelesspowerconsortium.com/media/i3hiylhk/ki-certification-announcement-media-release-final-rev1-528.pdf.
+
+Ehrlich: Geräte mit Heizleistung wie Ofen oder Waschmaschine brauchen nahes induktives Koppeln und eine feste Position. Ki nennt bis 2,2 kW. Was mehr braucht, liegt außerhalb dieser Grenze. Die Ladezonen im Haus folgen der Kabellosen Welt, ohne Fantasiewerte. Der Netzanschluss im Gebäude bleibt eine Leitung.
 
 ---
 
@@ -729,11 +739,17 @@ Beispielnamen auf der Sternenkarte sind als Beispiel gekennzeichnet. Die 3D-Szen
 - [Q-G4] NASA, Titan Facts, etwa −179 °C: https://science.nasa.gov/saturn/moons/titan/facts/
 - [Q-G5] NASA, Enceladus, Durchmesser 504 km: https://science.nasa.gov/saturn/moons/enceladus/
 
+## 17d. Galaktische Reise
+
+Die Landingpage zeigt die Mission als Reise von Station zu Station: Erde, Mond, L5, Mars, Ceres und Asteroiden, Jupitermonde, Saturnmonde, Venus X Earth Living. Goldene Bahnen sind Energiestraßen, hellblaue Bahnen sind Wasserstraßen. An jeder Station stehen Aufbau und Galactic Living. Der Abschnitt „Warum das wichtig ist und warum jetzt“ nennt Energie, Schutz der Erde, Ressourcen ohne Raubbau, die genäherten Startfenster und den Artemis-Stand. Der Abschluss lädt zur Zusammenarbeit über Ländergrenzen ein und nennt Artikel I des Weltraumvertrags. Der realistische Zeitstrahl und der Vision-Sprint bleiben erhalten.
+
+Die Szene läuft mit lokalem three.js, ohne CDN. Die Pixeldichte ist auf 1,5 begrenzt. Im Hintergrund pausiert das Rendering. Lite-Modus, schwache Geräte und `prefers-reduced-motion` zeigen die Reise als Text.
+
 ## 18. Landingpage und Mitbauen
 
 `new-galaxy/index.html` erklärt Vision, beide Phasen, Galactic Living, den Missionsfahrplan, Energie, kabellose Welt, Ladezonen, Produkte, Energie im All, Energie-Straßen im Sonnensystem, Schutzschild Erde, Aufbauprozesse, Roadmap und Manifest. Die Kurzfassung steht in `PITCH.md`. Die 3D-Welt liegt unter `new-galaxy/world/`.
 
-„Build it with us“ richtet sich an Entwicklung, Ingenieurwesen, Gestaltung und Vision. Kontakt nur per E-Mail an brandtrobin1007@gmail.com mit dem Betreff „New Galaxy – Ich will mitbauen“ und über GitHub Issues bzw. Discussions. Keine externen Formulardienste. Siehe `CONTRIBUTING.md`.
+„Mitmachen / Join New Galaxy“ richtet sich an Developer, 3D-Artists, Ingenieure, Wissenschaftler, Content, Community und Partnerfirmen. Die Bewerbung öffnet ein vorausgefülltes GitHub-Issue im öffentlichen Repo. Der Eintrag ist öffentlich. Keine privaten Daten. Keine E-Mail-Adresse auf der Seite. Siehe `CONTRIBUTING.md`.
 
 KI-generierte Bilder und Videos, sobald sie vorliegen, werden als WebP bzw. MP4 eingebunden, als KI-generiert gekennzeichnet und Videos nur nach Klick ohne Autoplay mit Ton gestartet. Fehlende Dateien bleiben als benannte Slots stehen.
 

@@ -109,13 +109,13 @@ export const DISTRICTS = [
       name: "Unsere Produkte",
       kicker: "Erste Schritte",
       title: "Womit der Umbau beginnt",
-      body: "Die Neue Welt beginnt mit selbst entwickelten Produkten: dem schwebenden Lade-Dock für Handys und Laptops, elektrokalorischer Kühlung ohne Kältemittel-Gas und der kabellosen Schnell-Ladezone für Autos. Jedes Stück steht hier als 3D-Objekt mit Kurztext. Es gibt keine Preise und keine Kaufaufforderung."
+      body: "Die Neue Welt beginnt mit selbst entwickelten Produkten von My Galaxy: dem schwebenden Lade-Dock für Handys und Laptops, elektrokalorischer Kühlung ohne Kältemittel-Gas und der kabellosen Schnell-Ladezone für Autos. Cable Free Living bringt Ladeflächen unter Waschmaschine, Küchengeräte und My Fridge. Jedes Stück steht hier als 3D-Objekt mit Kurztext. Es gibt keine Preise und keine Kaufaufforderung."
     },
     en: {
       name: "Our products",
       kicker: "First steps",
       title: "Where the rebuild begins",
-      body: "The Neue Welt begins with products of our own: the floating charge dock for phones and laptops, electrocaloric cooling without refrigerant gas, and the wireless fast-charge zone for cars. Each piece stands here as a 3D object with a short text. There are no prices and no invitation to buy."
+      body: "The Neue Welt begins with My Galaxy products: the floating charge dock for phones and laptops, electrocaloric cooling without refrigerant gas, and the wireless fast-charge zone for cars. Cable Free Living places charging pads under the washing machine, kitchen appliances and My Fridge. Each piece stands here as a 3D object with a short text. There are no prices and no invitation to buy."
     }
   }
 ];
@@ -124,11 +124,11 @@ export const PRODUCTS = [
   {
     id: "dock",
     de: {
-      name: "Schwebendes Lade-Dock",
+      name: "My Galaxy · Schwebendes Lade-Dock",
       text: "Zuerst das Handy: Es wird ruhig über die magnetische Insel gehalten und schwebt wenige Zentimeter darüber, während ein Lichtring das Laden zeigt. Die einstellbare Neigung und die Laptop-Variante sind der nächste Schritt. Kein Einstecken, kein Kabel."
     },
     en: {
-      name: "Floating charge dock",
+      name: "My Galaxy · Floating charge dock",
       text: "First the phone: it is held calmly above the magnetic island and floats a few centimeters up while a ring of light shows the charge. Adjustable tilt and the laptop version are the next step. No plug, no cable."
     }
   },
@@ -146,11 +146,11 @@ export const PRODUCTS = [
   {
     id: "lounge",
     de: {
-      name: "Kabellose Schnell-Ladezone",
+      name: "My Galaxy · Kabellose Schnell-Ladezone",
       text: "An größeren Straßen parkt das Auto wenige Minuten auf einer leuchtenden Fläche und lädt mit hoher Leistung ohne Kabel. Daneben liegt die Lounge: Sitze, Grün, Bildschirme. Kabelloses Hochleistungsladen ist im Labor gezeigt; im Alltag ist es in 5–10 Jahren zu erwarten. Die Ladezeit begrenzt vor allem die Batterie."
     },
     en: {
-      name: "Wireless fast-charge zone",
+      name: "My Galaxy · Wireless fast-charge zone",
       text: "On larger roads the car parks for a few minutes on a glowing pad and charges at high power without a cable. Beside it is the lounge: seats, greenery, screens. Wireless high-power charging has been shown in the lab; everyday use is expected in 5–10 years. Charge time is limited mainly by the battery."
     }
   }

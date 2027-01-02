@@ -4,6 +4,7 @@ import { AMPEL, BUILD_PLANET, BUILD_OCEAN, BUILD_MOON, PHASE2_PLAN, SYSTEMS, DRI
 import { createAmbient } from "./audio.js";
 import { createWorld, animateCharacter, heightAt as earthHeight, resolveMove as earthResolve, DISTRICT_POS } from "./world.js";
 import { createStarMap, createOcean, createPlanet, createMoon, createColony, createVenus, createPool, createVista } from "./phase2.js";
+import { applyDocumentLang, detectLang, fillLangSelect, loadPack, loc, rememberLang } from "./i18n.js";
 
 const canvas = document.getElementById("view");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11,7 +12,10 @@ const coarse = matchMedia("(pointer: coarse)").matches || innerWidth < 820;
 if(coarse) document.body.classList.add("touch");
 
 const $ = (s) => document.querySelector(s);
-let lang = "de";
+let lang = "en";
+let worldPack = null;
+function L(obj){ return loc(obj, lang); }
+function C(){ return (lang === "de" || lang === "en") ? lang : "en"; }
 let quality = pickQuality();
 let earth = null;
 let active = null;
@@ -52,7 +56,10 @@ function dpr(){
   const cap = quality === "low" ? 1 : 1.5;
   return Math.min(window.devicePixelRatio || 1, cap);
 }
-function tUI(key){ return UI[lang][key]; }
+function tUI(key){
+  if(worldPack && worldPack.ui && worldPack.ui[key]) return worldPack.ui[key];
+  return (UI[lang] && UI[lang][key]) || UI.en[key] || key;
+}
 function heightAt(x, z){ return worldId === "earth" ? earthHeight(x, z) : active.heightAt(x, z); }
 function resolveMove(x, z){ return worldId === "earth" ? earthResolve(x, z) : active.resolveMove(x, z); }
 
@@ -65,7 +72,7 @@ function districtList(){
   if(worldId === "venus") return VENUS_DISTRICTS;
   if(worldId === "pool") return POOL_DISTRICTS;
   if(VISTA[worldId]){
-    const v = VISTA[worldId][lang];
+    const v = VISTA[worldId][C()];
     return [{ id: "dome", key: "1", de: VISTA[worldId].de, en: VISTA[worldId].en, _v: v }];
   }
   return [];
@@ -76,8 +83,8 @@ function districtPos(id){
 }
 
 function applyLang(){
-  document.documentElement.lang = lang;
-  $("#btnLang").textContent = tUI("lang");
+  applyDocumentLang(lang);
+  fillLangSelect($("#btnLang"), lang);
   $("#btnPhone").textContent = tUI("placePhone");
   $("#btnLaptop").textContent = tUI("placeLaptop");
   $("#btnSkip").textContent = tUI("skip");
@@ -104,8 +111,8 @@ function applyLang(){
   $("#panelClose").setAttribute("aria-label", tUI("close"));
   $("#mapTitle").textContent = tUI("mapTitle");
   $("#mapLead").textContent = lang === "de" ? GALACTIC.de.motto : GALACTIC.en.motto;
-  $("#mapPlan").innerHTML = PHASE2_PLAN.steps.map(s => `<li><small>${s[lang].label}</small><strong>${s[lang].name}</strong></li>`).join("");
-  $("#waterStages").innerHTML = WATER_NET.stages.map(s => `<button class="btn" type="button" data-stage="${s.n}">${s[lang]}</button>`).join("");
+  $("#mapPlan").innerHTML = PHASE2_PLAN.steps.map(s => `<li><small>${s[C()].label}</small><strong>${s[C()].name}</strong></li>`).join("");
+  $("#waterStages").innerHTML = WATER_NET.stages.map(s => `<button class="btn" type="button" data-stage="${s.n}">${s[C()]}</button>`).join("");
   $("#waterStages").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     if(worldId !== "map") enterWorld("map");
     if(active.setWaterStage) active.setWaterStage(Number(b.dataset.stage));
@@ -121,7 +128,7 @@ function applyLang(){
   if($("#spacePower").classList.contains("show")) renderSpacePower();
   const list = districtList();
   const d = list.find(x => x.id === currentDistrict);
-  if(d) $("#placeLabel").textContent = d[lang].name;
+  if(d) $("#placeLabel").textContent = d[C()].name;
 }
 
 function renderDistricts(){
@@ -132,7 +139,7 @@ function renderDistricts(){
     b.type = "button";
     b.dataset.id = d.id;
     b.className = d.id === currentDistrict ? "on" : "";
-    b.innerHTML = `<small>${d[lang].kicker}</small><strong>${d[lang].name}</strong>`;
+    b.innerHTML = `<small>${d[C()].kicker}</small><strong>${d[C()].name}</strong>`;
     b.addEventListener("click", () => flyTo(d.id));
     nav.appendChild(b);
   });
@@ -199,20 +206,20 @@ function renderMapNav(){
     const b = document.createElement("button");
     b.className = "btn";
     b.type = "button";
-    b.textContent = node[lang].name;
+    b.textContent = node[C()].name;
     b.addEventListener("click", () => showCommunity(node.id));
     box.appendChild(b);
   });
   SYSTEMS.forEach(sys => {
     const h = document.createElement("p");
     h.className = "sys";
-    h.textContent = sys[lang].name + " · " + sys[lang].note;
+    h.textContent = sys[C()].name + " · " + sys[C()].note;
     box.appendChild(h);
     sys.bodies.forEach(body => {
       const b = document.createElement("button");
       b.className = "btn";
       b.type = "button";
-      b.textContent = body[lang];
+      b.textContent = body[C()];
       b.addEventListener("click", () => enterWorld(body.world));
       box.appendChild(b);
     });
@@ -220,17 +227,17 @@ function renderMapNav(){
 }
 
 function renderManifest(){
-  const m = MANIFEST[lang];
+  const m = MANIFEST[C()];
   $("#manifestTitle").textContent = m.title;
   $("#manifestLead").textContent = m.lead;
   $("#manifestList").innerHTML = m.items.map(i => `<li>${i}</li>`).join("");
   $("#fbLead").textContent = tUI("fallback");
   $("#fbBody").innerHTML = `<h2>${m.title}</h2><ol>${m.items.map(i => `<li>${i}</li>`).join("")}</ol>` +
-    DISTRICTS.map(d => `<article><h3>${d[lang].name}</h3><p>${d[lang].body}</p></article>`).join("");
+    DISTRICTS.map(d => `<article><h3>${d[C()].name}</h3><p>${d[C()].body}</p></article>`).join("");
 }
 
 function renderRoadmap(){
-  const r = ROADMAP[lang];
+  const r = ROADMAP[C()];
   $("#roadmapTitle").textContent = r.title;
   $("#roadmapLead").textContent = r.lead;
   $("#roadmapList").innerHTML = r.steps.map(s => `<li><small>${s.when}</small><strong>${s.title}</strong><p>${s.text}</p></li>`).join("");
@@ -243,14 +250,14 @@ function showPanel(id){
   panelOpen = true;
   document.body.classList.add("panel-open");
   $("#panel").classList.add("show");
-  $("#panelKicker").textContent = d[lang].kicker;
-  $("#panelTitle").textContent = d[lang].title;
-  $("#panelBody").textContent = d[lang].body;
-  $("#placeLabel").textContent = d[lang].name;
+  $("#panelKicker").textContent = d[C()].kicker;
+  $("#panelTitle").textContent = d[C()].title;
+  $("#panelBody").textContent = d[C()].body;
+  $("#placeLabel").textContent = d[C()].name;
   const cards = $("#productCards");
   if(worldId === "earth" && id === "products"){
     cards.classList.add("show");
-    cards.innerHTML = PRODUCTS.map(p => `<article><h3>${p[lang].name}</h3><p>${p[lang].text}</p></article>`).join("");
+    cards.innerHTML = PRODUCTS.map(p => `<article><h3>${p[C()].name}</h3><p>${p[C()].text}</p></article>`).join("");
   } else {
     cards.classList.remove("show");
     cards.innerHTML = "";
@@ -271,12 +278,12 @@ function showCommunity(id){
   panelOpen = true;
   document.body.classList.add("panel-open");
   $("#panel").classList.add("show");
-  $("#panelKicker").textContent = GALACTIC_NAME + " · " + node[lang].label;
-  $("#panelTitle").textContent = node[lang].name;
+  $("#panelKicker").textContent = GALACTIC_NAME + " · " + node[C()].label;
+  $("#panelTitle").textContent = node[C()].name;
   $("#panelBody").textContent = (lang === "de"
-    ? node[lang].example + ". Vibe: " + node[lang].vibe + " Energie: " + node[lang].energy + " Wasser: " + node[lang].water + " " + node[lang].text
-    : node[lang].example + ". Vibe: " + node[lang].vibe + " Energy: " + node[lang].energy + " Water: " + node[lang].water + " " + node[lang].text);
-  $("#placeLabel").textContent = node[lang].name;
+    ? node[C()].example + ". Vibe: " + node[C()].vibe + " Energie: " + node[C()].energy + " Wasser: " + node[C()].water + " " + node[C()].text
+    : node[C()].example + ". Vibe: " + node[C()].vibe + " Energy: " + node[C()].energy + " Water: " + node[C()].water + " " + node[C()].text);
+  $("#placeLabel").textContent = node[C()].name;
   $("#productCards").classList.remove("show");
   $("#productCards").innerHTML = "";
 }
@@ -289,10 +296,10 @@ function showStation(id){
   panelOpen = true;
   document.body.classList.add("panel-open");
   $("#panel").classList.add("show");
-  $("#panelKicker").textContent = (water ? WATER_NET[lang].title : ENERGY_NET[lang].also) + " · " + st[lang].label;
-  $("#panelTitle").textContent = st[lang].name;
-  $("#panelBody").textContent = st[lang].text;
-  $("#placeLabel").textContent = st[lang].name;
+  $("#panelKicker").textContent = (water ? WATER_NET[C()].title : ENERGY_NET[C()].also) + " · " + st[C()].label;
+  $("#panelTitle").textContent = st[C()].name;
+  $("#panelBody").textContent = st[C()].text;
+  $("#placeLabel").textContent = st[C()].name;
   $("#productCards").classList.remove("show");
   $("#productCards").innerHTML = "";
 }
@@ -422,13 +429,13 @@ function renderBuild(){
   if(!build) return;
   const spec = build.kind === "planet" ? BUILD_PLANET : build.kind === "moon" ? BUILD_MOON : BUILD_OCEAN;
   const step = spec.steps[build.step];
-  $("#processTitle").textContent = spec[lang].title;
-  $("#processLead").textContent = spec[lang].lead;
-  $("#processName").textContent = (build.step + 1) + " / " + spec.steps.length + " · " + step[lang].name;
-  $("#processText").textContent = step[lang].text;
+  $("#processTitle").textContent = spec[C()].title;
+  $("#processLead").textContent = spec[C()].lead;
+  $("#processName").textContent = (build.step + 1) + " / " + spec.steps.length + " · " + step[C()].name;
+  $("#processText").textContent = step[C()].text;
   const amp = $("#processAmp");
   amp.className = "amp " + step.ampel;
-  amp.textContent = AMPEL[lang][step.ampel];
+  amp.textContent = AMPEL[C()][step.ampel];
   $("#processPrev").textContent = tUI("prev");
   $("#processNext").textContent = tUI("next");
   $("#processGrow").textContent = tUI("grow");
@@ -452,11 +459,11 @@ function stepBuild(dir){
 
 function renderTravel(){
   $("#travelTitle").textContent = tUI("travel");
-  $("#driveRow").innerHTML = DRIVES.map(d => `<button class="btn ${d.id === drive ? "pri" : ""}" data-drive="${d.id}" type="button">${d[lang].name}</button>`).join("");
+  $("#driveRow").innerHTML = DRIVES.map(d => `<button class="btn ${d.id === drive ? "pri" : ""}" data-drive="${d.id}" type="button">${d[C()].name}</button>`).join("");
   const chosen = DRIVES.find(d => d.id === drive);
-  $("#driveText").textContent = chosen[lang].text;
+  $("#driveText").textContent = chosen[C()].text;
   $("#driveAmp").className = "amp " + chosen.ampel;
-  $("#driveAmp").textContent = AMPEL[lang][chosen.ampel];
+  $("#driveAmp").textContent = AMPEL[C()][chosen.ampel];
   $("#routeList").innerHTML = ROUTES.map(r => {
     const time = r[drive] || r.chem;
     return `<li><strong>${r.from} → ${r.to}</strong><span>${time}</span></li>`;
@@ -470,11 +477,11 @@ function renderTravel(){
 
 function renderResources(){
   $("#resourceTitle").textContent = tUI("resources");
-  $("#resourceList").innerHTML = RESOURCES.map(r => `<article><p class="amp ${r.ampel}">${AMPEL[lang][r.ampel]}</p><h3>${r[lang].name}</h3><small>${r[lang].where}</small><p>${r[lang].text}</p></article>`).join("");
+  $("#resourceList").innerHTML = RESOURCES.map(r => `<article><p class="amp ${r.ampel}">${AMPEL[C()][r.ampel]}</p><h3>${r[C()].name}</h3><small>${r[C()].where}</small><p>${r[C()].text}</p></article>`).join("");
 }
 
 function renderSpacePower(){
-  const copy = SPACE_POWER[lang];
+  const copy = SPACE_POWER[C()];
   $("#spaceTitle").textContent = copy.title;
   $("#spaceLead").textContent = copy.lead;
   $("#spaceMap").alt = copy.mapAlt;
@@ -483,7 +490,7 @@ function renderSpacePower(){
   $("#spaceSources").textContent = copy.sources;
   $("#spaceClose").textContent = tUI("close");
   $("#spaceList").innerHTML = SPACE_POWER.items.map(item => {
-    const text = item[lang];
+    const text = item[C()];
     return `<article><p class="amp ${item.ampel}">${text.label}</p><h3>${text.name}</h3><p>${text.text}</p></article>`;
   }).join("");
 }
@@ -622,7 +629,12 @@ function setupInput(){
   el.addEventListener("pointerup", () => { stick.id = null; stick.x = 0; stick.y = 0; knob.style.transform = ""; });
 
   $("#btnSkip").addEventListener("click", () => { armSound(); finishIntro(); });
-  $("#btnLang").addEventListener("click", () => { lang = lang === "de" ? "en" : "de"; applyLang(); });
+  $("#btnLang").addEventListener("change", async () => {
+    lang = $("#btnLang").value;
+    rememberLang(lang);
+    worldPack = await loadPack("world", lang);
+    applyLang();
+  });
   $("#btnManifest").addEventListener("click", () => $("#manifest").classList.add("show"));
   $("#manifestClose").addEventListener("click", () => $("#manifest").classList.remove("show"));
   $("#btnRoadmap").addEventListener("click", () => { renderRoadmap(); $("#roadmap").classList.add("show"); });
@@ -747,7 +759,9 @@ function frame(){
   renderer.render(active.scene, camera);
 }
 
-function boot(){
+async function boot(){
+  lang = detectLang();
+  worldPack = await loadPack("world", lang);
   applyLang();
   if(!webglOK()){
     document.body.classList.add("nogl");

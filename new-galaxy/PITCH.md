@@ -4,7 +4,7 @@ Entwurf. Nicht veröffentlicht, bis Robin Brandt es freigibt.
 
 ## Deutsch
 
-Zuerst wird die Erde umgebaut: Neue Welt, gleiche Rechte, Grundeinkommen, freie Arbeit, saubere Energie.
+Zuerst wird die Erde umgebaut: Neue Welt, gleiche Rechte, Grundeinkommen, freie Arbeit, saubere Energie. Ladeprodukte und OEM-Pitches tragen die Marke My Galaxy. Cable Free Living stellt Waschmaschine, Küchengeräte und My Fridge auf Ladeflächen, ohne Kabel am Gerät.
 
 Phase 2 heißt New Galaxy. Die freien Gemeinschaften im Sonnensystem heißen **Galactic Living**. **Venus X Earth Living** bleibt der Name der zweiten Erde und ist eine dieser Gemeinschaften. Menschen leben dort, gründen Familien und ziehen von Station zu Station. Wem es auf dem Mars oder Mond nicht mehr gefällt, der wählt eine Gemeinschaft, die zu ihm passt. Jede Gemeinschaft speichert eigene Energie und trägt zum Energie- und Wassernetz bei.
 
@@ -21,7 +21,7 @@ Startfenster, Näherung mit astronomy-engine und Hohmann-Phasenwinkel, 2027 bis 
 
 ## English
 
-First Earth is rebuilt: Neue Welt, equal rights, basic income, free work, clean energy.
+First Earth is rebuilt: Neue Welt, equal rights, basic income, free work, clean energy. Charging products and OEM pitches carry the My Galaxy brand. Cable Free Living places the washing machine, kitchen appliances and My Fridge on charging pads, with no cable on the appliance.
 
 Phase 2 is New Galaxy. The free communities in the solar system are called **Galactic Living**. **Venus X Earth Living** remains the name of the second Earth and is one of these communities. People live there, raise families and move from station to station. Whoever no longer feels at home on Mars or the Moon chooses a community that fits. Each community stores its own energy and contributes to the energy and water network.
 

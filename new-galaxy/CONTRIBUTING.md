@@ -1,6 +1,6 @@
 # Mitbauen an New Galaxy
 
-New Galaxy ist ein Entwurf. Phase 1 heißt **Neue Welt**: zuerst wird die Erde umgebaut. Phase 2 heißt **New Galaxy** und ist der Ausblick. Nichts geht live und nichts wird nach `main` gemergt, bevor Robin Brandt es freigibt.
+Phase 1 heißt **Neue Welt**: zuerst wird die Erde umgebaut. Phase 2 heißt **New Galaxy** und ist der Ausblick.
 
 ## Wen wir suchen
 
@@ -17,8 +17,8 @@ Entwicklerinnen und Entwickler, Ingenieurinnen und Ingenieure, Designerinnen und
 
 ## Kontakt
 
-- E-Mail: [brandtrobin1007@gmail.com](mailto:brandtrobin1007@gmail.com?subject=New%20Galaxy%20%E2%80%93%20Ich%20will%20mitbauen)  
-  Betreff: `New Galaxy – Ich will mitbauen`
+Mitmachen läuft über das öffentliche Formular [Join New Galaxy](https://github.com/rob088/rbrand-vorschau/issues/new?template=join-new-galaxy.yml). Der Eintrag ist öffentlich sichtbar. Bitte keine privaten Daten eintragen.
+
 - GitHub Issues: https://github.com/rob088/rbrand-vorschau/issues
 - GitHub Discussions: https://github.com/rob088/rbrand-vorschau/discussions
 
