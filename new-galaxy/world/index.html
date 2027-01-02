@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05070f">
+<meta name="description" content="New Galaxy – Phase 1 Neue Welt: Gleichberechtigung, Grundeinkommen, freiwillige Arbeit, Natur, saubere Energie und kabellose Produkte. Entwurf.">
+<title>New Galaxy – Das neue Zeitalter beginnt</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23070b14' stroke='%23e4c98a' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%237ef0e0'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Begehbare 3D-Welt Neue Welt"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+
+<div id="load" role="status"><p id="loadText">Die Neue Welt erwacht …</p></div>
+
+<section id="intro" aria-label="Intro">
+  <p class="sub" id="introSub">New Galaxy · Phase 1 Neue Welt</p>
+  <h1 id="introLine">Das neue Zeitalter beginnt</h1>
+  <p class="phase" id="introPhase">Zuerst wird diese Welt umgebaut</p>
+  <div class="actions">
+    <button class="btn pri" id="btnSkip" type="button">Intro überspringen</button>
+  </div>
+</section>
+
+<div id="hud">
+  <div id="topbar">
+    <div class="brand"><b>New Galaxy</b><span id="phaseLabel">Phase 1 · Neue Welt</span><span id="placeLabel">Kuppel-Agora</span></div>
+    <div class="tools">
+      <button class="btn" id="btnLang" type="button">EN</button>
+      <button class="btn" id="btnSound" type="button" aria-pressed="false">Klang</button>
+      <button class="btn" id="btnQuality" type="button">Qualität</button>
+      <button class="btn" id="btnRoadmap" type="button">Roadmap</button>
+      <button class="btn" id="btnOutlook" type="button">Ausblick</button>
+      <button class="btn" id="btnEarth" type="button">Neue Welt</button>
+      <button class="btn" id="btnBuildMoon" type="button">Mondstation aufbauen</button>
+      <button class="btn" id="btnBuildPlanet" type="button">Planet aufbauen</button>
+      <button class="btn" id="btnBuildOcean" type="button">Unterwasserstadt aufbauen</button>
+      <button class="btn" id="btnTravel" type="button">Reisen</button>
+      <button class="btn" id="btnResources" type="button">Rohstoffe</button>
+      <button class="btn" id="btnSpace" type="button">Energie im All</button>
+      <a class="btn" id="btnPage" href="../">Zur Seite</a>
+      <button class="btn" id="btnManifest" type="button">Manifest</button>
+    </div>
+  </div>
+  <nav id="districts" aria-label="Bereiche"></nav>
+  <div id="hint" role="note"></div>
+  <aside id="panel" role="dialog" aria-live="polite">
+    <button class="x" id="panelClose" type="button" aria-label="Schließen">×</button>
+    <p class="kicker" id="panelKicker"></p>
+    <h2 id="panelTitle"></h2>
+    <p id="panelBody"></p>
+    <div id="productCards"></div>
+  </aside>
+  <div id="stick" aria-label="Joystick"><i></i></div>
+  <div id="gravityDock">
+    <button class="btn" type="button" data-g="1.62">Mond</button>
+    <button class="btn" type="button" data-g="3.71">Mars</button>
+    <button class="btn" type="button" data-g="8.87">Venus</button>
+    <button class="btn" type="button" data-g="9.81">Kolonie</button>
+  </div>
+  <div id="chargeDock">
+    <button class="btn" id="btnPhone" type="button">Handy ablegen</button>
+    <button class="btn" id="btnLaptop" type="button">Laptop ablegen</button>
+  </div>
+  <div id="mapNav">
+    <p id="mapTitle">Sternenkarte</p>
+    <p id="mapLead"></p>
+    <ol id="mapPlan" class="timeline"></ol>
+    <div class="steps" id="waterStages"></div>
+    <label id="epochWrap">Zeit <input id="epoch" type="range" min="0" max="10" value="0"> <span id="epochLabel">2027-01-01</span></label>
+    <p id="epochNote"></p>
+    <div id="mapWorlds"></div>
+  </div>
+</div>
+
+<section id="process" role="dialog" aria-live="polite">
+  <button class="x" id="processClose" type="button" aria-label="Schließen">×</button>
+  <h2 id="processTitle"></h2>
+  <p id="processLead"></p>
+  <p class="amp" id="processAmp"></p>
+  <h3 id="processName"></h3>
+  <p id="processText"></p>
+  <div class="row">
+    <button class="btn" id="processPrev" type="button">Zurück</button>
+    <button class="btn" id="processGrow" type="button">Stufe zeigen</button>
+    <button class="btn pri" id="processNext" type="button">Weiter</button>
+  </div>
+</section>
+
+<section id="travel" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2 id="travelTitle">Reisen</h2>
+    <div id="driveRow"></div>
+    <p class="amp" id="driveAmp"></p>
+    <p id="driveText"></p>
+    <ul id="routeList"></ul>
+    <div class="row"><button class="btn pri" id="travelClose" type="button">Schließen</button></div>
+  </div>
+</section>
+
+<section id="resources" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2 id="resourceTitle">Rohstoffe</h2>
+    <div id="resourceList"></div>
+    <div class="row"><button class="btn pri" id="resourceClose" type="button">Schließen</button></div>
+  </div>
+</section>
+
+<section id="spacePower" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h2 id="spaceTitle">Energie im All</h2>
+    <p id="spaceLead"></p>
+    <img id="spaceMap" src="../assets/media/energie-all.svg" alt="">
+    <p id="spaceWind"></p>
+    <div id="spaceList"></div>
+    <p id="spaceGrid"></p>
+    <p id="spaceSources"></p>
+    <div class="row"><button class="btn pri" id="spaceClose" type="button">Schließen</button></div>
+  </div>
+</section>
+
+<section id="manifest" role="dialog" aria-modal="true" aria-labelledby="manifestTitle">
+  <div class="sheet">
+    <h2 id="manifestTitle"></h2>
+    <p class="lead" id="manifestLead"></p>
+    <ol id="manifestList"></ol>
+    <div class="row"><button class="btn pri" id="manifestClose" type="button">Schließen</button></div>
+  </div>
+</section>
+
+<section id="roadmap" role="dialog" aria-modal="true" aria-labelledby="roadmapTitle">
+  <div class="sheet">
+    <h2 id="roadmapTitle"></h2>
+    <p class="lead" id="roadmapLead"></p>
+    <ol id="roadmapList" class="timeline"></ol>
+    <div class="row"><button class="btn pri" id="roadmapClose" type="button">Schließen</button></div>
+  </div>
+</section>
+
+<section id="fallback">
+  <div class="inner">
+    <h1>New Galaxy – Manifest</h1>
+    <p id="fbLead"></p>
+    <div id="fbBody"></div>
+  </div>
+</section>
+
+<noscript>
+  <p style="position:fixed;inset:20px;color:#fff">New Galaxy braucht JavaScript. Phase 1 heißt Neue Welt. Das neue Zeitalter beginnt.</p>
+</noscript>
+
+<script type="module" src="../assets/app.js"></script>
+</body>
+</html>
