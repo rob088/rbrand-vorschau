@@ -262,24 +262,33 @@ function costNum(value){
 function costMoney(triple){
   const c = costCopy();
   if(!triple) return c.pending;
-  return triple.map(costNum).join(" / ") + " " + c.bn;
+  return triple.map(part => {
+    if(part && typeof part === "object"){
+      const unit = part.unit === "m" ? c.million : c.bn;
+      return costNum(part.value) + " " + unit;
+    }
+    return costNum(part) + " " + c.bn;
+  }).join(" / ");
+}
+
+function costDate(iso){
+  if(!iso) return "";
+  const date = new Date(iso + "T00:00:00Z");
+  return new Intl.DateTimeFormat(lang === "zh" ? "zh-Hans" : lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(date);
 }
 
 function costYears(stage){
   const c = costCopy();
-  if(stage.yearFrom == null) return c.pending;
-  if(stage.yearTo == null) return c.afterYear.replace("{n}", costNum(stage.yearFrom));
-  if(stage.yearFrom === stage.yearTo) return c.yearOne.replace("{n}", costNum(stage.yearFrom));
-  return c.yearSpan.replace("{a}", costNum(stage.yearFrom)).replace("{b}", costNum(stage.yearTo));
+  const w = stage.window;
+  if(!w) return c.windowOpen;
+  if(w.best) return c.windowBest.replace("{from}", costDate(w.from)).replace("{to}", costDate(w.to)).replace("{best}", costDate(w.best)).replace("{arrive}", costDate(w.arrive));
+  if(w.flyby) return c.windowFlyby.replace("{depart}", costDate(w.from)).replace("{flyby}", costDate(w.flyby)).replace("{arrive}", costDate(w.arrive));
+  if(w.to) return c.windowSpan.replace("{from}", costDate(w.from)).replace("{to}", costDate(w.to));
+  return costDate(w.from);
 }
 
 function costWindow(stage){
-  const c = costCopy();
-  if(!stage.window || !costData.windows[stage.window]) return c.windowOpen;
-  const w = costData.windows[stage.window];
-  const months = stage.window === "earthVenus" ? costData.cadenceMonths.earthVenus : (stage.window === "earthMars" ? costData.cadenceMonths.earthMars : null);
-  const cadence = months ? c.cadence.replace("{n}", costNum(months)) : c.cadenceDays.replace("{n}", costNum(w.cadenceDays || costData.windows.marsVenus.cadenceDays));
-  return c.windowLine.replace("{depart}", w.depart).replace("{arrive}", w.arrive).replace("{days}", costNum(w.transferDays)) + " " + cadence;
+  return costYears(stage);
 }
 
 function renderCost(){
@@ -297,8 +306,10 @@ function renderCost(){
     .replace("{leo}", model.leoUsdPerKg.map(costNum).join(" / "))
     .replace("{hw}", model.hardwareUsdPerKg.map(costNum).join(" / "))
     .replace("{ops}", model.opsPercent.map(costNum).join(" / "))
-    .replace("{shareA}", costNum(model.hardwareShareMidPercent[0]))
-    .replace("{shareB}", costNum(model.hardwareShareMidPercent[1]));
+    .replace("{shareA}", costNum((model.hardwareShareMidPercent || [58, 58])[0]))
+    .replace("{shareB}", costNum((model.hardwareShareMidPercent || [58, 58])[1]))
+    .replace("{off}", costNum(costData.offEarthPercent))
+    .replace("{cap}", costNum(costData.capBnEur));
   document.getElementById("costStagesT").textContent = c.stagesT;
   document.getElementById("costRoute").textContent = c.route;
   root.innerHTML = costData.stages.map(stage => {
@@ -308,17 +319,15 @@ function renderCost(){
       const value = kpi.value == null ? "" : costNum(kpi.value);
       return `<li>${label.replace("{v}", value)}</li>`;
     }).join("");
-    return `<article class="cost-stage" id="kosten-${stage.id}"><p class="kicker">${c.badge}</p><h3>${copy.name || stage.id}</h3><p>${copy.goal || ""}</p><div class="cost-meta"><p><strong>${c.yearsT}</strong><br>${costYears(stage)}</p><p><strong>${c.costT}</strong><br>${costMoney(stage.costBnEur)}</p><p><strong>${c.payersT}</strong><br>${copy.payers || c.pending}</p></div><p class="note">${costWindow(stage)}</p><p><strong>${c.targetsT}</strong></p><ul class="cost-kpis">${kpis}</ul></article>`;
+    return `<article class="cost-stage" id="kosten-${stage.id}"><p class="kicker">${c.badge}</p><h3>${copy.name || stage.id}</h3><p>${copy.goal || ""}</p><div class="cost-meta"><p><strong>${c.yearsT}</strong><br>${costYears(stage)}</p><p><strong>${c.costT}</strong><br>${costMoney(stage.cost)}</p><p><strong>${c.payersT}</strong><br>${copy.payers || c.pending}</p></div><p><strong>${c.targetsT}</strong></p><ul class="cost-kpis">${kpis}</ul></article>`;
   }).join("");
   document.getElementById("costTotalT").textContent = c.totalT;
-  const totalText = costData.totalHighApprox
-    ? costData.totalBnEur.slice(0, 2).map(costNum).join(" / ") + " / ~" + costNum(costData.totalBnEur[2]) + " " + c.bn
-    : costMoney(costData.totalBnEur);
-  document.getElementById("costTotal").textContent = c.total.replace("{cost}", totalText);
-  document.getElementById("costPrevious").innerHTML = (costData.previousPosts || []).map(post => {
-    const copy = c.previous[post.id] || {};
-    return `<article class="card"><p class="kicker">${c.badge}</p><h3>${copy.name || post.id}</h3><p>${costYears(post)}</p><p>${costMoney(post.costBnEur)}</p><p>${copy.payers || ""}</p></article>`;
-  }).join("");
+  document.getElementById("costTotal").textContent = c.total
+    .replace("{cost}", costMoney(costData.total))
+    .replace("{cap}", costNum(costData.capBnEur))
+    .replace("{off}", costNum(costData.offEarthPercent))
+    .replace("{reserve}", costNum(costData.reserveBnEur));
+  document.getElementById("costPrevious").innerHTML = "";
   document.getElementById("costFundT").textContent = c.fundT;
   document.getElementById("costFund").textContent = c.fund.replace("{esa}", costNum(costData.earthFundEur.esaBicBw));
   document.getElementById("costNote").textContent = c.note;
@@ -631,9 +640,9 @@ function renderVoyageCard(state){
   const id = MISSIONS[(lastVoyageState && lastVoyageState.mission) || 0];
   const item = copy[id] || ["", ""];
   const card = document.getElementById("voyageCard");
-  const costAnchor = { moon: "kosten-moon", roads: "kosten-moon", l5: "kosten-mars", venus: "kosten-venus" }[id];
+  const costAnchor = { moon: "kosten-moon", roads: "kosten-energy", l5: "kosten-energy", venus: "kosten-venus" }[id];
   const costLink = costAnchor ? ` <a href="#${costAnchor}">${(pack && pack.ui && pack.ui.costLink) || (lang === "de" ? "Zur groben Schätzung" : "Open the rough estimate")}</a>` : "";
-  const marsLink = id === "l5" ? ` <a href="#kosten-hub">${(pack && pack.cost && pack.cost.stages && pack.cost.stages.hub && pack.cost.stages.hub.name) || "Zwischenstation"}</a>` : "";
+  const marsLink = id === "l5" ? ` <a href="#kosten-deimos">Deimos</a> <a href="#kosten-mars">Mars</a> <a href="#kosten-hub">${(pack && pack.cost && pack.cost.stages && pack.cost.stages.hub && pack.cost.stages.hub.name) || "Zwischenstation"}</a>` : "";
   if(card) card.innerHTML = `<p class="kicker">${item[0]}</p><h3>${item[0]}</h3><p>${item[1]}${costLink}${marsLink}</p>`;
   const bar = document.getElementById("missionBar");
   if(bar) bar.innerHTML = MISSIONS.map((m, i) => `<span class="${lastVoyageState && i === lastVoyageState.mission ? "on" : ""}">${(copy[m] || [m])[0]}</span>`).join("");

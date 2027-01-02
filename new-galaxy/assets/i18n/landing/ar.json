@@ -82,7 +82,8 @@
     "voyageAct": "تفاعل",
     "voyageHint": "تحرّك بـ WASD أو الأسهم. E أو الزر للتفاعل.",
     "costNav": "تقدير",
-    "costLink": "عرض التقدير التقريبي"
+    "costLink": "عرض التقدير التقريبي",
+    "energyPitchNav": "طاقة القمر"
   },
   "text": {
     "whyLead": "الوقت الآن. ليس كتهديد، بل لأن الطاقة والحماية والوصول العادل إلى الفضاء تُحسم اليوم.",
@@ -422,92 +423,112 @@
     ]
   },
   "cost": {
-    "badge": "تقدير تقريبي · أولي",
+    "badge": "تقدير تقريبي من المبادئ الأولى",
     "title": "تكلفة المهمة",
-    "lead": "التكلفة جزء من التصور: الهدف والمراحل والغايات والمؤشرات. كل مبلغ تقدير تقريبي وأولي حتى يصل الحساب الجديد.",
+    "lead": "التكلفة جزء من التصور: الهدف والمراحل والغايات والمؤشرات. كل مبلغ تقدير تقريبي من المبادئ الأولى، وليس عرض سعر ولا عرضاً ملزماً.",
     "goalT": "الهدف",
-    "goal": "أولاً يُعاد بناء هذا العالم. ثم المسار: الأرض، محطة القمر، قمرا المريخ فوبوس وديموس، المريخ، محطة وسيطة بين الكواكب، والزهرة. كل مرحلة بعيدة تستخدم نافذة الإطلاق الأنسب. الأرض–المريخ تنفتح كل نحو 26 شهراً، والأرض–الزهرة كل نحو 19 شهراً.",
+    "goal": "أولاً يُعاد بناء هذا العالم. ثم المسار: الأرض، القمر مع طاقة نووية ومستودع وقود، ديموس، المريخ، محطة وسيطة في مدار المريخ، والزهرة.",
     "modelT": "النموذج",
-    "model": "تقدير تقريبي: التكلفة = كتلة الإطلاق × سعر الكيلوغرام إلى المدار الأرضي المنخفض ({leo} $) + العتاد ({hw} $ لكل كغ) + التشغيل ({ops} %). في الحالة الوسطى يكون العتاد نحو {shareA}–{shareB} % من التكلفة. البناء من المحطات، بوقود من جليد القمر وروبوتات واستخدام محلي، يقلل الكتلة التي يجب أن تغادر الأرض.",
+    "model": "تقدير تقريبي: التكلفة = النقل + العتاد + التشغيل + الاحتياطي. سعر الإطلاق {leo} $ لكل كغ إلى المدار المنخفض، العتاد {hw} $ لكل كغ، التشغيل {ops} %، مع احتياطي. في الحالة الوسطى يُصنع نحو {off} % من الكتلة خارج الأرض أو في الموقع. السقف {cap} مليار €.",
     "stagesT": "المراحل",
-    "route": "الأرض → محطة القمر → قمرا المريخ فوبوس/ديموس → المريخ → محطة وسيطة بين الكواكب → الزهرة",
+    "route": "الأرض → القمر → ديموس → المريخ → محطة وسيطة في مدار المريخ → الزهرة",
     "yearsT": "النافذة الزمنية",
     "costT": "التكلفة، منخفض / متوسط / مرتفع",
     "payersT": "من يدفع",
     "targetsT": "الغايات والمؤشرات، كتقدير",
     "totalT": "المجموع",
-    "total": "المجموع الأولي من الحساب الأول: {cost}. المسار جديد. فوبوس/ديموس والمحطة الوسيطة ليس لهما رقم خاص بعد. لذلك يبقى المجموع التقدير التقريبي السابق، لا مجموع المراحل الجديدة.",
+    "total": "المجموع 2028–2036، مع احتياطي {reserve} مليار € في الحالة الوسطى: {cost}. الحالة الوسطى تبقى تحت سقف {cap} مليار € لأن المحطات بذور فقط، ونحو {off} % من الكتلة يُصنع خارج الأرض، وL5 يبقى عقدة صغيرة. كل مرحلة تُطلق فقط إذا بقي التوقع تحت السقف. الحالة العليا فوقه.",
     "fundT": "التمويل",
     "fund": "New Galaxy يموّل التصور والمجتمع والتعليم وMy Galaxy، الشحن على الأرض. New Galaxy لا يموّل الصواريخ. المصادر: مؤسسة Galaxy Living غير الربحية، وMy Galaxy التجارية، والشراكات، وESA BIC BW ({esa} €)، وEU Horizon والتبرعات. لا روابط دفع في هذه الصفحة.",
-    "note": "تواريخ النوافذ تقريب من حساب المدار المحلي، وليست تصميم مهمة. القيم المستهدفة تقديرات.",
-    "pending": "أولي، الرقم لاحقاً",
+    "note": "النوافذ تقريبات تخطيط، وليست مواعيد إطلاق معتمدة. القيم المستهدفة تقديرات.",
+    "pending": "التقدير لاحقاً",
     "bn": "مليار €",
     "yearSpan": "السنة {a}–{b}",
     "yearOne": "السنة {n}",
     "afterYear": "بعد السنة {n}",
-    "windowOpen": "لا نافذة كوكبية نادرة. الرحلة التالية تتبع النافذة المواتية التالية.",
+    "windowOpen": "لا نافذة إطلاق للأرض في هذه المرحلة.",
     "windowLine": "أنسب نافذة، تقريب: المغادرة {depart}، الوصول {arrive}، الرحلة نحو {days} يوماً.",
     "cadence": "الفاصل نحو {n} شهراً.",
     "cadenceDays": "الفاصل نحو {n} يوماً.",
     "kpis": {
-      "earthFocus": "التصور والمجتمع والتعليم والشحن بلا كابل على الأرض",
-      "esaBicBw": "ESA BIC BW كدعم بداية: {v} €",
-      "powerMw": "القدرة، هدف: {v} MW",
-      "waterTpy": "ماء من الجليد، هدف: {v} طن في السنة",
-      "isruPct": "حصة الكتلة من الاستخدام المحلي، هدف: {v} %",
-      "robots": "روبوتات في الموقع، هدف: {v}",
-      "moonBases": "مراكز على فوبوس وديموس، هدف: {v}",
-      "windowMonths": "استخدام نافذة الإطلاق، كل نحو {v} شهراً",
-      "residents": "سكان في البذرة، هدف: {v}",
-      "hubCadenceDays": "تموين المحطة الوسيطة، كل نحو {v} يوماً",
-      "researchers": "باحثون في البذرة، هدف: {v}",
-      "stayDays": "الإقامة، هدف: {v} يوماً"
+      "earthFocus": "Concept, community, education and cable-free charging on Earth",
+      "esaBicBw": "ESA BIC BW as starting support: {v} €",
+      "earthMassT": "Mass from Earth, target: {v} t",
+      "localMassT": "Built locally, target: {v} t",
+      "depotT": "Depot, target: at least {v} t",
+      "recyclePct": "Water recycling, target: at least {v} %",
+      "reactors": "Compact fission reactors, target: {v}",
+      "powerMwe": "Net power, target: {v} MWe",
+      "availPct": "Availability, target: at least {v} %",
+      "energyGwh": "Yearly energy, target: about {v} GWh",
+      "exportTpy": "Water and propellant export, target: at least {v} t per year",
+      "freighters": "Ice freighters, target: at least {v}",
+      "moonL5": "Moon to L5, estimate: {v} km/s",
+      "propellantTpy": "Propellant, target: about {v} t per year",
+      "nodeT": "L5 node, target: {v} t",
+      "relayMw": "Solar relays, target: about {v} MW",
+      "beamEffPct": "Laser path to Earth, estimate: about {v} % end-to-end",
+      "beamKw": "Usable power on the ground, estimate: about {v} kW, a demonstrator first",
+      "massT": "Mass, target: {v} t",
+      "offEarthPct": "Mass made off Earth, target: at least {v} %",
+      "marsPropT": "Mars propellant, target: at least {v} t",
+      "lifeDays": "Life support, target: at least {v} days",
+      "fromMarsT": "Built from Mars, target: {v} t",
+      "docks": "Docking places, target: at least {v}",
+      "floatMonths": "Stable floating, target: at least {v} months",
+      "powerMw": "Solar yield, target: at least {v} MW",
+      "closedWaterPct": "Closed water loop, target: at least {v} %"
     },
     "stages": {
       "earth": {
         "name": "الأرض",
         "goal": "العالم الجديد على الأرض هو البداية. هنا يُبنى التصور والمجتمع والتعليم وشحن My Galaxy.",
-        "payers": "مؤسسة Galaxy Living، My Galaxy، الشراكات، ESA BIC BW، EU Horizon، التبرعات"
+        "payers": "Galaxy Living foundation, My Galaxy, partnerships, ESA BIC BW, EU Horizon, donations"
       },
       "moon": {
-        "name": "محطة القمر",
-        "goal": "محطة عند القطب الجنوبي تعطي الطاقة وتذيب الجليد وتصنع أول وقود محلي.",
-        "payers": "شركات الفضاء، الاتحادات، الدول كعملاء"
+        "name": "الأرض → القمر",
+        "goal": "محطة بذرة عند القطب الجنوبي، مع قاعدة ومستودع وقود.",
+        "payers": "Space companies, international consortia, states as customers"
       },
-      "moons": {
-        "name": "قمرا المريخ فوبوس وديموس",
-        "goal": "قمرا المريخ هما التوقف قبل المريخ. منهما يُحضَّر الهبوط دون جلب كل شيء مباشرة من الأرض.",
-        "payers": "مفتوح الآن حتى الحساب الجديد"
-      },
-      "mars": {
-        "name": "المريخ",
-        "goal": "بذرة أولى على المريخ، تُموَّن عبر قمري المريخ ونافذة الأرض–المريخ.",
-        "payers": "شركات الفضاء، الاتحادات"
-      },
-      "hub": {
-        "name": "محطة وسيطة بين الكواكب",
-        "goal": "محطة على مدار شمسي بين المريخ والزهرة، كمستودع للرحلة التالية.",
-        "payers": "مفتوح الآن حتى الحساب الجديد"
-      },
-      "venus": {
-        "name": "الزهرة",
-        "goal": "أول محطة في السحب كبذرة لـ Venus X Earth Living.",
-        "payers": "اتحادات البحث، المؤسسات"
-      }
-    },
-    "previous": {
-      "energy": {
-        "name": "طرق الطاقة، بند سابق",
-        "payers": "شركات الطاقة، شراكة عامة وخاصة، سندات"
+      "nuclear": {
+        "name": "القمر: طاقة نووية عند حقل حفر الماء",
+        "goal": "أربعة مفاعلات انشطارية مدمجة عند مواقع حفر الماء. القمر يصبح محطة طاقة.",
+        "payers": "Energy companies, reactor makers, project company, offtake contracts"
       },
       "water": {
-        "name": "طرق الماء، بند سابق",
-        "payers": "مشترو الوقود، الاتحادات"
+        "name": "طرق الماء",
+        "goal": "نقل الجليد والوقود إلى المستودعات، من القمر إلى L5.",
+        "payers": "Propellant buyers, space companies, energy consortium"
       },
-      "l5": {
-        "name": "مستعمرة L5، بند سابق",
-        "payers": "الاتحادات، المستثمرون"
+      "energy": {
+        "name": "طرق الطاقة وعقدة L5",
+        "goal": "عقدة تجميع صغيرة عند L5، مع مرحلات طاقة وبيانات. أول إرسال إلى الأرض عرض تقني.",
+        "payers": "Energy and telecom companies, project bonds, public-private partnership"
+      },
+      "deimos": {
+        "name": "القمر → ديموس",
+        "goal": "محطة بذرة ومستودع وقود على ديموس. فوبوس يبقى موقعاً لاحقاً.",
+        "payers": "Space companies, consortia, logistics customers"
+      },
+      "mars": {
+        "name": "ديموس → المريخ",
+        "goal": "قاعدة بذرة على المريخ، مع وقود وماء ومعالجة معدن.",
+        "payers": "Space companies, consortia, industrial partners"
+      },
+      "hub": {
+        "name": "المريخ → المحطة الوسيطة",
+        "goal": "محطة نقل في مدار مريخي منخفض، تُبنى من المريخ.",
+        "payers": "Space companies, transport consortium, usage fees"
+      },
+      "venus": {
+        "name": "المحطة الوسيطة → الزهرة",
+        "goal": "بذرة محطة في السحب لـ Venus X Earth Living.",
+        "payers": "Consortia, space companies, research, private funders"
       }
-    }
+    },
+    "million": "مليون €",
+    "windowSpan": "{from} – {to}",
+    "windowBest": "{from} – {to}. {best} → {arrive}.",
+    "windowFlyby": "{depart} → {flyby} → {arrive}."
   }
 }

@@ -1,0 +1,47 @@
+{
+  "status": "first-principles",
+  "note": "Rough first-principles estimate. Swap every figure here.",
+  "contactMailto": "brandtrobin1007@gmail.com",
+  "issueForm": "https://github.com/rob088/rbrand-vorschau/issues/new?template=join-new-galaxy.yml",
+  "capBnEur": 20,
+  "offEarthPercent": 58,
+  "reserveBnEur": 1.6,
+  "model": {
+    "leoUsdPerKg": [20, 150, 3000],
+    "hardwareUsdPerKg": [2000, 10000, 40000],
+    "opsPercent": [10, 15, 25]
+  },
+  "kpis": {
+    "reactors": 4,
+    "powerMwe": 2,
+    "availPct": 90,
+    "energyGwh": 15.8,
+    "propellantTpy": 390,
+    "beamInputMw": 0.25,
+    "beamEffPct": 12,
+    "beamKw": 30
+  },
+  "total": [
+    { "value": 715, "unit": "m" },
+    { "value": 12.2, "unit": "bn" },
+    { "value": 109, "unit": "bn" }
+  ],
+  "legs": [
+    { "id": "moon", "cost": [{ "value": 198, "unit": "m" }, { "value": 3.29, "unit": "bn" }, { "value": 25.3, "unit": "bn" }] },
+    { "id": "nuclear", "cost": [{ "value": 127, "unit": "m" }, { "value": 2.13, "unit": "bn" }, { "value": 16.6, "unit": "bn" }] },
+    { "id": "waterRoad", "cost": [{ "value": 62, "unit": "m" }, { "value": 1.35, "unit": "bn" }, { "value": 9.71, "unit": "bn" }] },
+    { "id": "earthRoad", "cost": [{ "value": 59, "unit": "m" }, { "value": 911, "unit": "m" }, { "value": 6.47, "unit": "bn" }] },
+    { "id": "deimos", "cost": [{ "value": 73, "unit": "m" }, { "value": 1.2, "unit": "bn" }, { "value": 11.7, "unit": "bn" }] },
+    { "id": "mars", "cost": [{ "value": 82, "unit": "m" }, { "value": 1.64, "unit": "bn" }, { "value": 14.8, "unit": "bn" }] },
+    { "id": "hub", "cost": [{ "value": 50, "unit": "m" }, { "value": 820, "unit": "m" }, { "value": 8.85, "unit": "bn" }] },
+    { "id": "venus", "cost": [{ "value": 65, "unit": "m" }, { "value": 915, "unit": "m" }, { "value": 15.6, "unit": "bn" }] }
+  ],
+  "windows": {
+    "moon": "2028-02-07",
+    "deimos": "2033-04-14",
+    "mars": "2033-10-28",
+    "venusDepart": "2035-05-21",
+    "venusFlyby": "2036-01-28",
+    "venusArrive": "2036-07-31"
+  }
+}

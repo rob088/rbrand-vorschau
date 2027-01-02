@@ -1,35 +1,26 @@
 {
-  "status": "preliminary",
-  "note": "Swap costs, windows and KPI values here. Copy lives in the landing language packs.",
+  "status": "first-principles",
+  "note": "Rough first-principles estimate. Swap figures here. Copy lives in the landing language packs.",
   "currency": "EUR",
-  "costUnit": "bn",
+  "capBnEur": 20,
+  "offEarthPercent": 58,
+  "reserveBnEur": 1.6,
   "model": {
     "leoUsdPerKg": [20, 150, 3000],
     "hardwareUsdPerKg": [2000, 10000, 40000],
     "opsPercent": [10, 15, 25],
-    "hardwareShareMidPercent": [75, 85]
+    "reservePercent": [10, 15, 20]
   },
-  "cadenceMonths": {
-    "earthMars": 26,
-    "earthVenus": 19
-  },
-  "windows": {
-    "earthMars": { "depart": "2029-01-06", "arrive": "2029-09-21", "transferDays": 259 },
-    "earthVenus": { "depart": "2028-03-08", "arrive": "2028-08-01", "transferDays": 146 },
-    "marsVenus": { "depart": "2031-02-02", "arrive": "2031-09-07", "transferDays": 218, "cadenceDays": 334 }
-  },
-  "earthFundEur": {
-    "esaBicBw": 50000
-  },
-  "totalBnEur": [1.1, 23, 1000],
-  "totalHighApprox": true,
-  "totalIsPreviousModel": true,
+  "earthFundEur": { "esaBicBw": 50000 },
+  "total": [
+    { "value": 715, "unit": "m" },
+    { "value": 12.2, "unit": "bn" },
+    { "value": 109, "unit": "bn" }
+  ],
   "stages": [
     {
       "id": "earth",
-      "costBnEur": null,
-      "yearFrom": 0,
-      "yearTo": 1,
+      "cost": null,
       "window": null,
       "kpis": [
         { "id": "earthFocus", "value": null },
@@ -38,71 +29,90 @@
     },
     {
       "id": "moon",
-      "costBnEur": [0.18, 3.1, 47],
-      "yearFrom": 1,
-      "yearTo": 3,
-      "window": null,
+      "cost": [{ "value": 198, "unit": "m" }, { "value": 3.29, "unit": "bn" }, { "value": 25.3, "unit": "bn" }],
+      "window": { "from": "2028-02-07", "to": "2028-02-11" },
       "kpis": [
-        { "id": "powerMw", "value": 0.04 },
-        { "id": "waterTpy", "value": 200 },
-        { "id": "isruPct", "value": 30 },
-        { "id": "robots", "value": 12 }
+        { "id": "earthMassT", "value": 180 },
+        { "id": "localMassT", "value": 120 },
+        { "id": "depotT", "value": 200 },
+        { "id": "recyclePct", "value": 90 }
       ]
     },
     {
-      "id": "moons",
-      "costBnEur": null,
-      "yearFrom": 3,
-      "yearTo": 5,
-      "window": "earthMars",
+      "id": "nuclear",
+      "cost": [{ "value": 127, "unit": "m" }, { "value": 2.13, "unit": "bn" }, { "value": 16.6, "unit": "bn" }],
+      "window": { "from": "2028-02-01", "to": "2029-12-31" },
       "kpis": [
-        { "id": "moonBases", "value": 2 },
-        { "id": "windowMonths", "value": 26 },
-        { "id": "robots", "value": 8 }
+        { "id": "reactors", "value": 4 },
+        { "id": "powerMwe", "value": 2 },
+        { "id": "availPct", "value": 90 },
+        { "id": "energyGwh", "value": 15.8 }
+      ]
+    },
+    {
+      "id": "water",
+      "cost": [{ "value": 62, "unit": "m" }, { "value": 1.35, "unit": "bn" }, { "value": 9.71, "unit": "bn" }],
+      "window": { "from": "2028-01-01", "to": "2030-12-31" },
+      "kpis": [
+        { "id": "exportTpy", "value": 300 },
+        { "id": "freighters", "value": 2 },
+        { "id": "moonL5", "value": 2.58 },
+        { "id": "propellantTpy", "value": 390 }
+      ]
+    },
+    {
+      "id": "energy",
+      "cost": [{ "value": 59, "unit": "m" }, { "value": 911, "unit": "m" }, { "value": 6.47, "unit": "bn" }],
+      "window": { "from": "2029-01-01", "to": "2032-12-31" },
+      "kpis": [
+        { "id": "nodeT", "value": 90 },
+        { "id": "relayMw", "value": 5 },
+        { "id": "beamEffPct", "value": 12 },
+        { "id": "beamKw", "value": 30 }
+      ]
+    },
+    {
+      "id": "deimos",
+      "cost": [{ "value": 73, "unit": "m" }, { "value": 1.2, "unit": "bn" }, { "value": 11.7, "unit": "bn" }],
+      "window": { "from": "2033-03-28", "to": "2033-05-04", "best": "2033-04-14", "arrive": "2033-10-27" },
+      "kpis": [
+        { "id": "massT", "value": 140 },
+        { "id": "depotT", "value": 100 },
+        { "id": "offEarthPct", "value": 70 }
       ]
     },
     {
       "id": "mars",
-      "costBnEur": [0.21, 4.3, 93],
-      "yearFrom": 4,
-      "yearTo": 6,
-      "window": "earthMars",
+      "cost": [{ "value": 82, "unit": "m" }, { "value": 1.64, "unit": "bn" }, { "value": 14.8, "unit": "bn" }],
+      "window": { "from": "2033-10-28", "to": "2034-12-31" },
       "kpis": [
-        { "id": "residents", "value": 12 },
-        { "id": "robots", "value": 20 },
-        { "id": "powerMw", "value": 0.2 },
-        { "id": "isruPct", "value": 25 }
+        { "id": "massT", "value": 200 },
+        { "id": "localMassT", "value": 155 },
+        { "id": "marsPropT", "value": 100 },
+        { "id": "lifeDays", "value": 90 }
       ]
     },
     {
       "id": "hub",
-      "costBnEur": null,
-      "yearFrom": 6,
-      "yearTo": 8,
-      "window": "marsVenus",
+      "cost": [{ "value": 50, "unit": "m" }, { "value": 820, "unit": "m" }, { "value": 8.85, "unit": "bn" }],
+      "window": { "from": "2034-01-01", "to": "2035-04-30" },
       "kpis": [
-        { "id": "hubCadenceDays", "value": 334 },
-        { "id": "windowMonths", "value": 19 },
-        { "id": "residents", "value": 8 }
+        { "id": "massT", "value": 100 },
+        { "id": "fromMarsT", "value": 80 },
+        { "id": "docks", "value": 2 },
+        { "id": "depotT", "value": 100 }
       ]
     },
     {
       "id": "venus",
-      "costBnEur": [0.075, 1.4, 24],
-      "yearFrom": 7,
-      "yearTo": null,
-      "window": "earthVenus",
+      "cost": [{ "value": 65, "unit": "m" }, { "value": 915, "unit": "m" }, { "value": 15.6, "unit": "bn" }],
+      "window": { "from": "2035-05-21", "flyby": "2036-01-28", "arrive": "2036-07-31" },
       "kpis": [
-        { "id": "researchers", "value": 6 },
-        { "id": "powerMw", "value": 0.05 },
-        { "id": "stayDays", "value": 180 },
-        { "id": "windowMonths", "value": 19 }
+        { "id": "massT", "value": 80 },
+        { "id": "floatMonths", "value": 12 },
+        { "id": "powerMw", "value": 1 },
+        { "id": "closedWaterPct", "value": 90 }
       ]
     }
-  ],
-  "previousPosts": [
-    { "id": "energy", "costBnEur": [0.21, 4.2, 480], "yearFrom": 2, "yearTo": 4 },
-    { "id": "water", "costBnEur": [0.14, 2.7, 62], "yearFrom": 2, "yearTo": 5 },
-    { "id": "l5", "costBnEur": [0.25, 7.3, 300], "yearFrom": 3, "yearTo": 6 }
   ]
 }

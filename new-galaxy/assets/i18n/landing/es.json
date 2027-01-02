@@ -82,7 +82,8 @@
     "voyageAct": "Interactuar",
     "voyageHint": "WASD o las flechas caminan. E o el botón interactúa.",
     "costNav": "Estimación",
-    "costLink": "Ver la estimación aproximada"
+    "costLink": "Ver la estimación aproximada",
+    "energyPitchNav": "Energía lunar"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -422,92 +423,112 @@
     ]
   },
   "cost": {
-    "badge": "Estimación aproximada · provisional",
+    "badge": "Estimación aproximada de primeros principios",
     "title": "Coste de la misión",
-    "lead": "El coste forma parte del concepto: objetivo, etapas, metas e indicadores. Cada importe es una estimación aproximada y provisional hasta que llegue el nuevo cálculo.",
+    "lead": "El coste forma parte del concepto: objetivo, etapas, metas e indicadores. Cada importe es una estimación aproximada de primeros principios, no una cotización ni una oferta.",
     "goalT": "Objetivo",
-    "goal": "Primero se reconstruye este mundo. Luego la ruta Tierra, estación lunar, las lunas de Marte Fobos y Deimos, Marte, una estación intermedia interplanetaria y Venus. Cada tramo largo usa la ventana de lanzamiento más favorable. Tierra–Marte se abre cada unos 26 meses, Tierra–Venus cada unos 19 meses.",
+    "goal": "Primero se reconstruye este mundo. Luego la ruta Tierra, Luna con energía nuclear y depósito de propelente, Deimos, Marte, una estación intermedia en órbita marciana y Venus.",
     "modelT": "Modelo",
-    "model": "Estimación aproximada: coste = masa de lanzamiento × precio por kg a órbita baja ({leo} $) + hardware ({hw} $ por kg) + operación ({ops} %). En el caso medio, el hardware es cerca de {shareA}–{shareB} % del coste. Construir desde las estaciones, con propelente del hielo lunar, robots y uso local, reduce la masa que debe salir de la Tierra.",
+    "model": "Estimación aproximada: coste = transporte + hardware + operación + reserva. Precio de lanzamiento {leo} $ por kg a órbita baja, hardware {hw} $ por kg, operación {ops} %, más reserva. En el caso medio, cerca del {off} % de la masa se fabrica fuera de la Tierra o en el lugar. El tope es {cap} mil millones €.",
     "stagesT": "Etapas",
-    "route": "Tierra → estación lunar → lunas de Marte Fobos/Deimos → Marte → estación intermedia interplanetaria → Venus",
+    "route": "Tierra → Luna → Deimos → Marte → estación intermedia en órbita marciana → Venus",
     "yearsT": "Ventana de tiempo",
     "costT": "Coste, bajo / medio / alto",
     "payersT": "Quién paga",
     "targetsT": "Metas e indicadores, como estimación",
     "totalT": "Total",
-    "total": "Total provisional del primer cálculo: {cost}. La ruta es nueva. Fobos/Deimos y la estación intermedia aún no tienen cifra propia. El total sigue siendo la estimación aproximada anterior, no la suma de las etapas nuevas.",
+    "total": "Total 2028–2036, con {reserve} mil millones € de reserva en el caso medio: {cost}. El caso medio queda bajo el tope de {cap} mil millones € porque solo se construyen estaciones semilla, cerca del {off} % de la masa nace fuera de la Tierra y L5 sigue siendo un nodo pequeño. Cada fase se libera solo si la previsión sigue bajo el tope. El caso alto queda por encima.",
     "fundT": "Financiación",
     "fund": "New Galaxy financia el concepto, la comunidad, la educación y My Galaxy, la carga en la Tierra. New Galaxy no financia los cohetes. Fuentes: fundación Galaxy Living, sin ánimo de lucro, My Galaxy, comercial, alianzas, ESA BIC BW ({esa} €), EU Horizon y donaciones. Esta página no tiene enlaces de pago.",
-    "note": "Las fechas de ventana son una aproximación del cálculo orbital local, no un diseño de misión. Los valores objetivo son estimaciones.",
-    "pending": "Provisional, cifra pendiente",
+    "note": "Las ventanas son aproximaciones de planificación, no fechas de lanzamiento liberadas. Los valores objetivo son estimaciones.",
+    "pending": "Estimación pendiente",
     "bn": "mil millones €",
     "yearSpan": "Año {a}–{b}",
     "yearOne": "Año {n}",
     "afterYear": "después del año {n}",
-    "windowOpen": "No hay una ventana planetaria rara. El vuelo siguiente sigue la próxima ventana favorable.",
+    "windowOpen": "La Tierra no tiene ventana de lanzamiento para esta etapa.",
     "windowLine": "Ventana más favorable, aproximación: salida {depart}, llegada {arrive}, vuelo de unos {days} días.",
     "cadence": "Separación de unos {n} meses.",
     "cadenceDays": "Separación de unos {n} días.",
     "kpis": {
-      "earthFocus": "Concepto, comunidad, educación y carga sin cable en la Tierra",
-      "esaBicBw": "ESA BIC BW como apoyo inicial: {v} €",
-      "powerMw": "Potencia, meta: {v} MW",
-      "waterTpy": "Agua del hielo, meta: {v} t al año",
-      "isruPct": "Parte de masa de uso local, meta: {v} %",
-      "robots": "Robots en el lugar, meta: {v}",
-      "moonBases": "Puestos en Fobos y Deimos, meta: {v}",
-      "windowMonths": "Usar la ventana de lanzamiento, cada unos {v} meses",
-      "residents": "Residentes en la semilla, meta: {v}",
-      "hubCadenceDays": "Abasto de la estación intermedia, cada unos {v} días",
-      "researchers": "Investigadores en la semilla, meta: {v}",
-      "stayDays": "Estancia, meta: {v} días"
+      "earthFocus": "Concept, community, education and cable-free charging on Earth",
+      "esaBicBw": "ESA BIC BW as starting support: {v} €",
+      "earthMassT": "Mass from Earth, target: {v} t",
+      "localMassT": "Built locally, target: {v} t",
+      "depotT": "Depot, target: at least {v} t",
+      "recyclePct": "Water recycling, target: at least {v} %",
+      "reactors": "Compact fission reactors, target: {v}",
+      "powerMwe": "Net power, target: {v} MWe",
+      "availPct": "Availability, target: at least {v} %",
+      "energyGwh": "Yearly energy, target: about {v} GWh",
+      "exportTpy": "Water and propellant export, target: at least {v} t per year",
+      "freighters": "Ice freighters, target: at least {v}",
+      "moonL5": "Moon to L5, estimate: {v} km/s",
+      "propellantTpy": "Propellant, target: about {v} t per year",
+      "nodeT": "L5 node, target: {v} t",
+      "relayMw": "Solar relays, target: about {v} MW",
+      "beamEffPct": "Laser path to Earth, estimate: about {v} % end-to-end",
+      "beamKw": "Usable power on the ground, estimate: about {v} kW, a demonstrator first",
+      "massT": "Mass, target: {v} t",
+      "offEarthPct": "Mass made off Earth, target: at least {v} %",
+      "marsPropT": "Mars propellant, target: at least {v} t",
+      "lifeDays": "Life support, target: at least {v} days",
+      "fromMarsT": "Built from Mars, target: {v} t",
+      "docks": "Docking places, target: at least {v}",
+      "floatMonths": "Stable floating, target: at least {v} months",
+      "powerMw": "Solar yield, target: at least {v} MW",
+      "closedWaterPct": "Closed water loop, target: at least {v} %"
     },
     "stages": {
       "earth": {
         "name": "Tierra",
         "goal": "El Nuevo Mundo en la Tierra es el comienzo. Aquí se hacen el concepto, la comunidad, la educación y la carga de My Galaxy.",
-        "payers": "Fundación Galaxy Living, My Galaxy, alianzas, ESA BIC BW, EU Horizon, donaciones"
+        "payers": "Galaxy Living foundation, My Galaxy, partnerships, ESA BIC BW, EU Horizon, donations"
       },
       "moon": {
-        "name": "Estación lunar",
-        "goal": "Una estación en el polo sur que da energía, funde hielo y hace el primer propelente local.",
-        "payers": "Empresas espaciales, consorcios, estados como clientes"
+        "name": "Tierra → Luna",
+        "goal": "Estación semilla en el polo sur, con base y depósito de propelente.",
+        "payers": "Space companies, international consortia, states as customers"
       },
-      "moons": {
-        "name": "Lunas de Marte Fobos y Deimos",
-        "goal": "Las lunas de Marte son la parada antes de Marte. Desde allí se prepara el descenso sin traer todo directamente desde la Tierra.",
-        "payers": "Abierto por ahora, hasta el nuevo cálculo"
-      },
-      "mars": {
-        "name": "Marte",
-        "goal": "Una primera semilla en Marte, abastecida por las lunas de Marte y la ventana Tierra–Marte.",
-        "payers": "Empresas espaciales, consorcios"
-      },
-      "hub": {
-        "name": "Estación intermedia interplanetaria",
-        "goal": "Una estación en órbita solar entre Marte y Venus, como depósito para el vuelo siguiente.",
-        "payers": "Abierto por ahora, hasta el nuevo cálculo"
-      },
-      "venus": {
-        "name": "Venus",
-        "goal": "Una primera estación en las nubes como semilla de Venus X Earth Living.",
-        "payers": "Consorcios de investigación, fundaciones"
-      }
-    },
-    "previous": {
-      "energy": {
-        "name": "Carreteras de energía, partida anterior",
-        "payers": "Empresas de energía, colaboración público-privada, bonos"
+      "nuclear": {
+        "name": "Luna: energía nuclear en el campo de perforación",
+        "goal": "Cuatro reactores de fisión compactos en los puntos de perforación de agua. La Luna se vuelve estación de energía.",
+        "payers": "Energy companies, reactor makers, project company, offtake contracts"
       },
       "water": {
-        "name": "Carreteras de agua, partida anterior",
-        "payers": "Compradores de propelente, consorcios"
+        "name": "Carreteras de agua",
+        "goal": "Llevar hielo y propelente a los depósitos, de la Luna a L5.",
+        "payers": "Propellant buyers, space companies, energy consortium"
       },
-      "l5": {
-        "name": "Colonia L5, partida anterior",
-        "payers": "Consorcios, inversores"
+      "energy": {
+        "name": "Carreteras de energía y nodo L5",
+        "goal": "Un nodo pequeño de montaje en L5, con relés de energía y datos. El primer envío a la Tierra es un demostrador.",
+        "payers": "Energy and telecom companies, project bonds, public-private partnership"
+      },
+      "deimos": {
+        "name": "Luna → Deimos",
+        "goal": "Estación semilla y depósito de propelente en Deimos. Fobos queda como puesto posterior.",
+        "payers": "Space companies, consortia, logistics customers"
+      },
+      "mars": {
+        "name": "Deimos → Marte",
+        "goal": "Base semilla en Marte, con propelente, agua y metal.",
+        "payers": "Space companies, consortia, industrial partners"
+      },
+      "hub": {
+        "name": "Marte → estación intermedia",
+        "goal": "Estación de transferencia en órbita baja de Marte, construida desde Marte.",
+        "payers": "Space companies, transport consortium, usage fees"
+      },
+      "venus": {
+        "name": "Estación intermedia → Venus",
+        "goal": "Semilla de una estación en las nubes para Venus X Earth Living.",
+        "payers": "Consortia, space companies, research, private funders"
       }
-    }
+    },
+    "million": "millones €",
+    "windowSpan": "{from} – {to}",
+    "windowBest": "{from} – {to}. {best} → {arrive}.",
+    "windowFlyby": "{depart} → {flyby} → {arrive}."
   }
 }

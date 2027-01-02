@@ -82,7 +82,8 @@
     "voyageAct": "調べる",
     "voyageHint": "WASDか矢印で歩きます。Eかボタンで調べます。",
     "costNav": "見積",
-    "costLink": "粗い見積を見る"
+    "costLink": "粗い見積を見る",
+    "energyPitchNav": "月のエネルギー"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -422,92 +423,112 @@
     ]
   },
   "cost": {
-    "badge": "粗い見積 · 暫定",
+    "badge": "第一原理による粗い見積",
     "title": "ミッション費用",
-    "lead": "費用は構想の一部として示します。目標、段階、指標です。金額はすべて粗い見積で、新しい計算が届くまで暫定です。",
+    "lead": "費用は構想の一部です。目標、段階、指標です。金額はすべて第一原理による粗い見積で、見積書でも申し込みでもありません。",
     "goalT": "目標",
-    "goal": "まずこの世界を作り変えます。そのあと地球、月ステーション、火星の衛星フォボスとダイモス、火星、惑星間の中継ステーション、金星へ進みます。長い区間は最も有利な打ち上げ窓を使います。地球–火星はおよそ26か月ごと、地球–金星はおよそ19か月ごとに開きます。",
+    "goal": "まずこの世界を作り変えます。そのあと地球、原子力と推進剤庫のある月、ダイモス、火星、火星軌道の中継ステーション、金星へ進みます。",
     "modelT": "モデル",
-    "model": "粗い見積: 費用 = 打ち上げ質量 × 低軌道までの1kgあたり価格（{leo} $）+ 機材（1kgあたり {hw} $）+ 運用（{ops} %）。中央の場合、機材は費用のおよそ {shareA}–{shareB} % です。ステーションから作り、月の氷の推進剤、ロボット、現地利用を使えば、地球を離れる質量は減ります。",
+    "model": "粗い見積: 費用 = 輸送 + 機材 + 運用 + 予備。低軌道まで1kgあたり {leo} $、機材1kgあたり {hw} $、運用 {ops} %、さらに予備。中央の場合、質量のおよそ {off} % は地球の外か現地で作ります。上限は {cap} 十億 € です。",
     "stagesT": "段階",
-    "route": "地球 → 月ステーション → 火星の衛星フォボス/ダイモス → 火星 → 惑星間の中継ステーション → 金星",
+    "route": "地球 → 月 → ダイモス → 火星 → 火星軌道の中継ステーション → 金星",
     "yearsT": "時間の窓",
     "costT": "費用、低 / 中 / 高",
     "payersT": "誰が払うか",
     "targetsT": "目標と指標、見積として",
     "totalT": "合計",
-    "total": "最初の計算による暫定合計: {cost}。経路は新しくなりました。フォボス/ダイモスと中継ステーションにはまだ固有の数字がありません。そのため合計は以前の粗い見積のままで、新しい段階の合計ではありません。",
+    "total": "2028–2036 の合計、中央の場合の予備 {reserve} 十億 € を含む: {cost}。中央の場合は上限 {cap} 十億 € の下に収まります。種のステーションだけを作り、質量のおよそ {off} % を地球の外で作り、L5 は小さな結節のままにするからです。各段階は予測が上限の下にあるときだけ進みます。高い場合は上限を超えます。",
     "fundT": "資金",
     "fund": "New Galaxy は地球での構想、共同体、教育、My Galaxy の充電を担います。ロケットは担いません。原資は非営利の Galaxy Living 財団、商業の My Galaxy、提携、ESA BIC BW（{esa} €）、EU Horizon、寄付です。このページに支払いリンクはありません。",
-    "note": "窓の日付は現地の軌道計算による近似で、ミッション設計ではありません。目標値は見積です。",
-    "pending": "暫定、数字は後で",
+    "note": "窓は計画上の近似で、確定した打ち上げ日ではありません。目標値は見積です。",
+    "pending": "見積は後で",
     "bn": "十億 €",
     "yearSpan": "{a}–{b} 年",
     "yearOne": "{n} 年",
     "afterYear": "{n} 年のあと",
-    "windowOpen": "まれな惑星の窓はありません。続く飛行は次の有利な窓に合わせます。",
+    "windowOpen": "地球のこの段階に打ち上げ窓はありません。",
     "windowLine": "最も有利な窓、近似: 出発 {depart}、到着 {arrive}、飛行およそ {days} 日。",
     "cadence": "間隔はおよそ {n} か月。",
     "cadenceDays": "間隔はおよそ {n} 日。",
     "kpis": {
-      "earthFocus": "地球での構想、共同体、教育、ケーブルなしの充電",
-      "esaBicBw": "開始支援 ESA BIC BW: {v} €",
-      "powerMw": "電力、目標: {v} MW",
-      "waterTpy": "氷からの水、目標: 年 {v} t",
-      "isruPct": "現地利用による質量の割合、目標: {v} %",
-      "robots": "現地のロボット、目標: {v}",
-      "moonBases": "フォボスとダイモスの拠点、目標: {v}",
-      "windowMonths": "打ち上げ窓を使う、間隔およそ {v} か月",
-      "residents": "種の居住者、目標: {v}",
-      "hubCadenceDays": "中継ステーションの補給、およそ {v} 日ごと",
-      "researchers": "種の研究者、目標: {v}",
-      "stayDays": "滞在、目標: {v} 日"
+      "earthFocus": "Concept, community, education and cable-free charging on Earth",
+      "esaBicBw": "ESA BIC BW as starting support: {v} €",
+      "earthMassT": "Mass from Earth, target: {v} t",
+      "localMassT": "Built locally, target: {v} t",
+      "depotT": "Depot, target: at least {v} t",
+      "recyclePct": "Water recycling, target: at least {v} %",
+      "reactors": "Compact fission reactors, target: {v}",
+      "powerMwe": "Net power, target: {v} MWe",
+      "availPct": "Availability, target: at least {v} %",
+      "energyGwh": "Yearly energy, target: about {v} GWh",
+      "exportTpy": "Water and propellant export, target: at least {v} t per year",
+      "freighters": "Ice freighters, target: at least {v}",
+      "moonL5": "Moon to L5, estimate: {v} km/s",
+      "propellantTpy": "Propellant, target: about {v} t per year",
+      "nodeT": "L5 node, target: {v} t",
+      "relayMw": "Solar relays, target: about {v} MW",
+      "beamEffPct": "Laser path to Earth, estimate: about {v} % end-to-end",
+      "beamKw": "Usable power on the ground, estimate: about {v} kW, a demonstrator first",
+      "massT": "Mass, target: {v} t",
+      "offEarthPct": "Mass made off Earth, target: at least {v} %",
+      "marsPropT": "Mars propellant, target: at least {v} t",
+      "lifeDays": "Life support, target: at least {v} days",
+      "fromMarsT": "Built from Mars, target: {v} t",
+      "docks": "Docking places, target: at least {v}",
+      "floatMonths": "Stable floating, target: at least {v} months",
+      "powerMw": "Solar yield, target: at least {v} MW",
+      "closedWaterPct": "Closed water loop, target: at least {v} %"
     },
     "stages": {
       "earth": {
         "name": "地球",
         "goal": "地球の新しい世界が出発点です。構想、共同体、教育、My Galaxy の充電はここで作ります。",
-        "payers": "Galaxy Living 財団、My Galaxy、提携、ESA BIC BW、EU Horizon、寄付"
+        "payers": "Galaxy Living foundation, My Galaxy, partnerships, ESA BIC BW, EU Horizon, donations"
       },
       "moon": {
-        "name": "月ステーション",
-        "goal": "南極のステーションが電力を出し、氷を溶かし、最初の現地推進剤を作ります。",
-        "payers": "宇宙企業、連合、顧客としての国"
+        "name": "地球 → 月",
+        "goal": "南極の種のステーション。基地と推進剤庫を置きます。",
+        "payers": "Space companies, international consortia, states as customers"
       },
-      "moons": {
-        "name": "火星の衛星フォボスとダイモス",
-        "goal": "火星の衛星は火星の前の停留です。すべてを地球から直接運ばず、降下を準備できます。",
-        "payers": "新しい計算まで未定"
-      },
-      "mars": {
-        "name": "火星",
-        "goal": "火星の最初の種。火星の衛星と地球–火星の窓から補給します。",
-        "payers": "宇宙企業、連合"
-      },
-      "hub": {
-        "name": "惑星間の中継ステーション",
-        "goal": "火星と金星のあいだの太陽軌道上のステーション。続く飛行の倉庫です。",
-        "payers": "新しい計算まで未定"
-      },
-      "venus": {
-        "name": "金星",
-        "goal": "Venus X Earth Living の種となる、最初の雲のステーション。",
-        "payers": "研究連合、財団"
-      }
-    },
-    "previous": {
-      "energy": {
-        "name": "エネルギーの道、以前の項目",
-        "payers": "エネルギー企業、官民連携、債券"
+      "nuclear": {
+        "name": "月: 水の掘削地の原子力",
+        "goal": "水の掘削地に小型の核分裂炉を四つ。月はエネルギーステーションになります。",
+        "payers": "Energy companies, reactor makers, project company, offtake contracts"
       },
       "water": {
-        "name": "水の道、以前の項目",
-        "payers": "推進剤の買い手、連合"
+        "name": "水の道",
+        "goal": "氷と推進剤を庫へ運ぶ。月から L5 へ。",
+        "payers": "Propellant buyers, space companies, energy consortium"
       },
-      "l5": {
-        "name": "L5 コロニー、以前の項目",
-        "payers": "連合、投資家"
+      "energy": {
+        "name": "エネルギーの道と L5 結節",
+        "goal": "L5 の小さな組立結節。エネルギーとデータの中継。地球への最初の送電は実証です。",
+        "payers": "Energy and telecom companies, project bonds, public-private partnership"
+      },
+      "deimos": {
+        "name": "月 → ダイモス",
+        "goal": "ダイモスの種のステーションと推進剤庫。フォボスは後の前哨です。",
+        "payers": "Space companies, consortia, logistics customers"
+      },
+      "mars": {
+        "name": "ダイモス → 火星",
+        "goal": "火星の種の基地。推進剤、水、金属を扱います。",
+        "payers": "Space companies, consortia, industrial partners"
+      },
+      "hub": {
+        "name": "火星 → 中継ステーション",
+        "goal": "低い火星軌道の乗り換えステーション。火星から作ります。",
+        "payers": "Space companies, transport consortium, usage fees"
+      },
+      "venus": {
+        "name": "中継ステーション → 金星",
+        "goal": "Venus X Earth Living の雲のステーションの種。",
+        "payers": "Consortia, space companies, research, private funders"
       }
-    }
+    },
+    "million": "百万 €",
+    "windowSpan": "{from} – {to}",
+    "windowBest": "{from} – {to}. {best} → {arrive}.",
+    "windowFlyby": "{depart} → {flyby} → {arrive}."
   }
 }

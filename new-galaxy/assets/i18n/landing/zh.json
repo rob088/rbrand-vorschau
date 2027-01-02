@@ -82,7 +82,8 @@
     "voyageAct": "互动",
     "voyageHint": "用 WASD 或方向键行走。按 E 或按钮互动。",
     "costNav": "估算",
-    "costLink": "查看粗略估算"
+    "costLink": "查看粗略估算",
+    "energyPitchNav": "月球能源"
   },
   "text": {
     "whyLead": "现在正是时候。这不是威胁，而是因为能源、防护和公平进入太空的机会正在今天被决定。",
@@ -422,92 +423,112 @@
     ]
   },
   "cost": {
-    "badge": "粗略估算 · 初步",
+    "badge": "粗略第一性原理估算",
     "title": "任务成本",
-    "lead": "成本是整体构想的一部分：目标、阶段、指标。所有金额都是粗略估算，在新计算完成前均为初步数字。",
+    "lead": "这里的成本是整体构想的一部分：目标、阶段、指标。所有金额都是粗略的第一性原理估算，不是报价，也不是要约。",
     "goalT": "目标",
-    "goal": "先重建这个世界。然后沿地球、月球站、火星卫星火卫一和火卫二、火星、行星际中转站、金星前进。每一段远航都使用最有利的发射窗口。地球到火星大约每26个月一次，地球到金星大约每19个月一次。",
+    "goal": "先重建这个世界。然后沿地球、带核电和推进剂库的月球、火卫二、火星、火星轨道中转站、金星前进。",
     "modelT": "模型",
-    "model": "粗略估算：成本 = 发射质量 × 进入近地轨道的每公斤价格（{leo} 美元）+ 硬件（每公斤 {hw} 美元）+ 运营（{ops}%）。在中间情形中，硬件约占成本的 {shareA}–{shareB}%。若从站点出发建造，使用月球冰制推进剂、机器人和就地取材，需要离开地球的质量就会减少。",
+    "model": "粗略第一性原理估算：成本 = 运输 + 硬件 + 运营 + 储备。近地轨道每公斤 {leo} 美元，硬件每公斤 {hw} 美元，运营 {ops}%，另加储备。中间情形约 {off}% 的质量在地球之外制造或就地建造。上限是 {cap} 十亿欧元。",
     "stagesT": "阶段",
-    "route": "地球 → 月球站 → 火星卫星火卫一/火卫二 → 火星 → 行星际中转站 → 金星",
+    "route": "地球 → 月球 → 火卫二 → 火星 → 火星轨道中转站 → 金星",
     "yearsT": "时间窗",
     "costT": "成本，低 / 中 / 高",
     "payersT": "谁支付",
     "targetsT": "目标和指标，作为估计",
     "totalT": "合计",
-    "total": "初步合计来自第一次计算：{cost}。路线已经更新。火卫一/火卫二和中转站还没有单独数字。因此合计仍是先前的粗略估算，不是新阶段的加总。",
+    "total": "2028–2036 合计，中间情形含 {reserve} 十亿欧元储备：{cost}。中间情形低于 {cap} 十亿欧元上限，因为只建种子站，约 {off}% 的质量在地球之外产生，L5 只是小节点。每一阶段只有在预测仍低于上限时才放行。高情形高于上限。",
     "fundT": "资金",
     "fund": "New Galaxy 承担地球上的构想、社群、教育和 My Galaxy 充电。New Galaxy 不承担火箭。资金来源：Galaxy Living 基金会（非营利）、My Galaxy（商业）、合作伙伴、ESA BIC BW（{esa} 欧元）、EU Horizon 和捐赠。本页没有付款链接。",
-    "note": "窗口日期来自本地轨道计算的近似，不是任务设计。目标值是估计。",
-    "pending": "初步，数字待补",
+    "note": "窗口是规划近似，不是已批准的发射日期。目标值是估计。",
+    "pending": "估计待补",
     "bn": "十亿欧元",
     "yearSpan": "第 {a}–{b} 年",
     "yearOne": "第 {n} 年",
     "afterYear": "第 {n} 年之后",
-    "windowOpen": "没有稀有的行星窗口。后续飞行跟随下一个有利窗口。",
+    "windowOpen": "地球这一阶段没有发射窗口。",
     "windowLine": "最有利窗口，近似：出发 {depart}，到达 {arrive}，飞行约 {days} 天。",
     "cadence": "间隔约 {n} 个月。",
     "cadenceDays": "间隔约 {n} 天。",
     "kpis": {
-      "earthFocus": "地球上的构想、社群、教育和无电缆充电",
-      "esaBicBw": "ESA BIC BW 启动支持：{v} 欧元",
-      "powerMw": "功率目标：{v} MW",
-      "waterTpy": "冰制水目标：每年 {v} 吨",
-      "isruPct": "就地取材质量占比目标：{v}%",
-      "robots": "现场机器人目标：{v}",
-      "moonBases": "火卫一和火卫二上的据点目标：{v}",
-      "windowMonths": "使用发射窗口，间隔约 {v} 个月",
-      "residents": "种子点居民目标：{v}",
-      "hubCadenceDays": "中转站补给，约每 {v} 天",
-      "researchers": "种子点研究人员目标：{v}",
-      "stayDays": "停留目标：{v} 天"
+      "earthFocus": "Concept, community, education and cable-free charging on Earth",
+      "esaBicBw": "ESA BIC BW as starting support: {v} €",
+      "earthMassT": "Mass from Earth, target: {v} t",
+      "localMassT": "Built locally, target: {v} t",
+      "depotT": "Depot, target: at least {v} t",
+      "recyclePct": "Water recycling, target: at least {v} %",
+      "reactors": "Compact fission reactors, target: {v}",
+      "powerMwe": "Net power, target: {v} MWe",
+      "availPct": "Availability, target: at least {v} %",
+      "energyGwh": "Yearly energy, target: about {v} GWh",
+      "exportTpy": "Water and propellant export, target: at least {v} t per year",
+      "freighters": "Ice freighters, target: at least {v}",
+      "moonL5": "Moon to L5, estimate: {v} km/s",
+      "propellantTpy": "Propellant, target: about {v} t per year",
+      "nodeT": "L5 node, target: {v} t",
+      "relayMw": "Solar relays, target: about {v} MW",
+      "beamEffPct": "Laser path to Earth, estimate: about {v} % end-to-end",
+      "beamKw": "Usable power on the ground, estimate: about {v} kW, a demonstrator first",
+      "massT": "Mass, target: {v} t",
+      "offEarthPct": "Mass made off Earth, target: at least {v} %",
+      "marsPropT": "Mars propellant, target: at least {v} t",
+      "lifeDays": "Life support, target: at least {v} days",
+      "fromMarsT": "Built from Mars, target: {v} t",
+      "docks": "Docking places, target: at least {v}",
+      "floatMonths": "Stable floating, target: at least {v} months",
+      "powerMw": "Solar yield, target: at least {v} MW",
+      "closedWaterPct": "Closed water loop, target: at least {v} %"
     },
     "stages": {
       "earth": {
         "name": "地球",
         "goal": "地球上的新世界是起点。构想、社群、教育和 My Galaxy 充电在这里建立。",
-        "payers": "Galaxy Living 基金会、My Galaxy、合作伙伴、ESA BIC BW、EU Horizon、捐赠"
+        "payers": "Galaxy Living foundation, My Galaxy, partnerships, ESA BIC BW, EU Horizon, donations"
       },
       "moon": {
-        "name": "月球站",
-        "goal": "南极站点提供电力、融化冰，并制造第一批就地推进剂。",
-        "payers": "航天公司、联合体、作为客户的国家"
+        "name": "地球 → 月球",
+        "goal": "南极种子站，含基地和推进剂库。",
+        "payers": "Space companies, international consortia, states as customers"
       },
-      "moons": {
-        "name": "火星卫星火卫一和火卫二",
-        "goal": "火星卫星是到达火星前的停靠点。从这里可以准备下降，而不必把一切直接从地球带来。",
-        "payers": "暂时未定，直到新计算完成"
-      },
-      "mars": {
-        "name": "火星",
-        "goal": "火星上的第一个种子点，经由火星卫星和地球–火星窗口补给。",
-        "payers": "航天公司、联合体"
-      },
-      "hub": {
-        "name": "行星际中转站",
-        "goal": "火星与金星之间太阳轨道上的站点，作为继续飞行的仓库。",
-        "payers": "暂时未定，直到新计算完成"
-      },
-      "venus": {
-        "name": "金星",
-        "goal": "第一座云层站，作为 Venus X Earth Living 的起点。",
-        "payers": "研究联合体、基金会"
-      }
-    },
-    "previous": {
-      "energy": {
-        "name": "能量道路，先前项目",
-        "payers": "能源公司、公私合作、债券"
+      "nuclear": {
+        "name": "月球：水钻场核电",
+        "goal": "水钻场上的四座紧凑裂变反应堆。月球成为能源站。",
+        "payers": "Energy companies, reactor makers, project company, offtake contracts"
       },
       "water": {
-        "name": "水路，先前项目",
-        "payers": "推进剂买家、联合体"
+        "name": "水路",
+        "goal": "把冰和推进剂送到仓库，从月球到 L5。",
+        "payers": "Propellant buyers, space companies, energy consortium"
       },
-      "l5": {
-        "name": "L5 聚居地，先前项目",
-        "payers": "联合体、投资者"
+      "energy": {
+        "name": "能量道路与 L5 节点",
+        "goal": "L5 的小型装配节点，带能量和数据中继。第一次向地球送能是演示。",
+        "payers": "Energy and telecom companies, project bonds, public-private partnership"
+      },
+      "deimos": {
+        "name": "月球 → 火卫二",
+        "goal": "火卫二上的种子站和推进剂库。火卫一留作以后的前哨。",
+        "payers": "Space companies, consortia, logistics customers"
+      },
+      "mars": {
+        "name": "火卫二 → 火星",
+        "goal": "火星上的种子基地，处理推进剂、水和金属。",
+        "payers": "Space companies, consortia, industrial partners"
+      },
+      "hub": {
+        "name": "火星 → 中转站",
+        "goal": "低火星轨道上的转运站，由火星建造。",
+        "payers": "Space companies, transport consortium, usage fees"
+      },
+      "venus": {
+        "name": "中转站 → 金星",
+        "goal": "Venus X Earth Living 的云层站种子。",
+        "payers": "Consortia, space companies, research, private funders"
       }
-    }
+    },
+    "million": "百万欧元",
+    "windowSpan": "{from} – {to}",
+    "windowBest": "{from} – {to}. {best} → {arrive}.",
+    "windowFlyby": "{depart} → {flyby} → {arrive}."
   }
 }

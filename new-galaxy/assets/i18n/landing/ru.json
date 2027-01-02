@@ -82,7 +82,8 @@
     "voyageAct": "Действие",
     "voyageHint": "WASD или стрелки — идти. E или кнопка — действие.",
     "costNav": "Оценка",
-    "costLink": "Открыть грубую оценку"
+    "costLink": "Открыть грубую оценку",
+    "energyPitchNav": "Лунная энергия"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -422,92 +423,112 @@
     ]
   },
   "cost": {
-    "badge": "Грубая оценка · предварительно",
+    "badge": "Грубая оценка из первых принципов",
     "title": "Стоимость миссии",
-    "lead": "Стоимость показана как часть концепции: цель, этапы, ориентиры и показатели. Каждая сумма — грубая оценка и предварительная, пока нет нового расчёта.",
+    "lead": "Стоимость показана как часть концепции: цель, этапы, ориентиры и показатели. Каждая сумма — грубая оценка из первых принципов, не расчёт и не предложение.",
     "goalT": "Цель",
-    "goal": "Сначала перестроить этот мир. Затем маршрут: Земля, лунная станция, спутники Марса Фобос и Деймос, Марс, межпланетная промежуточная станция и Венера. Каждый дальний участок использует самое выгодное окно старта. Земля–Марс открывается примерно каждые 26 месяцев, Земля–Венера примерно каждые 19 месяцев.",
+    "goal": "Сначала перестроить этот мир. Затем маршрут: Земля, Луна с ядерной энергией и складом топлива, Деймос, Марс, промежуточная станция на орбите Марса и Венера.",
     "modelT": "Модель",
-    "model": "Грубая оценка: стоимость = стартовая масса × цена за кг на низкую околоземную орбиту ({leo} $) + оборудование ({hw} $ за кг) + эксплуатация ({ops} %). В среднем случае оборудование составляет около {shareA}–{shareB} % стоимости. Строительство со станций, с топливом из лунного льда, роботами и местным использованием, уменьшает массу, которую нужно увезти с Земли.",
+    "model": "Грубая оценка: стоимость = перевозка + оборудование + эксплуатация + резерв. Цена старта {leo} $ за кг на низкую орбиту, оборудование {hw} $ за кг, эксплуатация {ops} %, плюс резерв. В среднем случае около {off} % массы делается вне Земли или на месте. Потолок {cap} млрд €.",
     "stagesT": "Этапы",
-    "route": "Земля → лунная станция → спутники Марса Фобос/Деймос → Марс → межпланетная промежуточная станция → Венера",
+    "route": "Земля → Луна → Деймос → Марс → промежуточная станция на орбите Марса → Венера",
     "yearsT": "Временное окно",
     "costT": "Стоимость, низкая / средняя / высокая",
     "payersT": "Кто платит",
     "targetsT": "Ориентиры и показатели, как оценка",
     "totalT": "Сумма",
-    "total": "Предварительная сумма первого расчёта: {cost}. Маршрут новый. У Фобоса/Деймоса и промежуточной станции ещё нет своей цифры. Поэтому сумма остаётся прежней грубой оценкой, а не суммой новых этапов.",
+    "total": "Сумма 2028–2036, включая резерв {reserve} млрд € в среднем случае: {cost}. Средний случай остаётся ниже потолка {cap} млрд €, потому что строятся только начальные станции, около {off} % массы создаётся вне Земли, а L5 остаётся малым узлом. Каждая фаза открывается только если прогноз остаётся ниже потолка. Высокий случай выше.",
     "fundT": "Финансирование",
     "fund": "New Galaxy оплачивает концепцию, сообщество, образование и My Galaxy, зарядку на Земле. Ракеты New Galaxy не оплачивает. Источники: фонд Galaxy Living, некоммерческий, My Galaxy, коммерческий, партнёрства, ESA BIC BW ({esa} €), EU Horizon и пожертвования. На этой странице нет платёжных ссылок.",
-    "note": "Даты окон — приближение местного расчёта орбит, не проект миссии. Целевые значения — оценки.",
-    "pending": "Предварительно, цифра позже",
+    "note": "Окна — плановые приближения, не утверждённые даты старта. Целевые значения — оценки.",
+    "pending": "Оценка позже",
     "bn": "млрд €",
     "yearSpan": "Год {a}–{b}",
     "yearOne": "Год {n}",
     "afterYear": "после года {n}",
-    "windowOpen": "Редкого планетного окна нет. Дальнейший полёт следует ближайшему выгодному окну.",
+    "windowOpen": "У Земли нет окна старта для этого этапа.",
     "windowLine": "Самое выгодное окно, приближение: старт {depart}, прибытие {arrive}, полёт около {days} дней.",
     "cadence": "Интервал около {n} месяцев.",
     "cadenceDays": "Интервал около {n} дней.",
     "kpis": {
-      "earthFocus": "Концепция, сообщество, образование и зарядка без кабеля на Земле",
-      "esaBicBw": "ESA BIC BW как стартовая поддержка: {v} €",
-      "powerMw": "Мощность, цель: {v} MW",
-      "waterTpy": "Вода изо льда, цель: {v} т в год",
-      "isruPct": "Доля массы из местного использования, цель: {v} %",
-      "robots": "Роботы на месте, цель: {v}",
-      "moonBases": "Пункты на Фобосе и Деймосе, цель: {v}",
-      "windowMonths": "Использовать окно старта, примерно каждые {v} месяцев",
-      "residents": "Жители в семени, цель: {v}",
-      "hubCadenceDays": "Снабжение промежуточной станции, примерно каждые {v} дней",
-      "researchers": "Исследователи в семени, цель: {v}",
-      "stayDays": "Пребывание, цель: {v} дней"
+      "earthFocus": "Concept, community, education and cable-free charging on Earth",
+      "esaBicBw": "ESA BIC BW as starting support: {v} €",
+      "earthMassT": "Mass from Earth, target: {v} t",
+      "localMassT": "Built locally, target: {v} t",
+      "depotT": "Depot, target: at least {v} t",
+      "recyclePct": "Water recycling, target: at least {v} %",
+      "reactors": "Compact fission reactors, target: {v}",
+      "powerMwe": "Net power, target: {v} MWe",
+      "availPct": "Availability, target: at least {v} %",
+      "energyGwh": "Yearly energy, target: about {v} GWh",
+      "exportTpy": "Water and propellant export, target: at least {v} t per year",
+      "freighters": "Ice freighters, target: at least {v}",
+      "moonL5": "Moon to L5, estimate: {v} km/s",
+      "propellantTpy": "Propellant, target: about {v} t per year",
+      "nodeT": "L5 node, target: {v} t",
+      "relayMw": "Solar relays, target: about {v} MW",
+      "beamEffPct": "Laser path to Earth, estimate: about {v} % end-to-end",
+      "beamKw": "Usable power on the ground, estimate: about {v} kW, a demonstrator first",
+      "massT": "Mass, target: {v} t",
+      "offEarthPct": "Mass made off Earth, target: at least {v} %",
+      "marsPropT": "Mars propellant, target: at least {v} t",
+      "lifeDays": "Life support, target: at least {v} days",
+      "fromMarsT": "Built from Mars, target: {v} t",
+      "docks": "Docking places, target: at least {v}",
+      "floatMonths": "Stable floating, target: at least {v} months",
+      "powerMw": "Solar yield, target: at least {v} MW",
+      "closedWaterPct": "Closed water loop, target: at least {v} %"
     },
     "stages": {
       "earth": {
         "name": "Земля",
         "goal": "Новый мир на Земле — начало. Здесь создаются концепция, сообщество, образование и зарядка My Galaxy.",
-        "payers": "Фонд Galaxy Living, My Galaxy, партнёрства, ESA BIC BW, EU Horizon, пожертвования"
+        "payers": "Galaxy Living foundation, My Galaxy, partnerships, ESA BIC BW, EU Horizon, donations"
       },
       "moon": {
-        "name": "Лунная станция",
-        "goal": "Станция на южном полюсе, которая даёт энергию, плавит лёд и делает первое местное топливо.",
-        "payers": "Космические компании, консорциумы, государства как заказчики"
+        "name": "Земля → Луна",
+        "goal": "Начальная станция на южном полюсе, с базой и складом топлива.",
+        "payers": "Space companies, international consortia, states as customers"
       },
-      "moons": {
-        "name": "Спутники Марса Фобос и Деймос",
-        "goal": "Спутники Марса — остановка перед Марсом. Оттуда готовят спуск, не везя всё прямо с Земли.",
-        "payers": "Пока открыто, до нового расчёта"
-      },
-      "mars": {
-        "name": "Марс",
-        "goal": "Первое семя на Марсе, снабжение через спутники Марса и окно Земля–Марс.",
-        "payers": "Космические компании, консорциумы"
-      },
-      "hub": {
-        "name": "Межпланетная промежуточная станция",
-        "goal": "Станция на солнечной орбите между Марсом и Венерой, склад для дальнейшего полёта.",
-        "payers": "Пока открыто, до нового расчёта"
-      },
-      "venus": {
-        "name": "Венера",
-        "goal": "Первая облачная станция как семя Venus X Earth Living.",
-        "payers": "Исследовательские консорциумы, фонды"
-      }
-    },
-    "previous": {
-      "energy": {
-        "name": "Энергетические дороги, прежняя статья",
-        "payers": "Энергокомпании, государственно-частное партнёрство, облигации"
+      "nuclear": {
+        "name": "Луна: ядерная энергия у поля бурения воды",
+        "goal": "Четыре компактных реактора деления у мест бурения воды. Луна становится энергостанцией.",
+        "payers": "Energy companies, reactor makers, project company, offtake contracts"
       },
       "water": {
-        "name": "Водные дороги, прежняя статья",
-        "payers": "Покупатели топлива, консорциумы"
+        "name": "Водные дороги",
+        "goal": "Везти лёд и топливо к складам, с Луны к L5.",
+        "payers": "Propellant buyers, space companies, energy consortium"
       },
-      "l5": {
-        "name": "Колония L5, прежняя статья",
-        "payers": "Консорциумы, инвесторы"
+      "energy": {
+        "name": "Энергетические дороги и узел L5",
+        "goal": "Малый сборочный узел у L5, с реле энергии и данных. Первая передача к Земле — демонстратор.",
+        "payers": "Energy and telecom companies, project bonds, public-private partnership"
+      },
+      "deimos": {
+        "name": "Луна → Деймос",
+        "goal": "Начальная станция и склад топлива на Деймосе. Фобос остаётся поздним форпостом.",
+        "payers": "Space companies, consortia, logistics customers"
+      },
+      "mars": {
+        "name": "Деймос → Марс",
+        "goal": "Начальная база на Марсе, с топливом, водой и металлом.",
+        "payers": "Space companies, consortia, industrial partners"
+      },
+      "hub": {
+        "name": "Марс → промежуточная станция",
+        "goal": "Пересадочная станция на низкой орбите Марса, построенная с Марса.",
+        "payers": "Space companies, transport consortium, usage fees"
+      },
+      "venus": {
+        "name": "Промежуточная станция → Венера",
+        "goal": "Зачаток облачной станции для Venus X Earth Living.",
+        "payers": "Consortia, space companies, research, private funders"
       }
-    }
+    },
+    "million": "млн €",
+    "windowSpan": "{from} – {to}",
+    "windowBest": "{from} – {to}. {best} → {arrive}.",
+    "windowFlyby": "{depart} → {flyby} → {arrive}."
   }
 }
