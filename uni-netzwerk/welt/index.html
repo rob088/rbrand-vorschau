@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#10180f">
+  <title>Netzwerk-Welt · Entwurf</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="draft" id="draft">Entwurf · Vorschau · nicht indexiert</div>
+  <div class="mock" id="mock">Mockup mit Beispieldaten · kein echtes Backend · Chat und Pinnwand bleiben nur in diesem Browser</div>
+
+  <header class="top">
+    <a class="brand" href="../">
+      <b id="brandName">Netzwerk-Welt</b>
+    </a>
+    <nav>
+      <a href="../" id="back">Zur Landingpage</a>
+      <div class="lang">
+        <button type="button" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <section class="sky" aria-label="Galaxie der Beispiel-Regionen">
+      <svg id="galaxy" viewBox="0 0 640 420" role="img"></svg>
+    </section>
+
+    <aside class="side">
+      <article class="card">
+        <p class="example" id="exLabel">Beispiel</p>
+        <h2 id="regionName">Region wählen</h2>
+        <p class="muted" id="regionBlurb">Tippe einen Planeten an. Jede Region ist ein Beispiel-Knoten.</p>
+        <h3 id="gTitle">Gruppen</h3>
+        <ul class="list" id="groups"></ul>
+        <h3 id="mTitle">Treffen</h3>
+        <ul class="list" id="meetings"></ul>
+        <h3 id="eTitle">Events</h3>
+        <ul class="list" id="events"></ul>
+      </article>
+
+      <article class="card">
+        <h2 id="pinTitle">Pinnwand / Demo-Chat</h2>
+        <p class="muted" id="pinLead">Nur lokal in diesem Browser. Nichts wird gesendet oder gespeichert außer auf diesem Gerät.</p>
+        <div class="chips" id="filters"></div>
+        <ul class="list" id="pins"></ul>
+        <form class="pin-form" id="pinForm">
+          <input id="pinName" maxlength="40" placeholder="Name (Beispiel)">
+          <textarea id="pinText" maxlength="240" placeholder="Nachricht an die Pinnwand"></textarea>
+          <button type="submit" id="pinSend">Lokal anheften</button>
+        </form>
+      </article>
+    </aside>
+  </div>
+
+  <script src="../assets/config.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
