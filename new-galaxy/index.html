@@ -38,6 +38,7 @@
       <a href="#reise" data-i="journeyNav">Reise</a>
       <a href="#galactic" data-i="galNav">Galactic Living</a>
       <a href="#fahrplan" data-i="planNav">Fahrplan</a>
+      <a href="#kosten" data-i="costNav">Schätzung</a>
       <a href="#energie-all" data-i="spaceNav">Energie im All</a>
       <a href="#energienetz" data-i="netNav">Energienetz</a>
       <a href="#wasser" data-i="waterNav">Wasserstraßen</a>
@@ -205,7 +206,7 @@
   <p class="amp" id="moonAmp"></p>
   <h3 id="moonName"></h3>
   <p id="moonText"></p>
-  <p><a class="btn pri" href="world/?world=moon" data-i="moonEnter">Mondstation betreten</a></p>
+  <p><a class="btn pri" href="world/?world=moon" data-i="moonEnter">Mondstation betreten</a> <a class="btn" href="#kosten-moon" data-i="costLink">Zur groben Schätzung</a></p>
   <h3 data-i="colonyT">Kolonie L5</h3>
   <p data-i="colony"></p>
   <p class="amp mixed" data-i="colonyAmp">gelb bis rot</p>
@@ -213,7 +214,7 @@
     <img src="assets/media/kolonie-l5.svg" alt="Kolonie L5, Illustration">
     <figcaption data-i="illus">Illustration</figcaption>
   </figure>
-  <p><a class="btn pri" href="world/?world=colony" data-i="colonyEnter">Kolonie betreten</a></p>
+  <p><a class="btn pri" href="world/?world=colony" data-i="colonyEnter">Kolonie betreten</a> <a class="btn" href="#kosten-mars" data-i="costLink">Zur groben Schätzung</a></p>
   <h3 id="venusTitle">Venus X Earth Living</h3>
   <p id="venusLead"></p>
   <p class="amp vision">rot · Fernziel</p>
@@ -221,7 +222,7 @@
     <img src="assets/media/venus-wolkenstadt.svg" alt="Venus X Earth Living, Illustration">
     <figcaption data-i="illus">Illustration</figcaption>
   </figure>
-  <p><a class="btn pri" href="world/?world=venus" id="venusEnter">Venus X Earth Living betreten</a></p>
+  <p><a class="btn pri" href="world/?world=venus" id="venusEnter">Venus X Earth Living betreten</a> <a class="btn" href="#kosten-venus" data-i="costLink">Zur groben Schätzung</a></p>
   <h3 data-i="planT">Mond als Sprungbrett</h3>
   <p id="planLead"></p>
   <ol class="timeline" id="planList"></ol>
@@ -295,6 +296,25 @@
   <ol class="timeline" id="fahrSprint"></ol>
   <div class="grid" id="fahrWindows"></div>
   <p><a class="btn" href="world/?skip=1&amp;view=map&amp;epoch=2031-02-09" data-i="fahrMap">Sternenkarte mit Zeitregler</a></p>
+</div></section>
+
+<section id="kosten"><div class="wrap reveal">
+  <p class="kicker" id="costBadge">Grobe Schätzung · vorläufig</p>
+  <h2 id="costTitle">Missionskosten</h2>
+  <p class="lead" id="costLead"></p>
+  <h3 id="costGoalT">Ziel</h3>
+  <p id="costGoal"></p>
+  <h3 id="costModelT">Modell</h3>
+  <p id="costModel"></p>
+  <h3 id="costStagesT">Stufen</h3>
+  <p class="note" id="costRoute"></p>
+  <div id="costStages"></div>
+  <h3 id="costTotalT">Summe</h3>
+  <p id="costTotal"></p>
+  <div id="costPrevious"></div>
+  <h3 id="costFundT">Finanzierung</h3>
+  <p id="costFund"></p>
+  <p class="note" id="costNote"></p>
 </div></section>
 
 <section id="energie-all"><div class="wrap reveal">

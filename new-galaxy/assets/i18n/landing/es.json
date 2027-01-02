@@ -80,7 +80,9 @@
     "voyageNext": "Siguiente",
     "voyageSkip": "Saltar a la siguiente estación",
     "voyageAct": "Interactuar",
-    "voyageHint": "WASD o las flechas caminan. E o el botón interactúa."
+    "voyageHint": "WASD o las flechas caminan. E o el botón interactúa.",
+    "costNav": "Estimación",
+    "costLink": "Ver la estimación aproximada"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -418,5 +420,94 @@
       "Venus X Earth Living",
       "La segunda Tierra empieza como ciudad en las nubes."
     ]
+  },
+  "cost": {
+    "badge": "Estimación aproximada · provisional",
+    "title": "Coste de la misión",
+    "lead": "El coste forma parte del concepto: objetivo, etapas, metas e indicadores. Cada importe es una estimación aproximada y provisional hasta que llegue el nuevo cálculo.",
+    "goalT": "Objetivo",
+    "goal": "Primero se reconstruye este mundo. Luego la ruta Tierra, estación lunar, las lunas de Marte Fobos y Deimos, Marte, una estación intermedia interplanetaria y Venus. Cada tramo largo usa la ventana de lanzamiento más favorable. Tierra–Marte se abre cada unos 26 meses, Tierra–Venus cada unos 19 meses.",
+    "modelT": "Modelo",
+    "model": "Estimación aproximada: coste = masa de lanzamiento × precio por kg a órbita baja ({leo} $) + hardware ({hw} $ por kg) + operación ({ops} %). En el caso medio, el hardware es cerca de {shareA}–{shareB} % del coste. Construir desde las estaciones, con propelente del hielo lunar, robots y uso local, reduce la masa que debe salir de la Tierra.",
+    "stagesT": "Etapas",
+    "route": "Tierra → estación lunar → lunas de Marte Fobos/Deimos → Marte → estación intermedia interplanetaria → Venus",
+    "yearsT": "Ventana de tiempo",
+    "costT": "Coste, bajo / medio / alto",
+    "payersT": "Quién paga",
+    "targetsT": "Metas e indicadores, como estimación",
+    "totalT": "Total",
+    "total": "Total provisional del primer cálculo: {cost}. La ruta es nueva. Fobos/Deimos y la estación intermedia aún no tienen cifra propia. El total sigue siendo la estimación aproximada anterior, no la suma de las etapas nuevas.",
+    "fundT": "Financiación",
+    "fund": "New Galaxy financia el concepto, la comunidad, la educación y My Galaxy, la carga en la Tierra. New Galaxy no financia los cohetes. Fuentes: fundación Galaxy Living, sin ánimo de lucro, My Galaxy, comercial, alianzas, ESA BIC BW ({esa} €), EU Horizon y donaciones. Esta página no tiene enlaces de pago.",
+    "note": "Las fechas de ventana son una aproximación del cálculo orbital local, no un diseño de misión. Los valores objetivo son estimaciones.",
+    "pending": "Provisional, cifra pendiente",
+    "bn": "mil millones €",
+    "yearSpan": "Año {a}–{b}",
+    "yearOne": "Año {n}",
+    "afterYear": "después del año {n}",
+    "windowOpen": "No hay una ventana planetaria rara. El vuelo siguiente sigue la próxima ventana favorable.",
+    "windowLine": "Ventana más favorable, aproximación: salida {depart}, llegada {arrive}, vuelo de unos {days} días.",
+    "cadence": "Separación de unos {n} meses.",
+    "cadenceDays": "Separación de unos {n} días.",
+    "kpis": {
+      "earthFocus": "Concepto, comunidad, educación y carga sin cable en la Tierra",
+      "esaBicBw": "ESA BIC BW como apoyo inicial: {v} €",
+      "powerMw": "Potencia, meta: {v} MW",
+      "waterTpy": "Agua del hielo, meta: {v} t al año",
+      "isruPct": "Parte de masa de uso local, meta: {v} %",
+      "robots": "Robots en el lugar, meta: {v}",
+      "moonBases": "Puestos en Fobos y Deimos, meta: {v}",
+      "windowMonths": "Usar la ventana de lanzamiento, cada unos {v} meses",
+      "residents": "Residentes en la semilla, meta: {v}",
+      "hubCadenceDays": "Abasto de la estación intermedia, cada unos {v} días",
+      "researchers": "Investigadores en la semilla, meta: {v}",
+      "stayDays": "Estancia, meta: {v} días"
+    },
+    "stages": {
+      "earth": {
+        "name": "Tierra",
+        "goal": "El Nuevo Mundo en la Tierra es el comienzo. Aquí se hacen el concepto, la comunidad, la educación y la carga de My Galaxy.",
+        "payers": "Fundación Galaxy Living, My Galaxy, alianzas, ESA BIC BW, EU Horizon, donaciones"
+      },
+      "moon": {
+        "name": "Estación lunar",
+        "goal": "Una estación en el polo sur que da energía, funde hielo y hace el primer propelente local.",
+        "payers": "Empresas espaciales, consorcios, estados como clientes"
+      },
+      "moons": {
+        "name": "Lunas de Marte Fobos y Deimos",
+        "goal": "Las lunas de Marte son la parada antes de Marte. Desde allí se prepara el descenso sin traer todo directamente desde la Tierra.",
+        "payers": "Abierto por ahora, hasta el nuevo cálculo"
+      },
+      "mars": {
+        "name": "Marte",
+        "goal": "Una primera semilla en Marte, abastecida por las lunas de Marte y la ventana Tierra–Marte.",
+        "payers": "Empresas espaciales, consorcios"
+      },
+      "hub": {
+        "name": "Estación intermedia interplanetaria",
+        "goal": "Una estación en órbita solar entre Marte y Venus, como depósito para el vuelo siguiente.",
+        "payers": "Abierto por ahora, hasta el nuevo cálculo"
+      },
+      "venus": {
+        "name": "Venus",
+        "goal": "Una primera estación en las nubes como semilla de Venus X Earth Living.",
+        "payers": "Consorcios de investigación, fundaciones"
+      }
+    },
+    "previous": {
+      "energy": {
+        "name": "Carreteras de energía, partida anterior",
+        "payers": "Empresas de energía, colaboración público-privada, bonos"
+      },
+      "water": {
+        "name": "Carreteras de agua, partida anterior",
+        "payers": "Compradores de propelente, consorcios"
+      },
+      "l5": {
+        "name": "Colonia L5, partida anterior",
+        "payers": "Consorcios, inversores"
+      }
+    }
   }
 }

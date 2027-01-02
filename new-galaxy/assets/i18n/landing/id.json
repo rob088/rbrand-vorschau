@@ -80,7 +80,9 @@
     "voyageNext": "Lanjut",
     "voyageSkip": "Ke stasiun berikutnya",
     "voyageAct": "Berinteraksi",
-    "voyageHint": "WASD atau panah untuk berjalan. E atau tombol untuk berinteraksi."
+    "voyageHint": "WASD atau panah untuk berjalan. E atau tombol untuk berinteraksi.",
+    "costNav": "Perkiraan",
+    "costLink": "Lihat perkiraan kasar"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -418,5 +420,94 @@
       "Venus X Earth Living",
       "Bumi kedua dimulai sebagai kota awan."
     ]
+  },
+  "cost": {
+    "badge": "Perkiraan kasar · sementara",
+    "title": "Biaya misi",
+    "lead": "Biaya ditampilkan sebagai bagian dari konsep: tujuan, tahap, sasaran, dan ukuran. Setiap jumlah adalah perkiraan kasar dan sementara sampai hitungan baru tiba.",
+    "goalT": "Tujuan",
+    "goal": "Pertama bangun ulang dunia ini. Lalu rute Bumi, stasiun Bulan, bulan Mars Phobos dan Deimos, Mars, stasiun antara antarplanet, dan Venus. Setiap ruas jauh memakai jendela peluncuran yang paling menguntungkan. Bumi–Mars terbuka sekitar setiap 26 bulan, Bumi–Venus sekitar setiap 19 bulan.",
+    "modelT": "Model",
+    "model": "Perkiraan kasar: biaya = massa luncur × harga per kg ke orbit rendah ({leo} $) + perangkat keras ({hw} $ per kg) + operasi ({ops} %). Pada kasus tengah, perangkat keras sekitar {shareA}–{shareB} % dari biaya. Membangun dari stasiun, dengan propelan dari es Bulan, robot, dan pemakaian setempat, mengurangi massa yang harus meninggalkan Bumi.",
+    "stagesT": "Tahap",
+    "route": "Bumi → stasiun Bulan → bulan Mars Phobos/Deimos → Mars → stasiun antara antarplanet → Venus",
+    "yearsT": "Jendela waktu",
+    "costT": "Biaya, rendah / tengah / tinggi",
+    "payersT": "Siapa membayar",
+    "targetsT": "Sasaran dan ukuran, sebagai perkiraan",
+    "totalT": "Total",
+    "total": "Total sementara dari hitungan pertama: {cost}. Rutenya baru. Phobos/Deimos dan stasiun antara belum punya angka sendiri. Karena itu total tetap perkiraan kasar sebelumnya, bukan jumlah tahap baru.",
+    "fundT": "Pendanaan",
+    "fund": "New Galaxy membiayai konsep, komunitas, pendidikan, dan My Galaxy, pengisian di Bumi. New Galaxy tidak membiayai roket. Sumber: yayasan Galaxy Living, nirlaba, My Galaxy, komersial, kemitraan, ESA BIC BW ({esa} €), EU Horizon, dan sumbangan. Halaman ini tidak punya tautan pembayaran.",
+    "note": "Tanggal jendela adalah perkiraan dari hitungan orbit lokal, bukan rancangan misi. Nilai sasaran adalah perkiraan.",
+    "pending": "Sementara, angka menyusul",
+    "bn": "miliar €",
+    "yearSpan": "Tahun {a}–{b}",
+    "yearOne": "Tahun {n}",
+    "afterYear": "setelah tahun {n}",
+    "windowOpen": "Tidak ada jendela planet yang langka. Penerbangan berikutnya mengikuti jendela menguntungkan berikutnya.",
+    "windowLine": "Jendela paling menguntungkan, perkiraan: berangkat {depart}, tiba {arrive}, terbang sekitar {days} hari.",
+    "cadence": "Jarak sekitar {n} bulan.",
+    "cadenceDays": "Jarak sekitar {n} hari.",
+    "kpis": {
+      "earthFocus": "Konsep, komunitas, pendidikan, dan pengisian tanpa kabel di Bumi",
+      "esaBicBw": "ESA BIC BW sebagai dukungan awal: {v} €",
+      "powerMw": "Daya, sasaran: {v} MW",
+      "waterTpy": "Air dari es, sasaran: {v} t per tahun",
+      "isruPct": "Bagian massa dari pemakaian setempat, sasaran: {v} %",
+      "robots": "Robot di lokasi, sasaran: {v}",
+      "moonBases": "Pos di Phobos dan Deimos, sasaran: {v}",
+      "windowMonths": "Pakai jendela peluncuran, sekitar setiap {v} bulan",
+      "residents": "Penghuni di benih, sasaran: {v}",
+      "hubCadenceDays": "Pasokan stasiun antara, sekitar setiap {v} hari",
+      "researchers": "Peneliti di benih, sasaran: {v}",
+      "stayDays": "Tinggal, sasaran: {v} hari"
+    },
+    "stages": {
+      "earth": {
+        "name": "Bumi",
+        "goal": "Dunia Baru di Bumi adalah awal. Konsep, komunitas, pendidikan, dan pengisian My Galaxy dibuat di sini.",
+        "payers": "Yayasan Galaxy Living, My Galaxy, kemitraan, ESA BIC BW, EU Horizon, sumbangan"
+      },
+      "moon": {
+        "name": "Stasiun Bulan",
+        "goal": "Stasiun di kutub selatan yang memberi daya, mencairkan es, dan membuat propelan lokal pertama.",
+        "payers": "Perusahaan antariksa, konsorsium, negara sebagai pelanggan"
+      },
+      "moons": {
+        "name": "Bulan Mars Phobos dan Deimos",
+        "goal": "Bulan Mars adalah perhentian sebelum Mars. Dari sana penurunan disiapkan tanpa membawa semuanya langsung dari Bumi.",
+        "payers": "Masih terbuka sampai hitungan baru"
+      },
+      "mars": {
+        "name": "Mars",
+        "goal": "Benih pertama di Mars, dipasok lewat bulan Mars dan jendela Bumi–Mars.",
+        "payers": "Perusahaan antariksa, konsorsium"
+      },
+      "hub": {
+        "name": "Stasiun antara antarplanet",
+        "goal": "Stasiun di orbit matahari antara Mars dan Venus, sebagai depot untuk penerbangan berikutnya.",
+        "payers": "Masih terbuka sampai hitungan baru"
+      },
+      "venus": {
+        "name": "Venus",
+        "goal": "Stasiun awan pertama sebagai benih Venus X Earth Living.",
+        "payers": "Konsorsium riset, yayasan"
+      }
+    },
+    "previous": {
+      "energy": {
+        "name": "Jalan energi, pos sebelumnya",
+        "payers": "Perusahaan energi, kemitraan pemerintah-swasta, obligasi"
+      },
+      "water": {
+        "name": "Jalan air, pos sebelumnya",
+        "payers": "Pembeli propelan, konsorsium"
+      },
+      "l5": {
+        "name": "Koloni L5, pos sebelumnya",
+        "payers": "Konsorsium, investor"
+      }
+    }
   }
 }
