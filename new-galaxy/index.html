@@ -8,25 +8,40 @@
 <meta name="description" content="New Galaxy – Das neue Zeitalter beginnt. Phase 1 Neue Welt, Phase 2 Ausblick.">
 <title>New Galaxy – Das neue Zeitalter beginnt</title>
 <link rel="stylesheet" href="assets/landing.css">
+<link rel="alternate" hreflang="de" href="?lang=de">
+<link rel="alternate" hreflang="en" href="?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="?lang=zh">
+<link rel="alternate" hreflang="es" href="?lang=es">
+<link rel="alternate" hreflang="hi" href="?lang=hi">
+<link rel="alternate" hreflang="ar" href="?lang=ar">
+<link rel="alternate" hreflang="fr" href="?lang=fr">
+<link rel="alternate" hreflang="pt" href="?lang=pt">
+<link rel="alternate" hreflang="ru" href="?lang=ru">
+<link rel="alternate" hreflang="ja" href="?lang=ja">
+<link rel="alternate" hreflang="ko" href="?lang=ko">
+<link rel="alternate" hreflang="id" href="?lang=id">
+<link rel="alternate" hreflang="x-default" href="?lang=en">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23070b14' stroke='%23e4c98a' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%237ef0e0'/%3E%3C/svg%3E">
 </head>
 <body>
 <header>
   <div class="wrap bar">
     <div class="brand">New Galaxy</div>
+    <label class="langpick"><select id="btnLang" aria-label="Language"></select></label>
     <nav>
       <a href="#vision">Vision</a>
       <a href="#phase1">Phase 1</a>
       <a href="#cablefree" data-i="cableNav">Cable Free Living</a>
       <a href="#phase2">Phase 2</a>
+      <a href="#reise" data-i="journeyNav">Reise</a>
       <a href="#galactic" data-i="galNav">Galactic Living</a>
       <a href="#fahrplan" data-i="planNav">Fahrplan</a>
       <a href="#energie-all" data-i="spaceNav">Energie im All</a>
       <a href="#energienetz" data-i="netNav">Energienetz</a>
       <a href="#wasser" data-i="waterNav">Wasserstraßen</a>
       <a href="#schutzschild" data-i="shieldNav">Schutzschild</a>
-      <a href="#join">Build it with us</a>
-      <button class="btn" id="btnLang" type="button">EN</button>
+      <a href="#stand" data-i="standNav">Stand</a>
+      <a href="#join" data-i="joinNav">Mitmachen</a>
       <a class="btn pri" href="world/" data-i="enter">3D-Welt betreten</a>
     </nav>
   </div>
@@ -211,6 +226,34 @@
   </figure>
 </div></section>
 
+<section id="reise">
+  <div id="journeyStage">
+    <canvas id="journey" aria-hidden="true"></canvas>
+    <div class="journey-fallback" id="journeyFallback" hidden>
+      <p data-i="journeyLite">Lite-Ansicht: die Reise bleibt als Text lesbar.</p>
+    </div>
+    <div class="journey-bar">
+      <p class="kicker" data-i="journeyKicker">Galaktische Reise</p>
+      <div class="steps" id="journeyNav"></div>
+      <button class="btn" id="journeyLite" type="button" data-i="journeyLiteBtn">Lite</button>
+    </div>
+  </div>
+  <div id="journeyStops"></div>
+</section>
+
+<section id="warum"><div class="wrap reveal">
+  <h2 data-i="whyT">Warum das wichtig ist und warum jetzt</h2>
+  <p class="lead" id="whyLead"></p>
+  <div class="grid" id="whyList"></div>
+  <p id="whyNow"></p>
+</div></section>
+
+<section id="zusammen"><div class="wrap reveal">
+  <h2 data-i="togetherT">Gemeinsam, über Ländergrenzen</h2>
+  <p id="togetherLead"></p>
+  <p id="togetherTreaty"></p>
+</div></section>
+
 <section id="galactic"><div class="wrap reveal">
   <h2>Galactic Living</h2>
   <p class="lead" id="galMotto"></p>
@@ -302,18 +345,29 @@
   <ol id="manList"></ol>
 </div></section>
 
+<section id="stand"><div class="wrap reveal">
+  <h2 data-i="standT">Wo wir gerade stehen</h2>
+  <p class="lead" id="standLead"></p>
+  <ol class="stand-beam" id="standBeam"></ol>
+  <p id="standNow"></p>
+  <p id="standHelp"></p>
+  <p><a class="btn pri" href="#join" data-i="standJoin">Zum Mitmachen</a></p>
+  <p class="note" id="standCollab"></p>
+</div></section>
+
 <section id="join"><div class="wrap reveal">
-  <h2 data-i="joinT">Build it with us</h2>
+  <h2 data-i="joinT">Mitmachen / Join New Galaxy</h2>
   <p data-i="join"></p>
+  <p class="note" data-i="joinPublic"></p>
+  <p><a class="btn" href="#reise" data-i="joinJourney">Zur galaktischen Reise</a></p>
   <figure class="media">
     <img src="assets/media/mitbauen.webp" alt="Werkstatt, KI-generiert">
     <figcaption data-i="ai">KI-generiert</figcaption>
   </figure>
   <div class="roles" id="roleList"></div>
   <p>
-    <a class="btn pri" id="mail" href="mailto:brandtrobin1007@gmail.com?subject=New%20Galaxy%20%E2%80%93%20Ich%20will%20mitbauen" data-i="mail">Schreiben an Robin</a>
+    <a class="btn pri" id="joinIssue" href="https://github.com/rob088/rbrand-vorschau/issues/new?template=join-new-galaxy.yml" data-i="joinApply">Mitmachen</a>
     <a class="btn" href="https://github.com/rob088/rbrand-vorschau/issues">GitHub Issues</a>
-    <a class="btn" href="https://github.com/rob088/rbrand-vorschau/discussions">GitHub Discussions</a>
     <a class="btn" href="CONTRIBUTING.md">CONTRIBUTING.md</a>
   </p>
 </div></section>

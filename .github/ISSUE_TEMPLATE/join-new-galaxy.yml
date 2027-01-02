@@ -1,0 +1,52 @@
+name: Join New Galaxy
+description: Öffentliche Mitmach-Meldung. Keine privaten Daten eintragen.
+title: "Join New Galaxy: "
+labels:
+  - join
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dieser Eintrag ist öffentlich sichtbar. Bitte keine privaten Daten eintragen: keine Wohnadresse, keine Telefonnummer, keine private E-Mail-Adresse und keine Zugangsdaten.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Rolle
+      description: Welche Rolle passt am besten?
+      options:
+        - Developer und Programmierer
+        - 3D-Artists und Designer
+        - Ingenieure
+        - Wissenschaftler
+        - Content und Community
+        - Partnerfirmen
+    validations:
+      required: true
+  - type: textarea
+    id: skills
+    attributes:
+      label: Skills
+      description: Welche Fähigkeiten bringst du mit? Zum Beispiel Web, 3D/three.js, Backend, Gestaltung, Energie, Raumfahrt oder Robotik.
+    validations:
+      required: true
+  - type: input
+    id: portfolio
+    attributes:
+      label: Link zum Portfolio oder GitHub
+      description: Nur ein öffentlicher Link. Kein privates Profil, das du nicht zeigen willst.
+      placeholder: https://github.com/dein-name
+  - type: input
+    id: language
+    attributes:
+      label: Sprache
+      description: In welcher Sprache möchtest du arbeiten?
+      placeholder: Deutsch
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: Woran möchtest du arbeiten
+      description: Ein kurzer öffentlicher Satz zu dem Teil, an dem du mitarbeiten willst.
+    validations:
+      required: true
