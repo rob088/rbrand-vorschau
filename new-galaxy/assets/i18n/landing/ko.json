@@ -80,7 +80,9 @@
     "voyageNext": "다음",
     "voyageSkip": "다음 정거장으로",
     "voyageAct": "상호작용",
-    "voyageHint": "WASD 또는 방향키로 걷습니다. E 또는 버튼으로 상호작용합니다."
+    "voyageHint": "WASD 또는 방향키로 걷습니다. E 또는 버튼으로 상호작용합니다.",
+    "costNav": "추정",
+    "costLink": "대략 추정 보기"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -418,5 +420,94 @@
       "Venus X Earth Living",
       "두 번째 지구는 구름 도시에서 시작합니다."
     ]
+  },
+  "cost": {
+    "badge": "대략 추정 · 잠정",
+    "title": "임무 비용",
+    "lead": "비용은 구상의 일부입니다. 목표, 단계, 지표입니다. 모든 금액은 대략 추정이며 새 계산이 오기 전까지 잠정입니다.",
+    "goalT": "목표",
+    "goal": "먼저 이 세계를 다시 세웁니다. 그다음 지구, 달 기지, 화성의 위성 포보스와 데이모스, 화성, 행성 사이 중간 기지, 금성으로 갑니다. 먼 구간마다 가장 유리한 발사 창을 씁니다. 지구–화성은 약 26개월마다, 지구–금성은 약 19개월마다 열립니다.",
+    "modelT": "모델",
+    "model": "대략 추정: 비용 = 발사 질량 × 지구 저궤도까지 kg당 가격({leo} $) + 하드웨어(kg당 {hw} $) + 운영({ops} %). 중간 경우 하드웨어는 비용의 약 {shareA}–{shareB} %입니다. 기지에서 짓고 달 얼음 추진제, 로봇, 현지 이용을 쓰면 지구를 떠나는 질량이 줄어듭니다.",
+    "stagesT": "단계",
+    "route": "지구 → 달 기지 → 화성 위성 포보스/데이모스 → 화성 → 행성 사이 중간 기지 → 금성",
+    "yearsT": "시간 창",
+    "costT": "비용, 낮음 / 중간 / 높음",
+    "payersT": "누가 지불하는가",
+    "targetsT": "목표와 지표, 추정으로",
+    "totalT": "합계",
+    "total": "첫 계산의 잠정 합계: {cost}. 경로가 바뀌었습니다. 포보스/데이모스와 중간 기지는 아직 고유 숫자가 없습니다. 그래서 합계는 이전의 대략 추정으로 남고, 새 단계의 합이 아닙니다.",
+    "fundT": "자금",
+    "fund": "New Galaxy는 지구에서의 구상, 공동체, 교육, My Galaxy 충전을 맡습니다. 로켓은 맡지 않습니다. 재원은 비영리 Galaxy Living 재단, 상업 My Galaxy, 협력, ESA BIC BW({esa} €), EU Horizon, 기부입니다. 이 페이지에는 결제 링크가 없습니다.",
+    "note": "창 날짜는 로컬 궤도 계산의 근사치이며 임무 설계가 아닙니다. 목표값은 추정입니다.",
+    "pending": "잠정, 숫자 추후",
+    "bn": "십억 €",
+    "yearSpan": "{a}–{b}년",
+    "yearOne": "{n}년",
+    "afterYear": "{n}년 이후",
+    "windowOpen": "드문 행성 창은 없습니다. 다음 비행은 다음 유리한 창을 따릅니다.",
+    "windowLine": "가장 유리한 창, 근사: 출발 {depart}, 도착 {arrive}, 비행 약 {days}일.",
+    "cadence": "간격 약 {n}개월.",
+    "cadenceDays": "간격 약 {n}일.",
+    "kpis": {
+      "earthFocus": "지구에서의 구상, 공동체, 교육, 케이블 없는 충전",
+      "esaBicBw": "시작 지원 ESA BIC BW: {v} €",
+      "powerMw": "전력, 목표: {v} MW",
+      "waterTpy": "얼음에서 얻는 물, 목표: 연 {v} t",
+      "isruPct": "현지 이용 질량 비율, 목표: {v} %",
+      "robots": "현장 로봇, 목표: {v}",
+      "moonBases": "포보스와 데이모스 거점, 목표: {v}",
+      "windowMonths": "발사 창 사용, 간격 약 {v}개월",
+      "residents": "씨앗의 거주자, 목표: {v}",
+      "hubCadenceDays": "중간 기지 보급, 약 {v}일마다",
+      "researchers": "씨앗의 연구자, 목표: {v}",
+      "stayDays": "체류, 목표: {v}일"
+    },
+    "stages": {
+      "earth": {
+        "name": "지구",
+        "goal": "지구의 새로운 세계가 시작입니다. 구상, 공동체, 교육, My Galaxy 충전은 여기에서 만듭니다.",
+        "payers": "Galaxy Living 재단, My Galaxy, 협력, ESA BIC BW, EU Horizon, 기부"
+      },
+      "moon": {
+        "name": "달 기지",
+        "goal": "남극 기지가 전력을 내고 얼음을 녹이며 첫 현지 추진제를 만듭니다.",
+        "payers": "우주 기업, 컨소시엄, 고객으로서의 국가"
+      },
+      "moons": {
+        "name": "화성 위성 포보스와 데이모스",
+        "goal": "화성 위성은 화성 전의 정거장입니다. 모든 것을 지구에서 바로 가져오지 않고 하강을 준비합니다.",
+        "payers": "새 계산 전까지 미정"
+      },
+      "mars": {
+        "name": "화성",
+        "goal": "화성의 첫 씨앗. 화성 위성과 지구–화성 창으로 보급합니다.",
+        "payers": "우주 기업, 컨소시엄"
+      },
+      "hub": {
+        "name": "행성 사이 중간 기지",
+        "goal": "화성과 금성 사이 태양 궤도 위의 기지. 다음 비행의 창고입니다.",
+        "payers": "새 계산 전까지 미정"
+      },
+      "venus": {
+        "name": "금성",
+        "goal": "Venus X Earth Living의 씨앗이 되는 첫 구름 기지.",
+        "payers": "연구 컨소시엄, 재단"
+      }
+    },
+    "previous": {
+      "energy": {
+        "name": "에너지 도로, 이전 항목",
+        "payers": "에너지 기업, 민관 협력, 채권"
+      },
+      "water": {
+        "name": "물 도로, 이전 항목",
+        "payers": "추진제 구매자, 컨소시엄"
+      },
+      "l5": {
+        "name": "L5 거주지, 이전 항목",
+        "payers": "컨소시엄, 투자자"
+      }
+    }
   }
 }

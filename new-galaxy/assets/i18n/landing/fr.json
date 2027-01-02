@@ -80,7 +80,9 @@
     "voyageNext": "Suivant",
     "voyageSkip": "Passer à la station suivante",
     "voyageAct": "Interagir",
-    "voyageHint": "WASD ou les flèches pour marcher. E ou le bouton pour interagir."
+    "voyageHint": "WASD ou les flèches pour marcher. E ou le bouton pour interagir.",
+    "costNav": "Estimation",
+    "costLink": "Voir l'estimation approximative"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -418,5 +420,94 @@
       "Venus X Earth Living",
       "La seconde Terre commence comme cité des nuages."
     ]
+  },
+  "cost": {
+    "badge": "Estimation approximative · provisoire",
+    "title": "Coût de la mission",
+    "lead": "Le coût fait partie du concept : objectif, étapes, cibles et indicateurs. Chaque montant est une estimation approximative et provisoire jusqu'au nouveau calcul.",
+    "goalT": "Objectif",
+    "goal": "D'abord reconstruire ce monde. Puis la route Terre, station lunaire, les lunes de Mars Phobos et Deimos, Mars, une station intermédiaire interplanétaire et Vénus. Chaque long trajet suit la fenêtre de lancement la plus favorable. Terre–Mars s'ouvre environ tous les 26 mois, Terre–Vénus environ tous les 19 mois.",
+    "modelT": "Modèle",
+    "model": "Estimation approximative : coût = masse au lancement × prix par kg vers l'orbite basse ({leo} $) + matériel ({hw} $ par kg) + exploitation ({ops} %). Dans le cas médian, le matériel représente environ {shareA}–{shareB} % du coût. Construire depuis les stations, avec du propergol issu de la glace lunaire, des robots et un usage local, réduit la masse qui doit quitter la Terre.",
+    "stagesT": "Étapes",
+    "route": "Terre → station lunaire → lunes de Mars Phobos/Deimos → Mars → station intermédiaire interplanétaire → Vénus",
+    "yearsT": "Fenêtre de temps",
+    "costT": "Coût, bas / médian / haut",
+    "payersT": "Qui paie",
+    "targetsT": "Cibles et indicateurs, comme estimation",
+    "totalT": "Total",
+    "total": "Total provisoire du premier calcul : {cost}. La route est nouvelle. Phobos/Deimos et la station intermédiaire n'ont pas encore de chiffre propre. Le total reste donc l'estimation approximative précédente, pas la somme des nouvelles étapes.",
+    "fundT": "Financement",
+    "fund": "New Galaxy finance le concept, la communauté, l'éducation et My Galaxy, la charge sur Terre. New Galaxy ne finance pas les fusées. Sources : fondation Galaxy Living, à but non lucratif, My Galaxy, commerciale, partenariats, ESA BIC BW ({esa} €), EU Horizon et dons. Cette page n'a pas de liens de paiement.",
+    "note": "Les dates de fenêtre sont une approximation du calcul d'orbite local, pas une conception de mission. Les valeurs cibles sont des estimations.",
+    "pending": "Provisoire, chiffre à venir",
+    "bn": "milliards €",
+    "yearSpan": "Année {a}–{b}",
+    "yearOne": "Année {n}",
+    "afterYear": "après l'année {n}",
+    "windowOpen": "Pas de fenêtre planétaire rare. Le vol suivant suit la prochaine fenêtre favorable.",
+    "windowLine": "Fenêtre la plus favorable, approximation : départ {depart}, arrivée {arrive}, vol d'environ {days} jours.",
+    "cadence": "Écart d'environ {n} mois.",
+    "cadenceDays": "Écart d'environ {n} jours.",
+    "kpis": {
+      "earthFocus": "Concept, communauté, éducation et charge sans câble sur Terre",
+      "esaBicBw": "ESA BIC BW comme soutien de départ : {v} €",
+      "powerMw": "Puissance, cible : {v} MW",
+      "waterTpy": "Eau issue de la glace, cible : {v} t par an",
+      "isruPct": "Part de masse issue de l'usage local, cible : {v} %",
+      "robots": "Robots sur place, cible : {v}",
+      "moonBases": "Postes sur Phobos et Deimos, cible : {v}",
+      "windowMonths": "Utiliser la fenêtre de lancement, environ tous les {v} mois",
+      "residents": "Résidents dans la graine, cible : {v}",
+      "hubCadenceDays": "Ravitaillement de la station intermédiaire, environ tous les {v} jours",
+      "researchers": "Chercheurs dans la graine, cible : {v}",
+      "stayDays": "Séjour, cible : {v} jours"
+    },
+    "stages": {
+      "earth": {
+        "name": "Terre",
+        "goal": "Le Nouveau Monde sur Terre est le début. Le concept, la communauté, l'éducation et la charge My Galaxy se font ici.",
+        "payers": "Fondation Galaxy Living, My Galaxy, partenariats, ESA BIC BW, EU Horizon, dons"
+      },
+      "moon": {
+        "name": "Station lunaire",
+        "goal": "Une station au pôle sud qui fournit l'énergie, fait fondre la glace et produit le premier propergol local.",
+        "payers": "Entreprises spatiales, consortiums, États comme clients"
+      },
+      "moons": {
+        "name": "Lunes de Mars Phobos et Deimos",
+        "goal": "Les lunes de Mars sont l'arrêt avant Mars. De là, la descente se prépare sans tout apporter directement depuis la Terre.",
+        "payers": "Ouvert pour l'instant, jusqu'au nouveau calcul"
+      },
+      "mars": {
+        "name": "Mars",
+        "goal": "Une première graine sur Mars, ravitaillée par les lunes de Mars et la fenêtre Terre–Mars.",
+        "payers": "Entreprises spatiales, consortiums"
+      },
+      "hub": {
+        "name": "Station intermédiaire interplanétaire",
+        "goal": "Une station en orbite solaire entre Mars et Vénus, comme dépôt pour le vol suivant.",
+        "payers": "Ouvert pour l'instant, jusqu'au nouveau calcul"
+      },
+      "venus": {
+        "name": "Vénus",
+        "goal": "Une première station dans les nuages, graine de Venus X Earth Living.",
+        "payers": "Consortiums de recherche, fondations"
+      }
+    },
+    "previous": {
+      "energy": {
+        "name": "Routes d'énergie, poste précédent",
+        "payers": "Entreprises d'énergie, partenariat public-privé, obligations"
+      },
+      "water": {
+        "name": "Routes d'eau, poste précédent",
+        "payers": "Acheteurs de propergol, consortiums"
+      },
+      "l5": {
+        "name": "Colonie L5, poste précédent",
+        "payers": "Consortiums, investisseurs"
+      }
+    }
   }
 }

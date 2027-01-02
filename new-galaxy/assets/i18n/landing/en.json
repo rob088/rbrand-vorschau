@@ -80,7 +80,9 @@
     "voyageNext": "Next",
     "voyageSkip": "Skip to the next station",
     "voyageAct": "Interact",
-    "voyageHint": "WASD or arrow keys walk. E or the button interacts."
+    "voyageHint": "WASD or arrow keys walk. E or the button interacts.",
+    "costNav": "Estimate",
+    "costLink": "Open the rough estimate"
   },
   "text": {
     "whyLead": "The time is now. Not as a threat, but because energy, protection and fair access to space are being decided today.",
@@ -183,5 +185,94 @@
       "Venus X Earth Living",
       "The second Earth begins as a cloud city."
     ]
+  },
+  "cost": {
+    "badge": "Rough estimate · preliminary",
+    "title": "Mission cost",
+    "lead": "The cost sits here as part of the concept: goal, stages, targets and measures. Every amount is a rough estimate and preliminary until the new calculation arrives.",
+    "goalT": "Goal",
+    "goal": "First rebuild this world. Then the route Earth, Moon station, the Mars moons Phobos and Deimos, Mars, an interplanetary intermediate station, and Venus. Each long leg uses the most favourable launch window. Earth–Mars opens about every 26 months, Earth–Venus about every 19 months.",
+    "modelT": "Model",
+    "model": "Rough estimate: cost = launch mass × price per kg to low Earth orbit ({leo} $) + hardware ({hw} $ per kg) + operations ({ops} %). In the mid case, hardware is about {shareA}–{shareB} % of the cost. Building from the stations, with propellant from lunar ice, robots and local use, cuts the mass that has to leave Earth.",
+    "stagesT": "Stages",
+    "route": "Earth → Moon station → Mars moons Phobos/Deimos → Mars → interplanetary intermediate station → Venus",
+    "yearsT": "Time window",
+    "costT": "Cost, low / mid / high",
+    "payersT": "Who pays",
+    "targetsT": "Targets and measures, as estimates",
+    "totalT": "Total",
+    "total": "Preliminary total from the first calculation: {cost}. The route is new. Phobos/Deimos and the intermediate station do not yet have their own figure. The total therefore stays the earlier rough estimate, not the sum of the new stages.",
+    "fundT": "Financing",
+    "fund": "New Galaxy funds the concept, the community, education and My Galaxy, the charging on Earth. New Galaxy does not fund the rockets. Sources: the Galaxy Living foundation, non-profit, My Galaxy, commercial, partnerships, ESA BIC BW ({esa} €), EU Horizon and donations. This page has no payment links.",
+    "note": "The window dates are an approximation from the local orbit calculation, not a mission design. Target values are estimates.",
+    "pending": "Preliminary, figure to follow",
+    "bn": "bn €",
+    "yearSpan": "Year {a}–{b}",
+    "yearOne": "Year {n}",
+    "afterYear": "after year {n}",
+    "windowOpen": "No rare planetary window. The onward flight follows the next favourable window.",
+    "windowLine": "Most favourable window, approximation: departure {depart}, arrival {arrive}, flight about {days} days.",
+    "cadence": "Spacing about {n} months.",
+    "cadenceDays": "Spacing about {n} days.",
+    "kpis": {
+      "earthFocus": "Concept, community, education and cable-free charging on Earth",
+      "esaBicBw": "ESA BIC BW as starting support: {v} €",
+      "powerMw": "Power, target: {v} MW",
+      "waterTpy": "Water from ice, target: {v} t per year",
+      "isruPct": "Share of mass from local use, target: {v} %",
+      "robots": "Robots on site, target: {v}",
+      "moonBases": "Posts on Phobos and Deimos, target: {v}",
+      "windowMonths": "Use the launch window, spacing about {v} months",
+      "residents": "Residents in the seed, target: {v}",
+      "hubCadenceDays": "Supply of the intermediate station, about every {v} days",
+      "researchers": "Researchers in the seed, target: {v}",
+      "stayDays": "Stay, target: {v} days"
+    },
+    "stages": {
+      "earth": {
+        "name": "Earth",
+        "goal": "The New World on Earth is the beginning. Concept, community, education and My Galaxy charging are built here.",
+        "payers": "Galaxy Living foundation, My Galaxy, partnerships, ESA BIC BW, EU Horizon, donations"
+      },
+      "moon": {
+        "name": "Moon station",
+        "goal": "A south-pole station that delivers power, melts ice and makes the first local propellant.",
+        "payers": "Space companies, consortia, states as customers"
+      },
+      "moons": {
+        "name": "Mars moons Phobos and Deimos",
+        "goal": "The Mars moons are the stop before Mars. From there the descent can be prepared without bringing everything straight from Earth.",
+        "payers": "Open for now, until the new calculation arrives"
+      },
+      "mars": {
+        "name": "Mars",
+        "goal": "A first seed on Mars, supplied through the Mars moons and the Earth–Mars window.",
+        "payers": "Space companies, consortia"
+      },
+      "hub": {
+        "name": "Interplanetary intermediate station",
+        "goal": "A station on a solar orbit between Mars and Venus, as a depot for the onward flight.",
+        "payers": "Open for now, until the new calculation arrives"
+      },
+      "venus": {
+        "name": "Venus",
+        "goal": "A first cloud station as the seed of Venus X Earth Living.",
+        "payers": "Research consortia, foundations"
+      }
+    },
+    "previous": {
+      "energy": {
+        "name": "Energy roads, earlier item",
+        "payers": "Energy companies, public-private partnership, bonds"
+      },
+      "water": {
+        "name": "Water roads, earlier item",
+        "payers": "Propellant buyers, consortia"
+      },
+      "l5": {
+        "name": "Colony L5, earlier item",
+        "payers": "Consortia, investors"
+      }
+    }
   }
 }

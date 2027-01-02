@@ -171,6 +171,16 @@ footer{padding:36px 0 48px;color:var(--mute);border-top:1px solid var(--line)}
 #voyageCard{position:absolute;left:12px;bottom:96px;z-index:3;max-height:26vh;overflow:auto}
 body.voyage-on .text-world,body.voyage-on section.text-world{display:none}
 body.voyage-on .hero,body.voyage-on #vision,body.voyage-on #phase1,body.voyage-on #energie,body.voyage-on #kabellos,body.voyage-on #ladezonen,body.voyage-on #produkte,body.voyage-on #cablefree,body.voyage-on #phase2,body.voyage-on #reise,body.voyage-on #warum,body.voyage-on #zusammen,body.voyage-on #galactic,body.voyage-on #fahrplan,body.voyage-on #energie-all,body.voyage-on #energienetz,body.voyage-on #wasser,body.voyage-on #schutzschild,body.voyage-on #aufbau,body.voyage-on #roadmap,body.voyage-on #manifest,body.voyage-on #stand,body.voyage-on #join{display:none}
+.cost-route{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.cost-route span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--gold-b);font-size:14px}
+.cost-stage{border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px;background:rgba(8,12,22,.45);scroll-margin-top:110px}
+.cost-stage h3{margin-bottom:8px}
+.cost-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.cost-meta p{margin:0;font-size:16px}
+.cost-kpis{margin:8px 0 0;padding-left:18px}
+.cost-kpis li{font-size:16px;margin:0 0 4px}
+#kosten{scroll-margin-top:96px}
+@media (max-width:860px){.cost-meta{grid-template-columns:1fr}}
 body.voyage-lite #voyageTrack{height:0}
 body.voyage-lite #voyageStage{position:relative;height:auto;min-height:40vh}
 body.voyage-lite #voyageCanvas{display:none}

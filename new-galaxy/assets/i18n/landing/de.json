@@ -80,7 +80,9 @@
     "voyageNext": "Weiter",
     "voyageSkip": "Weiter zur nächsten Station",
     "voyageAct": "Interagieren",
-    "voyageHint": "WASD oder Pfeiltasten gehen. E oder der Knopf interagiert."
+    "voyageHint": "WASD oder Pfeiltasten gehen. E oder der Knopf interagiert.",
+    "costNav": "Schätzung",
+    "costLink": "Zur groben Schätzung"
   },
   "text": {
     "whyLead": "Es ist jetzt dran. Nicht als Drohung, sondern weil Energie, Schutz und ein fairer Zugang zum All heute entschieden werden.",
@@ -183,5 +185,94 @@
       "Venus X Earth Living",
       "Die zweite Erde beginnt als Wolkenstadt."
     ]
+  },
+  "cost": {
+    "badge": "Grobe Schätzung · vorläufig",
+    "title": "Missionskosten",
+    "lead": "Die Kosten stehen hier als Teil des Konzepts: Ziel, Stufen, Ziele und Kennzahlen. Alle Beträge sind eine grobe Schätzung und vorläufig, bis die neue Rechnung da ist.",
+    "goalT": "Ziel",
+    "goal": "Zuerst diese Welt umbauen. Dann die Route Erde, Mondstation, Marsmonde Phobos und Deimos, Mars, interplanetare Zwischenstation und Venus. Jede weite Etappe nutzt das günstigste Startfenster. Erde–Mars öffnet sich etwa alle 26 Monate, Erde–Venus etwa alle 19 Monate.",
+    "modelT": "Modell",
+    "model": "Grobe Schätzung: Kosten = Startmasse × Preis pro kg in die erdnahe Umlaufbahn ({leo} $) + Hardware ({hw} $ pro kg) + Betrieb ({ops} %). Im mittleren Fall ist die Hardware etwa {shareA}–{shareB} % der Kosten. Wer von den Stationen aus baut, mit Treibstoff aus Mondeis, Robotern und Nutzung vor Ort, muss weniger Masse von der Erde starten.",
+    "stagesT": "Stufen",
+    "route": "Erde → Mondstation → Marsmonde Phobos/Deimos → Mars → interplanetare Zwischenstation → Venus",
+    "yearsT": "Zeitfenster",
+    "costT": "Kosten, niedrig / mittel / hoch",
+    "payersT": "Wer zahlt",
+    "targetsT": "Ziele und Kennzahlen, als Schätzung",
+    "totalT": "Summe",
+    "total": "Vorläufige Summe der ersten Rechnung: {cost}. Die Route ist neu. Phobos/Deimos und die Zwischenstation haben noch keine eigene Zahl. Die Summe bleibt deshalb die bisherige grobe Schätzung, nicht die Summe der neuen Stufen.",
+    "fundT": "Finanzierung",
+    "fund": "New Galaxy trägt Konzept, Gemeinschaft, Bildung und My Galaxy, das Laden auf der Erde. Die Raketen trägt New Galaxy nicht. Mittel: Stiftung Galaxy Living, gemeinnützig, My Galaxy, kommerziell, Partnerschaften, ESA BIC BW ({esa} €), EU Horizon und Spenden. Auf dieser Seite gibt es keine Zahlungslinks.",
+    "note": "Die Fensterdaten sind eine Näherung aus der lokalen Bahnberechnung, keine Missionsplanung. Zielwerte sind Schätzungen.",
+    "pending": "Vorläufig, Zahl folgt",
+    "bn": "Mrd. €",
+    "yearSpan": "Jahr {a}–{b}",
+    "yearOne": "Jahr {n}",
+    "afterYear": "nach Jahr {n}",
+    "windowOpen": "Kein seltenes Planetenfenster. Der Weiterflug richtet sich nach dem nächsten günstigen Fenster.",
+    "windowLine": "Günstigstes Fenster, Näherung: Abflug {depart}, Ankunft {arrive}, Flug etwa {days} Tage.",
+    "cadence": "Abstand etwa {n} Monate.",
+    "cadenceDays": "Abstand etwa {n} Tage.",
+    "kpis": {
+      "earthFocus": "Konzept, Gemeinschaft, Bildung und kabelloses Laden auf der Erde",
+      "esaBicBw": "ESA BIC BW als Startförderung: {v} €",
+      "powerMw": "Leistung, Zielwert: {v} MW",
+      "waterTpy": "Wasser aus Eis, Zielwert: {v} t pro Jahr",
+      "isruPct": "Anteil der Masse aus Nutzung vor Ort, Zielwert: {v} %",
+      "robots": "Roboter vor Ort, Zielwert: {v}",
+      "moonBases": "Stützpunkte auf Phobos und Deimos, Zielwert: {v}",
+      "windowMonths": "Startfenster nutzen, Abstand etwa {v} Monate",
+      "residents": "Bewohner im Keim, Zielwert: {v}",
+      "hubCadenceDays": "Versorgung der Zwischenstation, etwa alle {v} Tage",
+      "researchers": "Forschende im Keim, Zielwert: {v}",
+      "stayDays": "Aufenthalt, Zielwert: {v} Tage"
+    },
+    "stages": {
+      "earth": {
+        "name": "Erde",
+        "goal": "Die Neue Welt auf der Erde ist der Anfang. Hier entstehen Konzept, Gemeinschaft, Bildung und das Laden von My Galaxy.",
+        "payers": "Stiftung Galaxy Living, My Galaxy, Partnerschaften, ESA BIC BW, EU Horizon, Spenden"
+      },
+      "moon": {
+        "name": "Mondstation",
+        "goal": "Am Südpol eine Station, die Strom liefert, Eis schmilzt und den ersten Treibstoff vor Ort macht.",
+        "payers": "Raumfahrtfirmen, Konsortien, Staaten als Kunden"
+      },
+      "moons": {
+        "name": "Marsmonde Phobos und Deimos",
+        "goal": "Die Marsmonde sind der Halt vor dem Mars. Von dort lässt sich der Abstieg vorbereiten, ohne alles direkt von der Erde zu bringen.",
+        "payers": "Vorläufig offen, bis die neue Rechnung da ist"
+      },
+      "mars": {
+        "name": "Mars",
+        "goal": "Ein erster Keim auf dem Mars, versorgt über die Marsmonde und das Erde–Mars-Fenster.",
+        "payers": "Raumfahrtfirmen, Konsortien"
+      },
+      "hub": {
+        "name": "Interplanetare Zwischenstation",
+        "goal": "Eine Station auf einer Sonnenbahn zwischen Mars und Venus, als Depot für den Weiterflug.",
+        "payers": "Vorläufig offen, bis die neue Rechnung da ist"
+      },
+      "venus": {
+        "name": "Venus",
+        "goal": "Eine erste Wolkenstation als Keim von Venus X Earth Living.",
+        "payers": "Forschungskonsortien, Stiftungen"
+      }
+    },
+    "previous": {
+      "energy": {
+        "name": "Energie-Straßen, bisheriger Posten",
+        "payers": "Energieunternehmen, öffentlich-private Partnerschaft, Anleihen"
+      },
+      "water": {
+        "name": "Wasserstraßen, bisheriger Posten",
+        "payers": "Käufer von Treibstoff, Konsortien"
+      },
+      "l5": {
+        "name": "Kolonie L5, bisheriger Posten",
+        "payers": "Konsortien, Investoren"
+      }
+    }
   }
 }
